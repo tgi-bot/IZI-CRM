@@ -1,0 +1,5 @@
+{
+  "name": "CRM Control Center",
+  "description": "A gaming club management system featuring a real-time booking timeline, device control, and session monitoring.",
+  "requestFramePermissions": []
+}
