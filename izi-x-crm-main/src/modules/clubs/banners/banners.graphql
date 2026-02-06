@@ -1,0 +1,87 @@
+# Widget rules (CRM)
+
+fragment WidgetRuleFields on WidgetRule {
+  id
+  clubId
+  name
+  scheduleId
+  schedule {
+    id
+    name
+  }
+  targetDeviceIds
+  targetDevices {
+    id
+    name
+    zoneId
+  }
+  targetZoneIds
+  targetZones {
+    id
+    name
+  }
+  slots {
+    free {
+      index
+      mediaIds
+      media {
+        id
+        url
+        type
+      }
+    }
+    busyMediaIds
+    busy {
+      id
+      url
+      type
+    }
+    rotationSeconds
+  }
+  sortOrder
+  createdAt
+  updatedAt
+  deletedAt
+}
+
+query GetWidgetRules(
+  $filters: WidgetRuleFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  widgetRules(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...WidgetRuleFields
+    }
+    totalCount
+  }
+}
+
+query GetWidgetRule($id: ID!) {
+  widgetRule(id: $id) {
+    ...WidgetRuleFields
+  }
+}
+
+mutation CreateWidgetRule($input: CreateWidgetRuleInput!) {
+  createWidgetRule(input: $input) {
+    rule {
+      ...WidgetRuleFields
+    }
+  }
+}
+
+mutation UpdateWidgetRule($id: ID!, $input: UpdateWidgetRuleInput!) {
+  updateWidgetRule(id: $id, input: $input) {
+    rule {
+      ...WidgetRuleFields
+    }
+  }
+}
+
+mutation DeleteWidgetRule($id: ID!) {
+  deleteWidgetRule(id: $id) {
+    success
+  }
+}
+

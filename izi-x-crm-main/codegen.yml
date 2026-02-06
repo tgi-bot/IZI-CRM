@@ -1,0 +1,17 @@
+schema: https://api.dev.x.izi.is/graphql
+
+documents:
+  - src/**/*.graphql
+
+generates:
+  src/generated/:
+    preset: client
+    presetConfig:
+      gqlTagName: gql
+    config:
+      useTypeImports: true
+      scalars:
+        DateTime: string
+        Date: string
+        Number: bigint
+        CountryCode: string

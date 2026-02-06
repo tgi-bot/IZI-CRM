@@ -1,0 +1,48 @@
+# Фрагмент полей группы игроков
+fragment PlayerGroupFields on PlayerGroup {
+  id
+  organizationId
+  name
+  description
+  playersCount
+  createdAt
+  updatedAt
+}
+
+# Список групп игроков
+query GetPlayerGroups($filters: PlayerGroupFilters!, $limit: Int = 50, $offset: Int = 0) {
+  playerGroups(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PlayerGroupFields
+    }
+    totalCount
+  }
+}
+
+query GetPlayerGroup($id: ID!) {
+  playerGroup(id: $id) {
+    ...PlayerGroupFields
+  }
+}
+
+# Создать группу игроков
+mutation CreatePlayerGroup($input: CreatePlayerGroupInput!) {
+  createPlayerGroup(input: $input) {
+    ...PlayerGroupFields
+  }
+}
+
+# Обновить группу игроков
+mutation UpdatePlayerGroup($id: ID!, $input: UpdatePlayerGroupInput!) {
+  updatePlayerGroup(id: $id, input: $input) {
+    ...PlayerGroupFields
+  }
+}
+
+# Удалить группу игроков (soft delete)
+mutation DeletePlayerGroup($id: ID!) {
+  deletePlayerGroup(id: $id) {
+    success
+  }
+}
+

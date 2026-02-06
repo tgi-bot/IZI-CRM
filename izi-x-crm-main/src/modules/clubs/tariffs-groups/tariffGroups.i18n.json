@@ -1,0 +1,146 @@
+{
+  "en": {
+    "tariffGroups": {
+      "modal": {
+        "createTitle": "New category",
+        "editTitle": "Edit category",
+        "createDescription": "Create a new category for tariffs",
+        "editDescription": "Edit tariff group information",
+        "fields": {
+          "name": "Category name",
+          "namePlaceholder": "Enter category name..."
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "list": {
+        "emptyTitle": "No categories",
+        "emptyDescription": "Create your first category to get started",
+        "emptyDescriptionWithFilters": "No categories found matching the selected criteria",
+        "pagination": {
+          "total": "{from}-{to} of {total} categories"
+        }
+      },
+      "confirm": {
+        "deleteCategory": {
+          "title": "Delete category",
+          "description": "Are you sure you want to delete the category \"{name}\"? This action cannot be undone."
+        }
+      },
+      "category": {
+        "create": {
+          "success": "Category \"{name}\" created"
+        },
+        "update": {
+          "success": "Category \"{name}\" saved"
+        }
+      },
+      "actions": {
+        "addCategory": "Add"
+      },
+      "filters": {
+        "searchPlaceholder": "Search categories (min 2 characters)..."
+      },
+      "errors": {
+        "groupNameRequired": "Category name is required"
+      }
+    }
+  },
+  "ru": {
+    "tariffGroups": {
+      "modal": {
+        "createTitle": "Новая категория",
+        "editTitle": "Редактировать категорию",
+        "createDescription": "Создайте новую категорию для тарифов",
+        "editDescription": "Редактировать информацию о категории тарифов",
+        "fields": {
+          "name": "Название категории",
+          "namePlaceholder": "Введите название категории..."
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет категорий",
+        "emptyDescription": "Создайте первую категорию для начала работы",
+        "emptyDescriptionWithFilters": "Категорий по выбранным критериям не найдено",
+        "pagination": {
+          "total": "{from}-{to} из {total} категорий"
+        }
+      },
+      "confirm": {
+        "deleteCategory": {
+          "title": "Удалить категорию",
+          "description": "Вы уверены, что хотите удалить категорию «{name}»? Это действие нельзя отменить."
+        }
+      },
+      "category": {
+        "create": {
+          "success": "Категория «{name}» создана"
+        },
+        "update": {
+          "success": "Категория «{name}» сохранена"
+        }
+      },
+      "actions": {
+        "addCategory": "Добавить"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск категорий (мин. 2 символа)..."
+      },
+      "errors": {
+        "groupNameRequired": "Название категории обязательно"
+      }
+    }
+  },
+  "ar": {
+    "tariffGroups": {
+      "modal": {
+        "createTitle": "فئة جديدة",
+        "editTitle": "تعديل الفئة",
+        "createDescription": "إنشاء فئة جديدة للتعريفات",
+        "editDescription": "تعديل معلومات مجموعة التعرفة",
+        "fields": {
+          "name": "اسم الفئة",
+          "namePlaceholder": "أدخل اسم الفئة..."
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد فئات",
+        "emptyDescription": "أنشئ فئتك الأولى للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على فئات مطابقة للمعايير المحددة",
+        "pagination": {
+          "total": "{from}-{to} من {total} فئات"
+        }
+      },
+      "confirm": {
+        "deleteCategory": {
+          "title": "حذف الفئة",
+          "description": "هل أنت متأكد أنك تريد حذف الفئة \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "category": {
+        "create": {
+          "success": "تم إنشاء الفئة \"{name}\""
+        },
+        "update": {
+          "success": "تم حفظ الفئة \"{name}\""
+        }
+      },
+      "actions": {
+        "addCategory": "إضافة"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن الفئات (الحد الأدنى حرفان)..."
+      },
+      "errors": {
+        "groupNameRequired": "اسم الفئة مطلوب"
+      }
+    }
+  }
+}

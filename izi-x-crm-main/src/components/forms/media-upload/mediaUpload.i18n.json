@@ -1,0 +1,74 @@
+{
+  "en": {
+    "mediaUpload": {
+      "errors": {
+        "logoFormat": "Logo must be in SVG format",
+        "imageFormat": "File must be an image (not SVG)",
+        "notImage": "File must be an image",
+        "s3UploadFailed": "Failed to upload file to S3: {statusText}",
+        "uploadFailed": "Failed to upload file",
+        "createUploadFailed": "Failed to create image upload",
+        "confirmUploadFailed": "Failed to confirm upload"
+      }
+    },
+    "photoUpload": {
+      "formatsDefault": "PNG, JPG or WebP up to 10MB",
+      "formatsUpTo": "up to 10MB",
+      "imagesUpTo": "Images up to 10MB",
+      "uploadPhoto": "Upload photo",
+      "recommendedSize": "Recommended size: {size}",
+      "errors": {
+        "invalidType": "Unsupported file type",
+        "uploadFailed": "Failed to upload file"
+      }
+    }
+  },
+  "ru": {
+    "mediaUpload": {
+      "errors": {
+        "logoFormat": "Логотип должен быть в формате SVG",
+        "imageFormat": "Файл должен быть изображением (не SVG)",
+        "notImage": "Файл должен быть изображением",
+        "s3UploadFailed": "Не удалось загрузить файл в S3: {statusText}",
+        "uploadFailed": "Не удалось загрузить файл",
+        "createUploadFailed": "Не удалось создать загрузку изображения",
+        "confirmUploadFailed": "Не удалось подтвердить загрузку"
+      }
+    },
+    "photoUpload": {
+      "formatsDefault": "PNG, JPG или WebP до 10MB",
+      "formatsUpTo": "до 10MB",
+      "imagesUpTo": "Изображения до 10MB",
+      "uploadPhoto": "Загрузить фото",
+      "recommendedSize": "Рекомендуемый размер: {size}",
+      "errors": {
+        "invalidType": "Неподдерживаемый тип файла",
+        "uploadFailed": "Не удалось загрузить файл"
+      }
+    }
+  },
+  "ar": {
+    "mediaUpload": {
+      "errors": {
+        "logoFormat": "يجب أن يكون الشعار بتنسيق SVG",
+        "imageFormat": "يجب أن يكون الملف صورة (وليس SVG)",
+        "notImage": "يجب أن يكون الملف صورة",
+        "s3UploadFailed": "فشل رفع الملف إلى S3: {statusText}",
+        "uploadFailed": "فشل رفع الملف",
+        "createUploadFailed": "فشل إنشاء رفع الصورة",
+        "confirmUploadFailed": "فشل تأكيد الرفع"
+      }
+    },
+    "photoUpload": {
+      "formatsDefault": "PNG أو JPG أو WebP حتى 10MB",
+      "formatsUpTo": "حتى 10MB",
+      "imagesUpTo": "الصور حتى 10MB",
+      "uploadPhoto": "رفع صورة",
+      "recommendedSize": "الحجم الموصى به: {size}",
+      "errors": {
+        "invalidType": "نوع الملف غير مدعوم",
+        "uploadFailed": "فشل رفع الملف"
+      }
+    }
+  }
+}

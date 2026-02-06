@@ -1,0 +1,6 @@
+fragment PlayerListItem on Player {
+  id
+  name
+  phone
+  email
+}

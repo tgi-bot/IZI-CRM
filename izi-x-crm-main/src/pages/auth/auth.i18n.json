@@ -1,0 +1,32 @@
+{
+  "en": {
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email format",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters",
+      "passwordMaxLength": "Password must be no more than 72 characters",
+      "nameRequired": "Name is required"
+    }
+  },
+  "ru": {
+    "errors": {
+      "emailRequired": "Email обязателен",
+      "emailInvalid": "Неверный формат email",
+      "passwordRequired": "Пароль обязателен",
+      "passwordMinLength": "Пароль должен содержать не менее 8 символов",
+      "passwordMaxLength": "Пароль должен содержать не более 72 символов",
+      "nameRequired": "Имя обязательно"
+    }
+  },
+  "ar": {
+    "errors": {
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "تنسيق البريد الإلكتروني غير صحيح",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordMinLength": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل",
+      "passwordMaxLength": "يجب ألا تزيد كلمة المرور عن 72 حرفًا",
+      "nameRequired": "الاسم مطلوب"
+    }
+  }
+}

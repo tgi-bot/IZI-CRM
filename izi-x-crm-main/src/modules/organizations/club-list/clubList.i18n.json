@@ -1,0 +1,41 @@
+{
+  "en": {
+    "clubs": {
+      "list": {
+        "addClub": "Add",
+        "noClubs": "No clubs",
+        "noClubsDescription": "Create your first club for the organization"
+      },
+      "deleteConfirm": {
+        "title": "Delete club",
+        "message": "Are you sure you want to delete the club \"{name}\"? This action cannot be undone."
+      }
+    }
+  },
+  "ru": {
+    "clubs": {
+      "list": {
+        "addClub": "Добавить",
+        "noClubs": "Нет клубов",
+        "noClubsDescription": "Создайте первый клуб для вашей организации"
+      },
+      "deleteConfirm": {
+        "title": "Удалить клуб",
+        "message": "Вы уверены, что хотите удалить клуб \"{name}\"? Это действие нельзя отменить."
+      }
+    }
+  },
+  "ar": {
+    "clubs": {
+      "list": {
+        "addClub": "إضافة",
+        "noClubs": "لا توجد أندية",
+        "noClubsDescription": "أنشئ أول نادي لمنظمتك"
+      },
+      "deleteConfirm": {
+        "title": "حذف النادي",
+        "message": "هل أنت متأكد أنك تريد حذف النادي \"{name}\"? لا يمكن التراجع عن هذا الإجراء."
+      }
+    }
+  }
+}

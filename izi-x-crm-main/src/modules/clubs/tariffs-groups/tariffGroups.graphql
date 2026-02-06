@@ -1,0 +1,62 @@
+# Фрагмент полей категории тарифов (используется в queries/mutations)
+fragment TariffGroupFields on TariffGroup {
+  id
+  clubId
+  name
+  sortOrder
+  createdAt
+  updatedAt
+  deletedAt
+}
+
+# Список категорий тарифов клуба
+query GetTariffGroups($filters: TariffGroupFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  tariffGroups(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...TariffGroupFields
+    }
+    totalCount
+  }
+}
+
+# Получить категорию по ID
+query GetTariffGroup($id: ID!) {
+  tariffGroup(id: $id) {
+    ...TariffGroupFields
+  }
+}
+
+# Создать категорию тарифов
+mutation CreateTariffGroup($input: CreateTariffGroupInput!) {
+  createTariffGroup(input: $input) {
+    tariffGroup {
+      ...TariffGroupFields
+    }
+  }
+}
+
+# Обновить категорию тарифов
+mutation UpdateTariffGroup($id: ID!, $input: UpdateTariffGroupInput!) {
+  updateTariffGroup(id: $id, input: $input) {
+    tariffGroup {
+      ...TariffGroupFields
+    }
+  }
+}
+
+# Удалить категорию тарифов (soft delete)
+mutation DeleteTariffGroup($id: ID!) {
+  deleteTariffGroup(id: $id) {
+    success
+  }
+}
+
+# Восстановить категорию тарифов
+mutation RestoreTariffGroup($id: ID!) {
+  restoreTariffGroup(id: $id) {
+    tariffGroup {
+      ...TariffGroupFields
+    }
+  }
+}
+

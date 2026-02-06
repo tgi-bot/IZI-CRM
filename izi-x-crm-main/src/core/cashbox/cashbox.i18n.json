@@ -1,0 +1,47 @@
+{
+  "en": {
+    "cashbox": {
+      "heartbeat": {
+        "serverError": "KKM server is unavailable. Check server connection and settings.",
+        "deviceNotFound": {
+          "printer": "Printer device not found or unavailable. Make sure the device is connected and powered on"
+        },
+        "deviceError": "Device issues detected: {details}"
+      }
+    },
+    "cashboxAdapter": {
+      "printer": "Printer",
+      "kkm": "KKM"
+    }
+  },
+  "ru": {
+    "cashbox": {
+      "heartbeat": {
+        "serverError": "ККМ-сервер недоступен. Проверьте подключение и настройки сервера.",
+        "deviceNotFound": {
+          "printer": "Принтер не найден или недоступен. Убедитесь, что устройство подключено и включено"
+        },
+        "deviceError": "Обнаружены проблемы с устройством: {details}"
+      }
+    },
+    "cashboxAdapter": {
+      "printer": "Принтер",
+      "kkm": "ККМ"
+    }
+  },
+  "ar": {
+    "cashbox": {
+      "heartbeat": {
+        "serverError": "خادم KKM غير متاح. تحقق من اتصال الخادم والإعدادات.",
+        "deviceNotFound": {
+          "printer": "لم يتم العثور على الطابعة أو أنها غير متاحة. تأكد من أن الجهاز متصل ومشغل"
+        },
+        "deviceError": "تم اكتشاف مشاكل في الجهاز: {details}"
+      }
+    },
+    "cashboxAdapter": {
+      "printer": "طابعة",
+      "kkm": "KKM"
+    }
+  }
+}

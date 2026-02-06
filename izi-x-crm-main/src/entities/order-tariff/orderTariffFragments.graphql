@@ -1,0 +1,21 @@
+fragment PlayerTariffListItem on PlayerTariff {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  tariffId
+  playerComboId
+  purchaseMultiplier
+  comment
+  zone {
+    id
+    name
+  }
+  tariff {
+    name
+  }
+}

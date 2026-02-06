@@ -1,0 +1,13 @@
+mutation SignUp($email: EmailAddress!, $name: String!, $password: String!) {
+  signUp(email: $email, name: $name, password: $password) {
+    success
+  }
+}
+
+mutation SendEmailOtp($email: EmailAddress!, $countryCode: CountryCode!) {
+  sendEmailOtp(email: $email, countryCode: $countryCode) {
+    retryAfterSeconds
+  }
+}
+
+

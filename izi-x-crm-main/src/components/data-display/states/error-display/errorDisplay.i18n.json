@@ -1,0 +1,44 @@
+{
+  "en": {
+    "errorDisplay": {
+      "title": "An error occurred",
+      "description": "The application encountered an unexpected error. Please try reloading the page or returning to the home page.",
+      "errorMessageLabel": "Error message:",
+      "copy": "Copy",
+      "detailsTitle": "Detailed error information",
+      "stackTrace": "Stack Trace:",
+      "componentStack": "Component Stack:",
+      "tryAgain": "Try again",
+      "reloadPage": "Reload page",
+      "goHome": "Go home"
+    }
+  },
+  "ru": {
+    "errorDisplay": {
+      "title": "Произошла ошибка",
+      "description": "Приложение столкнулось с неожиданной ошибкой. Пожалуйста, попробуйте перезагрузить страницу или вернуться на главную.",
+      "errorMessageLabel": "Сообщение об ошибке:",
+      "copy": "Копировать",
+      "detailsTitle": "Детальная информация об ошибке",
+      "stackTrace": "Stack Trace:",
+      "componentStack": "Component Stack:",
+      "tryAgain": "Попробовать снова",
+      "reloadPage": "Перезагрузить страницу",
+      "goHome": "На главную"
+    }
+  },
+  "ar": {
+    "errorDisplay": {
+      "title": "حدث خطأ",
+      "description": "واجه التطبيق خطأ غير متوقع. يرجى محاولة إعادة تحميل الصفحة أو العودة إلى الصفحة الرئيسية.",
+      "errorMessageLabel": "رسالة الخطأ:",
+      "copy": "نسخ",
+      "detailsTitle": "معلومات تفصيلية عن الخطأ",
+      "stackTrace": "Stack Trace:",
+      "componentStack": "Component Stack:",
+      "tryAgain": "حاول مرة أخرى",
+      "reloadPage": "إعادة تحميل الصفحة",
+      "goHome": "العودة للصفحة الرئيسية"
+    }
+  }
+}

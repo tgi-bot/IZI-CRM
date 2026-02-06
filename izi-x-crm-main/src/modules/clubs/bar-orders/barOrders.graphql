@@ -1,0 +1,158 @@
+# Фрагмент полей игрока для bar orders
+fragment BarOrderPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей пользователя (создатель заказа)
+fragment BarOrderUserFields on User {
+  id
+  name
+}
+
+# Фрагмент полей продукта для bar orders
+fragment BarOrderProductFields on Product {
+  id
+  name
+  price {
+    minor
+  }
+}
+
+# Фрагмент полей player product для bar orders
+fragment BarOrderPlayerProductFields on PlayerProduct {
+  id
+  productId
+  status
+  preparedAt
+  deliveredAt
+  comment
+  product {
+    ...BarOrderProductFields
+  }
+}
+
+# Фрагмент полей заказа выдачи бара
+fragment PlayerProductOrderFields on PlayerProductOrder {
+  id
+  clubId
+  playerId
+  createdByUserId
+  status
+  deliveredAt
+  totalAmount {
+    minor
+  }
+  takenToWorkAt
+  createdAt
+  updatedAt
+  player {
+    ...BarOrderPlayerFields
+  }
+  createdByUser {
+    ...BarOrderUserFields
+  }
+  playerProducts {
+    ...BarOrderPlayerProductFields
+  }
+}
+
+# Список заказов выдачи бара
+query GetPlayerProductOrders(
+  $filters: PlayerProductOrderFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  playerProductOrders(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PlayerProductOrderFields
+    }
+    totalCount
+  }
+}
+
+# Получить заказ выдачи бара по ID
+query GetPlayerProductOrder($id: ID!) {
+  playerProductOrder(id: $id) {
+    ...PlayerProductOrderFields
+  }
+}
+
+# Выдать товар
+mutation DeliverPlayerProduct($input: DeliverPlayerProductInput!) {
+  deliverPlayerProduct(input: $input) {
+    playerProduct {
+      ...BarOrderPlayerProductFields
+    }
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Откатить выдачу товара
+mutation RevertPlayerProductDelivery($input: RevertPlayerProductDeliveryInput!) {
+  revertPlayerProductDelivery(input: $input) {
+    playerProduct {
+      ...BarOrderPlayerProductFields
+    }
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Взять заказ в работу
+mutation TakePlayerProductOrderToWork($input: TakePlayerProductOrderToWorkInput!) {
+  takePlayerProductOrderToWork(input: $input) {
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Вернуть заказ в ожидание
+mutation ReturnPlayerProductOrderToPending($input: TakePlayerProductOrderToWorkInput!) {
+  returnPlayerProductOrderToPending(input: $input) {
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Отметить товар готовым
+mutation MarkPlayerProductPrepared($input: MarkPlayerProductPreparedInput!) {
+  markPlayerProductPrepared(input: $input) {
+    playerProduct {
+      ...BarOrderPlayerProductFields
+    }
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Откатить готовность товара
+mutation RevertPlayerProductPrepared($input: MarkPlayerProductPreparedInput!) {
+  revertPlayerProductPrepared(input: $input) {
+    playerProduct {
+      ...BarOrderPlayerProductFields
+    }
+    playerProductOrder {
+      ...PlayerProductOrderFields
+    }
+  }
+}
+
+# Обновить комментарий элемента заказа
+mutation UpdateOrderItemComment($input: UpdateOrderItemCommentInput!) {
+  updateOrderItemComment(input: $input) {
+    product {
+      ...BarOrderPlayerProductFields
+    }
+  }
+}
+

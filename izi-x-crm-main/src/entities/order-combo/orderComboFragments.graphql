@@ -1,0 +1,15 @@
+fragment PlayerComboListItem on PlayerCombo {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  comboId
+  comment
+  combo {
+    name
+  }
+}

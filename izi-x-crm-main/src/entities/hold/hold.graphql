@@ -1,0 +1,26 @@
+fragment DeviceHoldFields on DeviceHold {
+  id
+  deviceId
+  device {
+    id
+    name
+    type
+    zoneId
+  }
+  startAt
+  endAt
+  reason
+  createdByUserId
+  createdByUser {
+    id
+    name
+  }
+  createdAt
+}
+
+query GetDeviceHold($id: ID!) {
+  deviceHold(id: $id) {
+    ...DeviceHoldFields
+  }
+}
+

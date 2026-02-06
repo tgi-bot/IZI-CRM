@@ -1,0 +1,338 @@
+{
+  "en": {
+    "combos": {
+      "modal": {
+        "createTitle": "New combo",
+        "editTitle": "Edit combo",
+        "viewTitle": "View combo",
+        "createDescription": "Create a new combo with tariffs and products",
+        "editDescription": "Configure combo details, tariffs and products",
+        "viewDescription": "View combo details",
+        "fields": {
+          "name": "Name",
+          "namePlaceholder": "Enter combo name...",
+          "description": "Description",
+          "descriptionPlaceholder": "Enter combo description...",
+          "image": "Image",
+          "imagePlaceholder": "Upload combo image",
+          "price": "Price",
+          "maxBonusPercent": "Max bonus percent",
+          "saleStartDate": "Sale start date",
+          "saleEndDate": "Sale end date",
+          "tariffs": {
+            "title": "Tariffs",
+            "description": "Add tariffs to combo",
+            "tariff": "Tariff",
+            "selectPlaceholder": "Select tariff (min 2 characters)...",
+            "zone": "Zone",
+            "zonePlaceholder": "Select zone...",
+            "zoneDeleted": "deleted",
+            "quantity": "Quantity"
+          },
+          "products": {
+            "title": "Products",
+            "description": "Add products to combo",
+            "product": "Product",
+            "selectPlaceholder": "Select product (min 2 characters)...",
+            "quantity": "Quantity"
+          },
+          "visibleIn": {
+            "title": "Sales channels"
+          }
+        },
+        "actions": {
+          "save": "Save"
+        },
+        "errors": {
+          "nameRequired": "Combo name is required",
+          "noItems": "At least one tariff or product must be added",
+          "tariffNotFound": "Tariff not found",
+          "tariffNoUsagePolicy": "Tariff has no usage policies",
+          "tariffNoZones": "Tariff has no zones configured in usage policy"
+        }
+      },
+      "list": {
+        "emptyTitle": "No combos",
+        "emptyDescription": "Create your first combo to get started",
+        "emptyDescriptionWithFilters": "No combos found matching the selected criteria",
+        "emptyArchive": "Archive is empty",
+        "tariffs": "Tariffs",
+        "products": "Products",
+        "view": "View"
+      },
+      "filters": {
+        "searchPlaceholder": "Search combos (min 2 characters)...",
+        "channelPlaceholder": "Sales channel"
+      },
+      "actions": {
+        "addCombo": "Add"
+      },
+      "pagination": {
+        "total": "Showing {from} to {to} of {total} combos"
+      },
+      "combo": {
+        "create": {
+          "success": "Combo \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Combo \"{name}\" updated successfully"
+        },
+        "archive": {
+          "success": "Combo \"{name}\" archived successfully"
+        },
+        "restore": {
+          "success": "Combo \"{name}\" restored successfully"
+        }
+      },
+      "view": {
+        "name": "Name",
+        "price": "Price",
+        "originalPrice": "Original price",
+        "savings": "Savings",
+        "availableStock": "Available stock",
+        "availableStockCount": "{count} sets available",
+        "outOfStock": "Out of stock",
+        "status": "Status",
+        "archived": "Archived",
+        "active": "Active",
+        "description": "Description",
+        "composition": "Composition",
+        "tariff": "Tariff",
+        "product": "Product",
+        "quantity": "{count} pcs",
+        "zone": "Zone",
+        "purchaseMultiplier": "Purchase multiplier",
+        "display": "Display",
+        "saleStartDate": "Sale start date",
+        "saleEndDate": "Sale end date",
+        "comboId": "Combo ID:",
+        "created": "Created:",
+        "updated": "Updated:"
+      }
+    }
+  },
+  "ru": {
+    "combos": {
+      "modal": {
+        "createTitle": "Новое комбо",
+        "editTitle": "Редактировать комбо",
+        "viewTitle": "Просмотр комбо",
+        "createDescription": "Создайте новое комбо с тарифами и товарами",
+        "editDescription": "Настройте детали комбо, тарифы и товары",
+        "viewDescription": "Просмотр деталей комбо",
+        "fields": {
+          "name": "Название",
+          "namePlaceholder": "Введите название комбо...",
+          "description": "Описание",
+          "descriptionPlaceholder": "Введите описание комбо...",
+          "image": "Изображение",
+          "imagePlaceholder": "Загрузить изображение комбо",
+          "price": "Цена",
+          "maxBonusPercent": "Максимальный процент бонусов",
+          "saleStartDate": "Дата начала продажи",
+          "saleEndDate": "Дата окончания продажи",
+          "tariffs": {
+            "title": "Тарифы",
+            "description": "Добавьте тарифы в комбо",
+            "tariff": "Тариф",
+            "selectPlaceholder": "Выберите тариф (мин. 2 символа)...",
+            "zone": "Зона",
+            "zonePlaceholder": "Выберите зону...",
+            "zoneDeleted": "удалена",
+            "quantity": "Количество"
+          },
+          "products": {
+            "title": "Товары",
+            "description": "Добавьте товары в комбо",
+            "product": "Товар",
+            "selectPlaceholder": "Выберите товар (мин. 2 символа)...",
+            "quantity": "Количество"
+          },
+          "visibleIn": {
+            "title": "Каналы продаж"
+          }
+        },
+        "actions": {
+          "save": "Сохранить"
+        },
+        "errors": {
+          "nameRequired": "Название комбо обязательно",
+          "noItems": "Необходимо добавить хотя бы один тариф или товар",
+          "tariffNotFound": "Тариф не найден",
+          "tariffNoUsagePolicy": "У тарифа нет политик использования",
+          "tariffNoZones": "У тарифа нет настроенных зон в политике использования"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет комбо",
+        "emptyDescription": "Создайте первое комбо для начала",
+        "emptyDescriptionWithFilters": "Комбо-наборов по выбранным критериям не найдено",
+        "emptyArchive": "Архив пуст",
+        "tariffs": "Тарифы",
+        "products": "Товары",
+        "view": "Просмотр"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск комбо (мин. 2 символа)...",
+        "channelPlaceholder": "Канал продаж"
+      },
+      "actions": {
+        "addCombo": "Добавить"
+      },
+      "pagination": {
+        "total": "Показано {from} - {to} из {total} комбо"
+      },
+      "combo": {
+        "create": {
+          "success": "Комбо \"{name}\" успешно создано"
+        },
+        "update": {
+          "success": "Комбо \"{name}\" успешно обновлено"
+        },
+        "archive": {
+          "success": "Комбо \"{name}\" успешно архивировано"
+        },
+        "restore": {
+          "success": "Комбо \"{name}\" успешно восстановлено"
+        }
+      },
+      "view": {
+        "name": "Название",
+        "price": "Цена",
+        "originalPrice": "Оригинальная цена",
+        "savings": "Экономия",
+        "availableStock": "Доступный остаток",
+        "availableStockCount": "Доступно {count, plural, =0 {0 наборов} one {# набор} few {# набора} many {# наборов} other {# набора}}",
+        "outOfStock": "Нет в наличии",
+        "status": "Статус",
+        "archived": "Архив",
+        "active": "Активен",
+        "description": "Описание",
+        "composition": "Состав",
+        "tariff": "Тариф",
+        "product": "Товар",
+        "quantity": "{count, plural, =0 {0 шт.} one {# шт.} few {# шт.} many {# шт.} other {# шт.}}",
+        "zone": "Зона",
+        "purchaseMultiplier": "Множитель покупки",
+        "display": "Отображение",
+        "saleStartDate": "Дата начала продажи",
+        "saleEndDate": "Дата окончания продажи",
+        "comboId": "ID комбо:",
+        "created": "Создано:",
+        "updated": "Обновлено:"
+      }
+    }
+  },
+  "ar": {
+    "combos": {
+      "modal": {
+        "createTitle": "كومبو جديد",
+        "editTitle": "تعديل الكومبو",
+        "viewTitle": "عرض الكومبو",
+        "createDescription": "إنشاء كومبو جديد مع التعريفات والمنتجات",
+        "editDescription": "تكوين تفاصيل الكومبو والتعريفات والمنتجات",
+        "viewDescription": "عرض تفاصيل الكومبو",
+        "fields": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم الكومبو...",
+          "description": "الوصف",
+          "descriptionPlaceholder": "أدخل وصف الكومبو...",
+          "image": "الصورة",
+          "imagePlaceholder": "تحميل صورة الكومبو",
+          "price": "السعر",
+          "maxBonusPercent": "النسبة المئوية القصوى للمكافآت",
+          "saleStartDate": "تاريخ بدء البيع",
+          "saleEndDate": "تاريخ انتهاء البيع",
+          "tariffs": {
+            "title": "التعريفات",
+            "description": "أضف التعريفات إلى الكومبو",
+            "tariff": "التعريفة",
+            "selectPlaceholder": "اختر التعريفة (الحد الأدنى حرفان)...",
+            "zone": "المنطقة",
+            "zonePlaceholder": "اختر المنطقة...",
+            "zoneDeleted": "محذوف",
+            "quantity": "الكمية"
+          },
+          "products": {
+            "title": "المنتجات",
+            "description": "أضف المنتجات إلى الكومبو",
+            "product": "المنتج",
+            "selectPlaceholder": "اختر المنتج (الحد الأدنى حرفان)...",
+            "quantity": "الكمية"
+          },
+          "visibleIn": {
+            "title": "قنوات البيع"
+          }
+        },
+        "actions": {
+          "save": "حفظ"
+        },
+        "errors": {
+          "nameRequired": "اسم الكومبو مطلوب",
+          "noItems": "يجب إضافة تعريف واحد على الأقل أو منتج",
+          "tariffNotFound": "لم يتم العثور على التعريفة",
+          "tariffNoUsagePolicy": "لا توجد سياسات استخدام للتعريفة",
+          "tariffNoZones": "لا توجد مناطق مُكوّنة في سياسة استخدام التعريفة"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد كومبو",
+        "emptyDescription": "أنشئ أول كومبو للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على مجموعات كومبو مطابقة للمعايير المحددة",
+        "emptyArchive": "الأرشيف فارغ",
+        "tariffs": "التعريفات",
+        "products": "المنتجات",
+        "view": "عرض"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث في الكومبو (الحد الأدنى حرفان)...",
+        "channelPlaceholder": "قناة البيع"
+      },
+      "actions": {
+        "addCombo": "إضافة"
+      },
+      "pagination": {
+        "total": "عرض {from} إلى {to} من {total} كومبو"
+      },
+      "combo": {
+        "create": {
+          "success": "تم إنشاء الكومبو \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث الكومبو \"{name}\" بنجاح"
+        },
+        "archive": {
+          "success": "تم أرشفة الكومبو \"{name}\" بنجاح"
+        },
+        "restore": {
+          "success": "تم استعادة الكومبو \"{name}\" بنجاح"
+        }
+      },
+      "view": {
+        "name": "الاسم",
+        "price": "السعر",
+        "originalPrice": "السعر الأصلي",
+        "savings": "التوفير",
+        "availableStock": "المخزون المتاح",
+        "availableStockCount": "{count} مجموعة متاحة",
+        "outOfStock": "نفد المخزون",
+        "status": "الحالة",
+        "archived": "مؤرشف",
+        "active": "نشط",
+        "description": "الوصف",
+        "composition": "التركيب",
+        "tariff": "تعريفة",
+        "product": "منتج",
+        "quantity": "{count} قطعة",
+        "zone": "المنطقة",
+        "purchaseMultiplier": "مضاعف الشراء",
+        "display": "العرض",
+        "saleStartDate": "تاريخ بدء البيع",
+        "saleEndDate": "تاريخ انتهاء البيع",
+        "comboId": "معرف الكومبو:",
+        "created": "تم الإنشاء:",
+        "updated": "تم التحديث:"
+      }
+    }
+  }
+}

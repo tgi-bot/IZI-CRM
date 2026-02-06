@@ -1,0 +1,11 @@
+mutation CreateOrganization($input: CreateOrganizationInput!) {
+  createOrganization(input: $input) {
+    organization {
+      id
+      name
+      ownerId
+      createdAt
+      updatedAt
+    }
+  }
+}

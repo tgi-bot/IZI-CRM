@@ -1,0 +1,83 @@
+{
+  "en": {
+    "club": {
+      "base": "Base access",
+      "admin": "Administration",
+      "schedules": "Schedules",
+      "equipment": "Devices",
+      "catalog": "Catalog",
+      "screensavers": "Screensavers",
+      "warehouse": "Warehouse",
+      "finance": {
+        "op": {
+          "creditGamingBalance": "Credit gaming balance",
+          "debitGamingBalance": "Debit gaming balance",
+          "creditBonusBalance": "Credit bonus balance",
+          "debitBonusBalance": "Debit bonus balance",
+          "refund": "Refund",
+          "withdraw": "Withdraw",
+          "cashTransfer": "Cash transfer"
+        }
+      }
+    },
+    "org": {
+      "integrations": "Integrations",
+      "playerGroups": "Player groups",
+      "transactionTags": "Transaction tags"
+    }
+  },
+  "ru": {
+    "club": {
+      "base": "Базовый доступ",
+      "admin": "Администрирование",
+      "schedules": "Расписания",
+      "equipment": "Оборудование",
+      "catalog": "Каталог",
+      "screensavers": "Скринсейверы",
+      "warehouse": "Склад",
+      "finance": {
+        "op": {
+          "creditGamingBalance": "Начисление игрового баланса",
+          "debitGamingBalance": "Списание игрового баланса",
+          "creditBonusBalance": "Начисление бонусного баланса",
+          "debitBonusBalance": "Списание бонусного баланса",
+          "refund": "Возврат",
+          "withdraw": "Вывод",
+          "cashTransfer": "Перемещение наличных"
+        }
+      }
+    },
+    "org": {
+      "integrations": "Интеграции",
+      "playerGroups": "Группы игроков",
+      "transactionTags": "Теги транзакций"
+    }
+  },
+  "ar": {
+    "club": {
+      "base": "صلاحيات أساسية",
+      "admin": "الإدارة",
+      "schedules": "الجداول",
+      "equipment": "الأجهزة",
+      "catalog": "الكتالوج",
+      "screensavers": "شاشات التوقف",
+      "warehouse": "المخزن",
+      "finance": {
+        "op": {
+          "creditGamingBalance": "إضافة رصيد اللعب",
+          "debitGamingBalance": "خصم رصيد اللعب",
+          "creditBonusBalance": "إضافة رصيد المكافآت",
+          "debitBonusBalance": "خصم رصيد المكافآت",
+          "refund": "استرداد",
+          "withdraw": "سحب",
+          "cashTransfer": "تحويل نقدي"
+        }
+      }
+    },
+    "org": {
+      "integrations": "التكاملات",
+      "playerGroups": "مجموعات اللاعبين",
+      "transactionTags": "وسوم المعاملات"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Подтвердить приглашение в организацию
+mutation ConfirmOrganizationUserInvite($organizationId: ID!) {
+  confirmOrganizationUserInvite(organizationId: $organizationId) {
+    success
+  }
+}
+
+

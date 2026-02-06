@@ -1,0 +1,1 @@
+export { ProductsDiscounts } from './Discounts';

@@ -1,0 +1,233 @@
+{
+  "en": {
+    "promotions": {
+      "modal": {
+        "createTitle": "New promotion",
+        "editTitle": "Edit promotion",
+        "viewTitle": "View promotion",
+        "editDescription": "Configure promotion details and target",
+        "viewDescription": "View promotion details",
+        "fields": {
+          "title": "Title",
+          "titlePlaceholder": "Enter promotion title...",
+          "description": "Description",
+          "descriptionPlaceholder": "Enter promotion description...",
+          "image": "Image",
+          "imagePlaceholder": "Upload promotion image",
+          "buttonText": "Button text",
+          "buttonTextPlaceholder": "Enter button text...",
+          "targetTypeLabel": "Target type",
+          "targetTypePlaceholder": "Select target type...",
+          "targetType": {
+            "tariff": "Tariff",
+            "product": "Product",
+            "combo": "Combo"
+          },
+          "target": {
+            "title": "Action target"
+          },
+          "targetId": "Target",
+          "targetIdPlaceholder": "Select target (min 2 characters)...",
+          "targetIdDescription": "Please select target type first",
+          "visibleIn": {
+            "title": "Sales channels"
+          }
+        },
+        "actions": {
+          "save": "Save"
+        },
+        "errors": {
+          "titleRequired": "Title is required",
+          "descriptionRequired": "Description is required",
+          "buttonTextRequired": "Button text is required",
+          "targetTypeRequired": "Target type is required",
+          "targetIdRequired": "Target is required"
+        }
+      },
+      "list": {
+        "emptyTitle": "No promotions",
+        "emptyDescription": "Create your first promotion to get started",
+        "emptyDescriptionWithFilters": "No promotions found matching the selected criteria",
+        "emptyArchive": "Archive is empty"
+      },
+      "filters": {
+        "searchPlaceholder": "Search promotions (min 2 characters)...",
+        "channelPlaceholder": "Sales channel"
+      },
+      "actions": {
+        "addPromotion": "Add"
+      },
+      "pagination": {
+        "total": "Showing {from} to {to} of {total} promotions"
+      },
+      "promotion": {
+        "create": {
+          "success": "Promotion \"{title}\" created successfully"
+        },
+        "update": {
+          "success": "Promotion \"{title}\" updated successfully"
+        },
+        "archive": {
+          "success": "Promotion \"{title}\" archived successfully"
+        },
+        "restore": {
+          "success": "Promotion \"{title}\" restored successfully"
+        }
+      }
+    }
+  },
+  "ru": {
+    "promotions": {
+      "modal": {
+        "createTitle": "Новая акция",
+        "editTitle": "Редактировать акцию",
+        "viewTitle": "Просмотр акции",
+        "editDescription": "Настройте детали акции и цель",
+        "viewDescription": "Просмотр деталей акции",
+        "fields": {
+          "title": "Заголовок",
+          "titlePlaceholder": "Введите заголовок акции...",
+          "description": "Описание",
+          "descriptionPlaceholder": "Введите описание акции...",
+          "image": "Изображение",
+          "imagePlaceholder": "Загрузить изображение акции",
+          "buttonText": "Текст кнопки",
+          "buttonTextPlaceholder": "Введите текст кнопки...",
+          "targetTypeLabel": "Тип цели",
+          "targetTypePlaceholder": "Выберите тип цели...",
+          "targetType": {
+            "tariff": "Тариф",
+            "product": "Товар",
+            "combo": "Комбо"
+          },
+          "target": {
+            "title": "Цель действия"
+          },
+          "targetId": "Цель",
+          "targetIdPlaceholder": "Выберите цель (мин. 2 символа)...",
+          "targetIdDescription": "Сначала выберите тип цели",
+          "visibleIn": {
+            "title": "Каналы продаж"
+          }
+        },
+        "actions": {
+          "save": "Сохранить"
+        },
+        "errors": {
+          "titleRequired": "Заголовок обязателен",
+          "descriptionRequired": "Описание обязательно",
+          "buttonTextRequired": "Текст кнопки обязателен",
+          "targetTypeRequired": "Тип цели обязателен",
+          "targetIdRequired": "Цель обязательна"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет акций",
+        "emptyDescription": "Создайте первую акцию для начала",
+        "emptyDescriptionWithFilters": "Акций по выбранным критериям не найдено",
+        "emptyArchive": "Архив пуст"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск акций (мин. 2 символа)...",
+        "channelPlaceholder": "Канал продаж"
+      },
+      "actions": {
+        "addPromotion": "Добавить"
+      },
+      "pagination": {
+        "total": "Показано {from} - {to} из {total} акций"
+      },
+      "promotion": {
+        "create": {
+          "success": "Акция \"{title}\" успешно создана"
+        },
+        "update": {
+          "success": "Акция \"{title}\" успешно обновлена"
+        },
+        "archive": {
+          "success": "Акция \"{title}\" успешно архивирована"
+        },
+        "restore": {
+          "success": "Акция \"{title}\" успешно восстановлена"
+        }
+      }
+    }
+  },
+  "ar": {
+    "promotions": {
+      "modal": {
+        "createTitle": "عرض ترويجي جديد",
+        "editTitle": "تعديل العرض الترويجي",
+        "viewTitle": "عرض العرض الترويجي",
+        "editDescription": "تكوين تفاصيل العرض الترويجي والهدف",
+        "viewDescription": "عرض تفاصيل العرض الترويجي",
+        "fields": {
+          "title": "العنوان",
+          "titlePlaceholder": "أدخل عنوان العرض الترويجي...",
+          "description": "الوصف",
+          "descriptionPlaceholder": "أدخل وصف العرض الترويجي...",
+          "image": "الصورة",
+          "imagePlaceholder": "تحميل صورة العرض الترويجي",
+          "buttonText": "نص الزر",
+          "buttonTextPlaceholder": "أدخل نص الزر...",
+          "targetTypeLabel": "نوع الهدف",
+          "targetTypePlaceholder": "اختر نوع الهدف...",
+          "targetType": {
+            "tariff": "تعريفة",
+            "product": "منتج",
+            "combo": "كومبو"
+          },
+          "target": {
+            "title": "هدف الإجراء"
+          },
+          "targetId": "الهدف",
+          "targetIdPlaceholder": "اختر الهدف (الحد الأدنى حرفان)...",
+          "targetIdDescription": "يرجى اختيار نوع الهدف أولاً",
+          "visibleIn": {
+            "title": "قنوات البيع"
+          }
+        },
+        "actions": {
+          "save": "حفظ"
+        },
+        "errors": {
+          "titleRequired": "العنوان مطلوب",
+          "descriptionRequired": "الوصف مطلوب",
+          "buttonTextRequired": "نص الزر مطلوب",
+          "targetTypeRequired": "نوع الهدف مطلوب",
+          "targetIdRequired": "الهدف مطلوب"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد عروض ترويجية",
+        "emptyDescription": "أنشئ أول عرض ترويجي للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على عروض ترويجية تطابق المعايير المحددة",
+        "emptyArchive": "الأرشيف فارغ"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث في العروض الترويجية (الحد الأدنى حرفان)...",
+        "channelPlaceholder": "قناة البيع"
+      },
+      "actions": {
+        "addPromotion": "إضافة"
+      },
+      "pagination": {
+        "total": "عرض {from} إلى {to} من {total} عرض ترويجي"
+      },
+      "promotion": {
+        "create": {
+          "success": "تم إنشاء العرض الترويجي \"{title}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث العرض الترويجي \"{title}\" بنجاح"
+        },
+        "archive": {
+          "success": "تم أرشفة العرض الترويجي \"{title}\" بنجاح"
+        },
+        "restore": {
+          "success": "تم استعادة العرض الترويجي \"{title}\" بنجاح"
+        }
+      }
+    }
+  }
+}

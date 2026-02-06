@@ -1,0 +1,98 @@
+fragment SessionPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+fragment SessionDeviceFields on SessionDevice {
+  id
+  sessionId
+  deviceId
+  plannedStartAt
+  actualStartAt
+  plannedEndAt
+  actualEndAt
+  effectiveEndAt
+  device {
+    id
+    name
+    type
+    zoneId
+  }
+}
+
+fragment SessionPlayerTariffFields on SessionPlayerTariff {
+  id
+  sessionId
+  playerTariffId
+  plannedStartAt
+  actualStartAt
+  plannedEndAt
+  effectiveEndAt
+  playerTariff {
+    id
+    tariff {
+      id
+      name
+    }
+  }
+}
+
+fragment SessionFields on Session {
+  id
+  clubId
+  playerId
+  status
+  plannedStartAt
+  actualStartAt
+  plannedEndAt
+  actualEndAt
+  effectiveEndAt
+  sessionDevices {
+    ...SessionDeviceFields
+  }
+  sessionPlayerTariffs {
+    ...SessionPlayerTariffFields
+  }
+  createdAt
+  club {
+    id
+    organizationId
+  }
+  player {
+    ...SessionPlayerFields
+  }
+}
+
+query GetSessions($filters: SessionFilters!, $limit: Int = 50, $offset: NonNegativeInt = 0) {
+  sessions(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...SessionFields
+    }
+    totalCount
+  }
+}
+
+query GetSession($id: ID!) {
+  session(id: $id) {
+    ...SessionFields
+  }
+}
+
+mutation CreateSession($input: CreateSessionInput!) {
+  createSession(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}
+
+mutation StartSession($input: StartSessionInput!) {
+  startSession(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}

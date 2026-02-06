@@ -1,0 +1,389 @@
+{
+  "en": {
+    "placeOrder": {
+      "catalog": {
+        "searchPlaceholder": {
+          "products": "Search products (min 2 characters)...",
+          "tariffs": "Search tariffs (min 2 characters)...",
+          "combos": "Search combos (min 2 characters)..."
+        },
+        "categoryPlaceholder": {
+          "products": "Select categories...",
+          "tariffs": "Select tariff groups..."
+        },
+        "itemTypes": {
+          "tariffs": "Tariffs",
+          "combos": "Combos",
+          "products": "Products"
+        },
+        "resetFilters": "Reset",
+        "empty": {
+          "description": "Add items to the system",
+          "descriptionWithFilters": "Try changing search parameters or filters",
+          "titleProducts": "No products",
+          "titleWithFiltersProducts": "Products not found",
+          "titleTariffs": "No tariffs",
+          "titleWithFiltersTariffs": "Tariffs not found",
+          "titleCombos": "No combos",
+          "titleWithFiltersCombos": "Combos not found"
+        },
+        "badges": {
+          "product": "Product",
+          "combo": "Combo",
+          "tariff": "Tariff"
+        },
+        "outOfStockTooltip": "Item is out of stock",
+        "outOfStockTooltipCombo": "Items in combo are out of stock",
+        "archivedTooltip": "Item is archived"
+      },
+      "cart": {
+        "clientPlaceholder": "Select client",
+        "empty": {
+          "title": "Cart is empty",
+          "description": "Select items from catalog"
+        },
+        "total": "Total",
+        "clearSelection": "Clear selection",
+        "clearCartConfirm": {
+          "title": "Clear selection?",
+          "description": "Are you sure you want to clear the selection? All selected items and client will be removed."
+        },
+        "submit": "Place order and proceed to payment",
+        "itemCommentPlaceholder": "Comment (optional)",
+        "tariffConfiguration": "Configuration",
+        "editConfiguration": "Edit configuration",
+        "multiplier": "×{multiplier}"
+      },
+      "tariffConfiguration": {
+        "title": "Select tariff configuration",
+        "usagePolicy": "Usage policy",
+        "usagePolicyPlaceholder": "Select policy",
+        "zone": "Zone",
+        "zonePlaceholder": "Select zone",
+        "playTime": "Play time",
+        "playTimePlaceholder": "Enter time in minutes",
+        "step": "Step: {time}",
+        "selected": "Selected: {time} ({multiplier} × {baseTime})",
+        "otherRules": "Other rules calculation:",
+        "rules": {
+          "timeFromPurchase": "Time from purchase",
+          "timeFromFirstUse": "Time from first use",
+          "uses": "Sessions count",
+          "fixedDate": "Fixed date"
+        },
+        "unchanged": "(unchanged)",
+        "pricePerUnit": "Price per unit",
+        "total": "Total",
+        "cancel": "Cancel",
+        "add": "Add",
+        "save": "Save"
+      },
+      "success": "Order placed successfully",
+      "error": "Error placing order",
+      "errors": {
+        "productNotFound": "Product not found",
+        "insufficientStock": "Insufficient stock. Available: {stock} units"
+      },
+      "modal": {
+        "title": "Place order",
+        "description": "Select items from catalog and add them to cart"
+      },
+      "booking": {
+        "modal": {
+          "title": "Book session",
+          "description": "Create order, pay, then start session"
+        },
+        "mode": {
+          "playNow": "Play now",
+          "chooseTime": "Choose time"
+        },
+        "fields": {
+          "client": "Client",
+          "clientPlaceholder": "Select client",
+          "startAt": "Start date & time",
+          "startAtPlaceholder": "Select date and time",
+          "device": "Device",
+          "devicePlaceholder": "Select device"
+        },
+        "goToCatalog": "Go to catalog",
+        "selectTariffAndDuration": "Select tariff and duration",
+        "backToBooking": "Back to booking",
+        "deviceStatus": {
+          "available": "Available",
+          "availableUntil": "Available until {time}",
+          "occupiedUntil": "Occupied until {time}"
+        },
+        "errors": {
+          "singleTariffRequired": "Select exactly one tariff for the session",
+          "clientRequired": "Select a client",
+          "deviceRequired": "Select a device",
+          "startAtRequired": "Select start date and time",
+          "createOrderFailed": "Failed to create order",
+          "loadOrderFailed": "Failed to load order",
+          "orderNotPaid": "Order is not paid",
+          "playerTariffNotFound": "Failed to resolve purchased tariff",
+          "createSessionFailed": "Failed to create and start session"
+        },
+        "success": "Session booked"
+      }
+    }
+  },
+  "ru": {
+    "placeOrder": {
+      "catalog": {
+        "searchPlaceholder": {
+          "products": "Поиск товаров (мин. 2 символа)...",
+          "tariffs": "Поиск тарифов (мин. 2 символа)...",
+          "combos": "Поиск комбо-наборов (мин. 2 символа)..."
+        },
+        "categoryPlaceholder": {
+          "products": "Выберите категории...",
+          "tariffs": "Выберите группы тарифов..."
+        },
+        "itemTypes": {
+          "tariffs": "Тарифы",
+          "combos": "Комбо-наборы",
+          "products": "Товары"
+        },
+        "resetFilters": "Сбросить",
+        "empty": {
+          "description": "Добавьте товары в систему",
+          "descriptionWithFilters": "Попробуйте изменить параметры поиска или фильтры",
+          "titleProducts": "Нет товаров",
+          "titleWithFiltersProducts": "Товары не найдены",
+          "titleTariffs": "Нет тарифов",
+          "titleWithFiltersTariffs": "Тарифы не найдены",
+          "titleCombos": "Нет комбо-наборов",
+          "titleWithFiltersCombos": "Комбо-наборы не найдены"
+        },
+        "badges": {
+          "product": "Товар",
+          "combo": "Комбо",
+          "tariff": "Тариф"
+        },
+        "outOfStockTooltip": "Товар закончился",
+        "outOfStockTooltipCombo": "Товар в комбо закончился",
+        "archivedTooltip": "Товар в архиве"
+      },
+      "cart": {
+        "clientPlaceholder": "Выберите клиента",
+        "empty": {
+          "title": "Корзина пуста",
+          "description": "Выберите позиции из каталога"
+        },
+        "total": "Итого",
+        "clearSelection": "Очистить выбор",
+        "clearCartConfirm": {
+          "title": "Очистить выбор?",
+          "description": "Вы уверены, что хотите очистить выбор? Все выбранные позиции и клиент будут удалены."
+        },
+        "submit": "Оформить и перейти к оплате",
+        "itemCommentPlaceholder": "Комментарий (опционально)",
+        "tariffConfiguration": "Конфигурация",
+        "editConfiguration": "Изменить конфигурацию",
+        "multiplier": "×{multiplier}"
+      },
+      "tariffConfiguration": {
+        "title": "Выберите конфигурацию тарифа",
+        "usagePolicy": "Политика использования",
+        "usagePolicyPlaceholder": "Выберите политику",
+        "zone": "Зона",
+        "zonePlaceholder": "Выберите зону",
+        "playTime": "Время игры",
+        "playTimePlaceholder": "Введите время в минутах",
+        "step": "Шаг: {time}",
+        "selected": "Выбрано: {time} ({multiplier} × {baseTime})",
+        "otherRules": "Расчет остальных правил:",
+        "rules": {
+          "timeFromPurchase": "Время с покупки",
+          "timeFromFirstUse": "Время с первого использования",
+          "uses": "Количество сессий",
+          "fixedDate": "Фиксированная дата"
+        },
+        "unchanged": "(без изменений)",
+        "pricePerUnit": "Цена за единицу",
+        "total": "Итого",
+        "cancel": "Отмена",
+        "add": "Добавить",
+        "save": "Сохранить"
+      },
+      "success": "Заказ успешно оформлен",
+      "error": "Ошибка при оформлении заказа",
+      "errors": {
+        "productNotFound": "Товар не найден",
+        "insufficientStock": "Недостаточно товара. Доступно: {stock} шт."
+      },
+      "modal": {
+        "title": "Оформление заказа",
+        "description": "Выберите позиции из каталога и добавьте их в корзину"
+      },
+      "booking": {
+        "modal": {
+          "title": "Забронировать сессию",
+          "description": "Создать заказ, оплатить и запустить сессию"
+        },
+        "mode": {
+          "playNow": "Играть сейчас",
+          "chooseTime": "Выбрать время"
+        },
+        "fields": {
+          "client": "Клиент",
+          "clientPlaceholder": "Выберите клиента",
+          "startAt": "Дата и время начала",
+          "startAtPlaceholder": "Выберите дату и время",
+          "device": "Девайс",
+          "devicePlaceholder": "Выберите девайс"
+        },
+        "goToCatalog": "Перейти к каталогу",
+        "selectTariffAndDuration": "Выбрать тариф и длительность",
+        "backToBooking": "Назад к бронированию",
+        "deviceStatus": {
+          "available": "Свободен",
+          "availableUntil": "Свободно до {time}",
+          "occupiedUntil": "Занято до {time}"
+        },
+        "errors": {
+          "singleTariffRequired": "Для сессии нужно выбрать ровно один тариф",
+          "clientRequired": "Выберите клиента",
+          "deviceRequired": "Выберите устройство",
+          "startAtRequired": "Выберите дату и время начала",
+          "createOrderFailed": "Не удалось создать заказ",
+          "loadOrderFailed": "Не удалось загрузить заказ",
+          "orderNotPaid": "Заказ не оплачен",
+          "playerTariffNotFound": "Не удалось определить купленный тариф",
+          "createSessionFailed": "Не удалось создать и запустить сессию"
+        },
+        "success": "Сессия забронирована"
+      }
+    }
+  },
+  "ar": {
+    "placeOrder": {
+      "catalog": {
+        "searchPlaceholder": {
+          "products": "البحث عن المنتجات (حد أدنى حرفان)...",
+          "tariffs": "البحث عن التعريفات (حد أدنى حرفان)...",
+          "combos": "البحث عن الكومبو (حد أدنى حرفان)..."
+        },
+        "categoryPlaceholder": {
+          "products": "اختر الفئات...",
+          "tariffs": "اختر مجموعات التعريفات..."
+        },
+        "itemTypes": {
+          "tariffs": "التعريفات",
+          "combos": "الكومبو",
+          "products": "المنتجات"
+        },
+        "resetFilters": "إعادة تعيين",
+        "empty": {
+          "description": "أضف العناصر إلى النظام",
+          "descriptionWithFilters": "حاول تغيير معاملات البحث أو الفلاتر",
+          "titleProducts": "لا توجد منتجات",
+          "titleWithFiltersProducts": "لم يتم العثور على منتجات",
+          "titleTariffs": "لا توجد تعريفات",
+          "titleWithFiltersTariffs": "لم يتم العثور على تعريفات",
+          "titleCombos": "لا توجد كومبو",
+          "titleWithFiltersCombos": "لم يتم العثور على كومبو"
+        },
+        "badges": {
+          "product": "منتج",
+          "combo": "كومبو",
+          "tariff": "تعريفة"
+        },
+        "outOfStockTooltip": "نفد المخزون",
+        "outOfStockTooltipCombo": "نفد المخزون في الكومبو",
+        "archivedTooltip": "العنصر في الأرشيف"
+      },
+      "cart": {
+        "clientPlaceholder": "اختر العميل",
+        "empty": {
+          "title": "السلة فارغة",
+          "description": "اختر العناصر من الكتالوج"
+        },
+        "total": "الإجمالي",
+        "clearSelection": "مسح الاختيار",
+        "clearCartConfirm": {
+          "title": "مسح الاختيار؟",
+          "description": "هل أنت متأكد أنك تريد مسح الاختيار؟ سيتم حذف جميع العناصر المحددة والعميل."
+        },
+        "submit": "تقديم الطلب والمتابعة إلى الدفع",
+        "itemCommentPlaceholder": "تعليق (اختياري)",
+        "tariffConfiguration": "التكوين",
+        "editConfiguration": "تعديل التكوين",
+        "multiplier": "×{multiplier}"
+      },
+      "tariffConfiguration": {
+        "title": "اختر تكوين التعريفة",
+        "usagePolicy": "سياسة الاستخدام",
+        "usagePolicyPlaceholder": "اختر السياسة",
+        "zone": "المنطقة",
+        "zonePlaceholder": "اختر المنطقة",
+        "playTime": "وقت اللعب",
+        "playTimePlaceholder": "أدخل الوقت بالدقائق",
+        "step": "الخطوة: {time}",
+        "selected": "المحدد: {time} ({multiplier} × {baseTime})",
+        "otherRules": "حساب القواعد الأخرى:",
+        "rules": {
+          "timeFromPurchase": "الوقت من الشراء",
+          "timeFromFirstUse": "الوقت من أول استخدام",
+          "uses": "عدد الجلسات",
+          "fixedDate": "تاريخ ثابت"
+        },
+        "unchanged": "(بدون تغيير)",
+        "pricePerUnit": "السعر لكل وحدة",
+        "total": "الإجمالي",
+        "cancel": "إلغاء",
+        "add": "إضافة",
+        "save": "حفظ"
+      },
+      "success": "تم تقديم الطلب بنجاح",
+      "error": "خطأ في تقديم الطلب",
+      "errors": {
+        "productNotFound": "المنتج غير موجود",
+        "insufficientStock": "المخزون غير كافٍ. المتاح: {stock} وحدة"
+      },
+      "modal": {
+        "title": "تقديم الطلب",
+        "description": "اختر العناصر من الكتالوج وأضفها إلى السلة"
+      },
+      "booking": {
+        "modal": {
+          "title": "حجز جلسة",
+          "description": "إنشاء طلب، الدفع، ثم بدء الجلسة"
+        },
+        "mode": {
+          "playNow": "اللعب الآن",
+          "chooseTime": "اختر الوقت"
+        },
+        "fields": {
+          "client": "العميل",
+          "clientPlaceholder": "اختر العميل",
+          "startAt": "تاريخ ووقت البدء",
+          "startAtPlaceholder": "اختر التاريخ والوقت",
+          "device": "الجهاز",
+          "devicePlaceholder": "اختر الجهاز"
+        },
+        "goToCatalog": "الانتقال إلى الكتالوج",
+        "selectTariffAndDuration": "اختر التعريفة والمدة",
+        "backToBooking": "العودة إلى الحجز",
+        "deviceStatus": {
+          "available": "متاح",
+          "availableUntil": "متاح حتى {time}",
+          "occupiedUntil": "مشغول حتى {time}"
+        },
+        "errors": {
+          "singleTariffRequired": "اختر تعريفة واحدة بالضبط للجلسة",
+          "clientRequired": "اختر عميلًا",
+          "deviceRequired": "اختر جهازًا",
+          "startAtRequired": "اختر تاريخ ووقت البدء",
+          "createOrderFailed": "فشل إنشاء الطلب",
+          "loadOrderFailed": "فشل تحميل الطلب",
+          "orderNotPaid": "الطلب غير مدفوع",
+          "playerTariffNotFound": "فشل تحديد التعريفة المشتراة",
+          "createSessionFailed": "فشل إنشاء وبدء الجلسة"
+        },
+        "success": "تم حجز الجلسة"
+      }
+    }
+  }
+}

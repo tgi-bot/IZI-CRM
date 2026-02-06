@@ -1,0 +1,245 @@
+{
+  "en": {
+    "devices": {
+      "modal": {
+        "editTitle": "Edit device",
+        "viewTitle": "View device",
+        "editDescription": "Edit device information",
+        "viewDescription": "View device information",
+        "fields": {
+          "name": "Device name",
+          "namePlaceholder": "Enter device name (digits only, max {maxLength} characters)...",
+          "zone": "Zone",
+          "zonePlaceholder": "Select zone..."
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "list": {
+        "emptyTitle": "No devices",
+        "emptyDescription": "Create your first device to get started",
+        "emptyDescriptionWithFilters": "No devices found matching the selected criteria",
+        "emptyArchive": "Archive is empty",
+        "columns": {
+          "device": "Device",
+          "zone": "Zone",
+          "uuid": "UUID",
+          "type": "Type"
+        },
+        "zone": {
+          "noZone": "No zone"
+        }
+      },
+      "device": {
+        "update": {
+          "success": "Device \"{name}\" saved"
+        },
+        "restore": {
+          "success": "Device \"{name}\" restored"
+        },
+        "archive": {
+          "success": "Device \"{name}\" archived"
+        }
+      },
+      "actions": {
+        "addDevice": "Add device"
+      },
+      "filters": {
+        "searchPlaceholder": "Search devices (min 2 characters)...",
+        "allZones": "All zones",
+        "allTypes": "All types"
+      },
+      "errors": {
+        "nameRequired": "Device name is required",
+        "nameInvalid": "Device name must contain only digits and be max {maxLength} characters"
+      },
+      "view": {
+        "name": "Name",
+        "type": "Type",
+        "zone": "Zone",
+        "uuid": "UUID",
+        "created": "Created",
+        "updated": "Updated"
+      },
+      "addModal": {
+        "title": "Add device",
+        "description": "Device is added by installing the agent on PC/terminal and authorization by code.",
+        "step1": "Step 1 – download IZI installer",
+        "downloadButton": "Download IZI installer",
+        "step2": "Step 2 – install on PC",
+        "supportedVersions": "Supported versions:",
+        "step3": "Step 3 – authorize device",
+        "step3Description1": "During installation, the agent will request a code.",
+        "step3Description2": "Enter the code in the agent to link the device to the club.",
+        "generateCode": "Generate code",
+        "codeValidFor": "Code will be valid for 4 hours.",
+        "validFor": "Valid for: {time}",
+        "regenerateCode": "Regenerate",
+        "close": "Close"
+      }
+    }
+  },
+  "ru": {
+    "devices": {
+      "modal": {
+        "editTitle": "Редактировать устройство",
+        "viewTitle": "Просмотр устройства",
+        "editDescription": "Редактировать информацию об устройстве",
+        "viewDescription": "Просмотр информации об устройстве",
+        "fields": {
+          "name": "Название устройства",
+          "namePlaceholder": "Введите название устройства (только цифры, макс. {maxLength} символов)...",
+          "zone": "Зона",
+          "zonePlaceholder": "Выберите зону..."
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет устройств",
+        "emptyDescription": "Создайте первое устройство для начала работы",
+        "emptyDescriptionWithFilters": "Устройств по выбранным критериям не найдено",
+        "emptyArchive": "Архив пуст",
+        "columns": {
+          "device": "Устройство",
+          "zone": "Зона",
+          "uuid": "UUID",
+          "type": "Тип"
+        },
+        "zone": {
+          "noZone": "Без зоны"
+        }
+      },
+      "device": {
+        "update": {
+          "success": "Устройство «{name}» сохранено"
+        },
+        "restore": {
+          "success": "Устройство «{name}» восстановлено"
+        },
+        "archive": {
+          "success": "Устройство «{name}» архивировано"
+        }
+      },
+      "actions": {
+        "addDevice": "Добавить устройство"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск устройств (мин. 2 символа)...",
+        "allZones": "Все зоны",
+        "allTypes": "Все типы"
+      },
+      "errors": {
+        "nameRequired": "Название устройства обязательно",
+        "nameInvalid": "Название устройства должно содержать только цифры и быть не более {maxLength} символов"
+      },
+      "view": {
+        "name": "Название",
+        "type": "Тип",
+        "zone": "Зона",
+        "uuid": "UUID",
+        "created": "Создано",
+        "updated": "Обновлено"
+      },
+      "addModal": {
+        "title": "Добавить устройство",
+        "description": "Устройство добавляется через установку агента на ПК/терминал и авторизацию по коду.",
+        "step1": "Шаг 1 – скачайте установщик IZI",
+        "downloadButton": "Скачать установщик IZI",
+        "step2": "Шаг 2 – установите на ПК",
+        "supportedVersions": "Поддерживаемые версии:",
+        "step3": "Шаг 3 — авторизовать устройство",
+        "step3Description1": "Во время установки агент запросит код.",
+        "step3Description2": "Введите код в агенте, чтобы привязать устройство к клубу.",
+        "generateCode": "Сгенерировать код",
+        "codeValidFor": "Код будет действителен 4 часа.",
+        "validFor": "Действителен: {time}",
+        "regenerateCode": "Сгенерировать заново",
+        "close": "Закрыть"
+      }
+    }
+  },
+  "ar": {
+    "devices": {
+      "modal": {
+        "editTitle": "تعديل الجهاز",
+        "viewTitle": "عرض الجهاز",
+        "editDescription": "تعديل معلومات الجهاز",
+        "viewDescription": "عرض معلومات الجهاز",
+        "fields": {
+          "name": "اسم الجهاز",
+          "namePlaceholder": "أدخل اسم الجهاز (أرقام فقط، بحد أقصى {maxLength} أحرف)...",
+          "zone": "المنطقة",
+          "zonePlaceholder": "اختر المنطقة..."
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد أجهزة",
+        "emptyDescription": "أنشئ جهازك الأول للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على أجهزة مطابقة للمعايير المحددة",
+        "emptyArchive": "الأرشيف فارغ",
+        "columns": {
+          "device": "الجهاز",
+          "zone": "المنطقة",
+          "uuid": "UUID",
+          "type": "النوع"
+        },
+        "zone": {
+          "noZone": "بدون منطقة"
+        }
+      },
+      "device": {
+        "update": {
+          "success": "تم حفظ الجهاز \"{name}\""
+        },
+        "restore": {
+          "success": "تم استعادة الجهاز \"{name}\""
+        },
+        "archive": {
+          "success": "تم أرشفة الجهاز \"{name}\""
+        }
+      },
+      "actions": {
+        "addDevice": "إضافة جهاز"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن الأجهزة (الحد الأدنى حرفان)...",
+        "allZones": "جميع المناطق",
+        "allTypes": "جميع الأنواع"
+      },
+      "errors": {
+        "nameRequired": "اسم الجهاز مطلوب",
+        "nameInvalid": "يجب أن يحتوي اسم الجهاز على أرقام فقط ويكون بحد أقصى {maxLength} أحرف"
+      },
+      "view": {
+        "name": "الاسم",
+        "type": "النوع",
+        "zone": "المنطقة",
+        "uuid": "UUID",
+        "created": "تم الإنشاء",
+        "updated": "تم التحديث"
+      },
+      "addModal": {
+        "title": "إضافة جهاز",
+        "description": "يتم إضافة الجهاز عن طريق تثبيت الوكيل على الكمبيوتر/الطرفية والتفويض بالرمز.",
+        "step1": "الخطوة 1 – تنزيل مثبت IZI",
+        "downloadButton": "تنزيل مثبت IZI",
+        "step2": "الخطوة 2 – التثبيت على الكمبيوتر",
+        "supportedVersions": "الإصدارات المدعومة:",
+        "step3": "الخطوة 3 – تفويض الجهاز",
+        "step3Description1": "أثناء التثبيت، سيطلب الوكيل رمزًا.",
+        "step3Description2": "أدخل الرمز في الوكيل لربط الجهاز بالنادي.",
+        "generateCode": "إنشاء رمز",
+        "codeValidFor": "سيكون الرمز صالحًا لمدة 4 ساعات.",
+        "validFor": "صالح لمدة: {time}",
+        "regenerateCode": "إنشاء جديد",
+        "close": "إغلاق"
+      }
+    }
+  }
+}

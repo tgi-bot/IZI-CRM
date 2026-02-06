@@ -1,0 +1,1 @@
+export { PaymentsConfigs } from './PaymentsConfigs';

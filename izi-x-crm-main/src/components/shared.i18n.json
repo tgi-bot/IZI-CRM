@@ -1,0 +1,260 @@
+{
+  "en": {
+    "actions": {
+      "add": "Add",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "remove": "Remove"
+    },
+    "formFields": {
+      "from": "From",
+      "search": "Search (min 2 characters)...",
+      "to": "To"
+    },
+    "common": {
+      "clickToEdit": "Click to edit",
+      "close": "Close",
+      "deletedSuccessfully": "Deleted successfully",
+      "loading": "Loading...",
+      "notAvailable": "—",
+      "yes": "Yes",
+      "no": "No",
+      "viewSwitcher": {
+        "organizations": "Organizations",
+        "clubs": "Clubs",
+        "clubsDisabled": "No clubs available. Please create a club first."
+      },
+      "entityUi": {
+        "summary": {
+          "total": "Total",
+          "paid": "Paid",
+          "remaining": "Remaining"
+        },
+        "list": {
+          "empty": "No items"
+        },
+        "metadata": {
+          "title": "Additional information"
+        },
+        "loading": "Loading..."
+      },
+      "hold": {
+        "view": {
+          "start": "Start",
+          "end": "End",
+          "reason": "Reason",
+          "device": "Device",
+          "id": "Hold ID"
+        }
+      },
+      "entityTitles": {
+        "hold": "Hold",
+        "session": "Session",
+        "transaction": "Transaction",
+        "player": "Player",
+        "order": "Order",
+        "product": "Product",
+        "device": "Device",
+        "zone": "Zone",
+        "combo": "Combo",
+        "tariff": "Tariff",
+        "playerTariff": "Player tariff",
+        "playerProduct": "Player product",
+        "playerCombo": "Player combo",
+        "productOrder": "Product order",
+        "promoCodeActivation": "Promo code activation"
+      }
+    },
+    "pageHeader": {
+      "showActive": "Show active",
+      "showArchive": "Show archive"
+    },
+    "themeSwitcher": {
+      "menu": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System",
+        "systemTooltip": "Follow system theme"
+      },
+      "button": {
+        "aria": {
+          "light": "Theme: light",
+          "dark": "Theme: dark",
+          "system": "Theme: system"
+        }
+      }
+    }
+  },
+  "ru": {
+    "actions": {
+      "add": "Добавить",
+      "cancel": "Отмена",
+      "confirm": "Подтвердить",
+      "remove": "Удалить"
+    },
+    "formFields": {
+      "from": "От",
+      "search": "Поиск (мин. 2 символа)...",
+      "to": "До"
+    },
+    "common": {
+      "clickToEdit": "Нажмите для редактирования",
+      "close": "Закрыть",
+      "deletedSuccessfully": "Удалено успешно",
+      "loading": "Загрузка...",
+      "notAvailable": "—",
+      "yes": "Да",
+      "no": "Нет",
+      "viewSwitcher": {
+        "organizations": "Организации",
+        "clubs": "Клубы",
+        "clubsDisabled": "Клубы недоступны. Пожалуйста, сначала создайте клуб."
+      },
+      "entityUi": {
+        "summary": {
+          "total": "Итого",
+          "paid": "Оплачено",
+          "remaining": "Остаток"
+        },
+        "list": {
+          "empty": "Элементы отсутствуют"
+        },
+        "metadata": {
+          "title": "Дополнительная информация"
+        },
+        "loading": "Загрузка..."
+      },
+      "hold": {
+        "view": {
+          "start": "Начало",
+          "end": "Окончание",
+          "reason": "Причина",
+          "device": "Устройство",
+          "id": "ID удержания"
+        }
+      },
+      "entityTitles": {
+        "hold": "Удержание",
+        "session": "Сессия",
+        "transaction": "Транзакция",
+        "player": "Игрок",
+        "order": "Заказ",
+        "product": "Товар",
+        "device": "Устройство",
+        "zone": "Зона",
+        "combo": "Комбо",
+        "tariff": "Тариф",
+        "playerTariff": "Тариф игрока",
+        "playerProduct": "Товар игрока",
+        "playerCombo": "Комбо игрока",
+        "productOrder": "Заказ товаров",
+        "promoCodeActivation": "Активация промокода"
+      }
+    },
+    "pageHeader": {
+      "showActive": "Показать активные",
+      "showArchive": "Показать архив"
+    },
+    "themeSwitcher": {
+      "menu": {
+        "light": "Светлая",
+        "dark": "Тёмная",
+        "system": "Системная",
+        "systemTooltip": "Следовать системной теме"
+      },
+      "button": {
+        "aria": {
+          "light": "Тема: светлая",
+          "dark": "Тема: тёмная",
+          "system": "Тема: системная"
+        }
+      }
+    }
+  },
+  "ar": {
+    "actions": {
+      "add": "إضافة",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد",
+      "remove": "إزالة"
+    },
+    "formFields": {
+      "from": "من",
+      "search": "بحث (الحد الأدنى حرفان)...",
+      "to": "إلى"
+    },
+    "common": {
+      "clickToEdit": "انقر للتحرير",
+      "close": "إغلاق",
+      "deletedSuccessfully": "تم الحذف بنجاح",
+      "loading": "جاري التحميل...",
+      "notAvailable": "—",
+      "yes": "نعم",
+      "no": "لا",
+      "viewSwitcher": {
+        "organizations": "المنظمات",
+        "clubs": "الأندية",
+        "clubsDisabled": "الأندية غير متاحة. يرجى إنشاء نادٍ أولاً."
+      },
+      "entityUi": {
+        "summary": {
+          "total": "الإجمالي",
+          "paid": "المدفوع",
+          "remaining": "المتبقي"
+        },
+        "list": {
+          "empty": "لا توجد عناصر"
+        },
+        "metadata": {
+          "title": "معلومات إضافية"
+        },
+        "loading": "جاري التحميل..."
+      },
+      "hold": {
+        "view": {
+          "start": "البداية",
+          "end": "النهاية",
+          "reason": "السبب",
+          "device": "الجهاز",
+          "id": "معرف الاحتجاز"
+        }
+      },
+      "entityTitles": {
+        "hold": "الاحتجاز",
+        "session": "الجلسة",
+        "transaction": "المعاملة",
+        "player": "اللاعب",
+        "order": "الطلب",
+        "product": "المنتج",
+        "device": "الجهاز",
+        "zone": "المنطقة",
+        "combo": "كومبو",
+        "tariff": "التعرفة",
+        "playerTariff": "تعرفة اللاعب",
+        "playerProduct": "منتج اللاعب",
+        "playerCombo": "كومبو اللاعب",
+        "productOrder": "طلب المنتجات",
+        "promoCodeActivation": "تفعيل رمز الترويج"
+      }
+    },
+    "pageHeader": {
+      "showActive": "إظهار النشطة",
+      "showArchive": "إظهار الأرشيف"
+    },
+    "themeSwitcher": {
+      "menu": {
+        "light": "فاتح",
+        "dark": "داكن",
+        "system": "النظام",
+        "systemTooltip": "اتباع سمة النظام"
+      },
+      "button": {
+        "aria": {
+          "light": "السمة: فاتح",
+          "dark": "السمة: داكن",
+          "system": "السمة: النظام"
+        }
+      }
+    }
+  }
+}

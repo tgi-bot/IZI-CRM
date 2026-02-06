@@ -1,0 +1,75 @@
+# Tariff discounts (CRM)
+
+fragment TariffDiscountRuleFields on TariffDiscountRule {
+  id
+  clubId
+  tariffGroupIds
+  tariffIds
+  playerGroupIds
+  percent
+  createdAt
+  updatedAt
+}
+
+query GetTariffDiscountRules(
+  $filters: TariffDiscountRuleFilters!
+  $limit: Int = 100
+  $offset: NonNegativeInt = 0
+) {
+  tariffDiscountRules(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...TariffDiscountRuleFields
+    }
+    totalCount
+  }
+}
+
+query GetTariffDiscountRuleOptions(
+  $tariffGroupFilters: TariffGroupFilters!
+  $tariffFilters: TariffFilters!
+  $playerGroupFilters: PlayerGroupFilters!
+) {
+  tariffGroups(filters: $tariffGroupFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+  tariffs(filters: $tariffFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+  playerGroups(filters: $playerGroupFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+}
+
+mutation CreateTariffDiscountRule($input: CreateTariffDiscountRuleInput!) {
+  createTariffDiscountRule(input: $input) {
+    rule {
+      ...TariffDiscountRuleFields
+    }
+  }
+}
+
+mutation UpdateTariffDiscountRule($id: ID!, $input: UpdateTariffDiscountRuleInput!) {
+  updateTariffDiscountRule(id: $id, input: $input) {
+    rule {
+      ...TariffDiscountRuleFields
+    }
+  }
+}
+
+mutation DeleteTariffDiscountRule($id: ID!) {
+  deleteTariffDiscountRule(id: $id) {
+    success
+  }
+}
+
+
+

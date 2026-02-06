@@ -1,0 +1,52 @@
+# Фрагмент полей зоны (используется в queries/mutations)
+fragment ZoneFields on Zone {
+  id
+  clubId
+  name
+  sortOrder
+  deviceCount
+  createdAt
+  updatedAt
+}
+
+# Получить зону по ID
+query GetZone($id: ID!) {
+  zone(id: $id) {
+    ...ZoneFields
+  }
+}
+
+# Список зон клуба
+query GetZones($filters: ZoneFilters!, $limit: Int = 50, $offset: Int = 0) {
+  zones(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ZoneFields
+    }
+    totalCount
+  }
+}
+
+# Создать зону
+mutation CreateZone($input: CreateZoneInput!) {
+  createZone(input: $input) {
+    zone {
+      ...ZoneFields
+    }
+  }
+}
+
+# Обновить зону
+mutation UpdateZone($clubId: ID!, $id: ID!, $input: UpdateZoneInput!) {
+  updateZone(clubId: $clubId, id: $id, input: $input) {
+    zone {
+      ...ZoneFields
+    }
+  }
+}
+
+# Удалить зону
+mutation DeleteZone($clubId: ID!, $id: ID!) {
+  deleteZone(clubId: $clubId, id: $id) {
+    success
+  }
+}

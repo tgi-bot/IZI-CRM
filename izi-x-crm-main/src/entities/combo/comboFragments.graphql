@@ -1,0 +1,7 @@
+fragment ComboListItem on Combo {
+  id
+  name
+  price {
+    minor
+  }
+}

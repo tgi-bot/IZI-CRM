@@ -1,0 +1,93 @@
+# Фрагмент полей конфигурации метода оплаты клуба
+fragment ClubPaymentMethodConfigFields on ClubPaymentMethodConfig {
+  clubId
+  method
+  organizationPaymentProviderId
+  createdAt
+  updatedAt
+  club {
+    id
+    name
+  }
+  organizationPaymentProvider {
+    ...OrganizationPaymentProviderFields
+  }
+}
+
+# Фрагмент полей конфигурации кассового провайдера клуба
+fragment ClubCashboxProviderConfigFields on ClubCashboxProviderConfig {
+  clubId
+  organizationCashboxProviderId
+  createdAt
+  updatedAt
+  club {
+    id
+    name
+  }
+  organizationCashboxProvider {
+    id
+    adapter
+    countryCode
+  }
+}
+
+# Список конфигураций методов оплаты клубов
+query GetClubPaymentMethodConfigs(
+  $limit: Int = 50
+  $offset: Int = 0
+  $filters: ClubPaymentMethodConfigFilters!
+) {
+  clubPaymentMethodConfigs(limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...ClubPaymentMethodConfigFields
+    }
+    totalCount
+  }
+}
+
+# Получить конфигурацию метода оплаты клуба
+query GetClubPaymentMethodConfig($clubId: ID!, $method: PaymentMethod!) {
+  clubPaymentMethodConfig(clubId: $clubId, method: $method) {
+    ...ClubPaymentMethodConfigFields
+  }
+}
+
+# Установить конфигурации методов оплаты для клуба
+mutation SetClubPaymentMethodConfigs($input: SetClubPaymentMethodConfigsInput!) {
+  setClubPaymentMethodConfigs(input: $input) {
+    items {
+      ...ClubPaymentMethodConfigFields
+    }
+  }
+}
+
+# Список конфигураций кассовых провайдеров клубов
+query GetClubCashboxProviderConfigs(
+  $limit: Int = 50
+  $offset: Int = 0
+  $filters: ClubCashboxProviderConfigFilters!
+) {
+  clubCashboxProviderConfigs(limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...ClubCashboxProviderConfigFields
+    }
+    totalCount
+  }
+}
+
+# Получить конфигурацию кассового провайдера клуба
+query GetClubCashboxProviderConfig($clubId: ID!) {
+  clubCashboxProviderConfig(clubId: $clubId) {
+    ...ClubCashboxProviderConfigFields
+  }
+}
+
+# Установить конфигурацию кассового провайдера для клуба
+mutation SetClubCashboxProviderConfig($input: SetClubCashboxProviderConfigInput!) {
+  setClubCashboxProviderConfig(input: $input) {
+    clubCashboxProviderConfig {
+      ...ClubCashboxProviderConfigFields
+    }
+  }
+}
+

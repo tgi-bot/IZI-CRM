@@ -1,0 +1,32 @@
+{
+  "en": {
+    "register": {
+      "title": "CREATE ACCOUNT",
+      "subtitle": "IZI-X",
+      "name": "Name",
+      "password": "Password",
+      "register": "Register",
+      "back": "Back"
+    }
+  },
+  "ru": {
+    "register": {
+      "title": "СОЗДАТЬ АККАУНТ",
+      "subtitle": "IZI-X",
+      "name": "Имя",
+      "password": "Пароль",
+      "register": "Зарегистрироваться",
+      "back": "Назад"
+    }
+  },
+  "ar": {
+    "register": {
+      "title": "إنشاء حساب",
+      "subtitle": "IZI-X",
+      "name": "الاسم",
+      "password": "كلمة المرور",
+      "register": "التسجيل",
+      "back": "رجوع"
+    }
+  }
+}

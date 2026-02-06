@@ -1,0 +1,75 @@
+# Screensaver rules (CRM)
+
+fragment ScreensaverRuleFields on ScreensaverRule {
+  id
+  clubId
+  name
+  scheduleId
+  schedule {
+    id
+    name
+  }
+  targetDeviceIds
+  targetDevices {
+    id
+    name
+    zoneId
+  }
+  targetZoneIds
+  targetZones {
+    id
+    name
+  }
+  mediaIds
+  media {
+    id
+    url
+    type
+  }
+  sortOrder
+  createdAt
+  updatedAt
+  deletedAt
+}
+
+query GetScreensaverRules(
+  $filters: ScreensaverRuleFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  screensaverRules(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ScreensaverRuleFields
+    }
+    totalCount
+  }
+}
+
+query GetScreensaverRule($id: ID!) {
+  screensaverRule(id: $id) {
+    ...ScreensaverRuleFields
+  }
+}
+
+mutation CreateScreensaverRule($input: CreateScreensaverRuleInput!) {
+  createScreensaverRule(input: $input) {
+    rule {
+      ...ScreensaverRuleFields
+    }
+  }
+}
+
+mutation UpdateScreensaverRule($id: ID!, $input: UpdateScreensaverRuleInput!) {
+  updateScreensaverRule(id: $id, input: $input) {
+    rule {
+      ...ScreensaverRuleFields
+    }
+  }
+}
+
+mutation DeleteScreensaverRule($id: ID!) {
+  deleteScreensaverRule(id: $id) {
+    success
+  }
+}
+

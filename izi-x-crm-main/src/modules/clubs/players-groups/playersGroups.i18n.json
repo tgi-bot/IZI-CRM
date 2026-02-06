@@ -1,0 +1,167 @@
+{
+  "en": {
+    "playersGroups": {
+      "modal": {
+        "createTitle": "New player group",
+        "editTitle": "Edit player group",
+        "viewTitle": "View player group",
+        "createDescription": "Create a new player group",
+        "editDescription": "Configure player group settings",
+        "viewDescription": "View player group details",
+        "fields": {
+          "name": "Group name",
+          "namePlaceholder": "Enter group name...",
+          "description": "Description",
+          "descriptionPlaceholder": "Enter group description (optional)..."
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "table": {
+        "columns": {
+          "name": "Group",
+          "description": "Description",
+          "playersCount": "Players",
+          "updatedAt": "Updated"
+        },
+        "emptyTitle": "No player groups",
+        "emptyDescription": "Create your first player group",
+        "emptyDescriptionWithFilters": "No player groups found matching the selected criteria"
+      },
+      "actions": {
+        "addGroup": "Add"
+      },
+      "filters": {
+        "searchPlaceholder": "Search groups (min. 2 characters)..."
+      },
+      "group": {
+        "create": {
+          "success": "Player group \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Player group \"{name}\" updated successfully"
+        }
+      },
+      "confirm": {
+        "deleteGroup": {
+          "title": "Delete player group?",
+          "description": "Are you sure you want to delete player group \"{name}\"? This action cannot be undone."
+        }
+      },
+      "errors": {
+        "nameRequired": "Group name is required"
+      }
+    }
+  },
+  "ru": {
+    "playersGroups": {
+      "modal": {
+        "createTitle": "Новая группа игроков",
+        "editTitle": "Редактировать группу игроков",
+        "viewTitle": "Просмотр группы игроков",
+        "createDescription": "Создайте новую группу игроков",
+        "editDescription": "Настройте параметры группы игроков",
+        "viewDescription": "Просмотр деталей группы игроков",
+        "fields": {
+          "name": "Название группы",
+          "namePlaceholder": "Введите название группы...",
+          "description": "Описание",
+          "descriptionPlaceholder": "Введите описание группы (необязательно)..."
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "table": {
+        "columns": {
+          "name": "Группа",
+          "description": "Описание",
+          "playersCount": "Игроки",
+          "updatedAt": "Обновлено"
+        },
+        "emptyTitle": "Нет групп игроков",
+        "emptyDescription": "Создайте первую группу игроков",
+        "emptyDescriptionWithFilters": "Групп игроков по выбранным критериям не найдено"
+      },
+      "actions": {
+        "addGroup": "Добавить"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск групп (мин. 2 символа)..."
+      },
+      "group": {
+        "create": {
+          "success": "Группа игроков \"{name}\" успешно создана"
+        },
+        "update": {
+          "success": "Группа игроков \"{name}\" успешно обновлена"
+        }
+      },
+      "confirm": {
+        "deleteGroup": {
+          "title": "Удалить группу игроков?",
+          "description": "Вы уверены, что хотите удалить группу игроков \"{name}\"? Это действие нельзя отменить."
+        }
+      },
+      "errors": {
+        "nameRequired": "Название группы обязательно"
+      }
+    }
+  },
+  "ar": {
+    "playersGroups": {
+      "modal": {
+        "createTitle": "مجموعة لاعبين جديدة",
+        "editTitle": "تعديل مجموعة اللاعبين",
+        "viewTitle": "عرض مجموعة اللاعبين",
+        "createDescription": "إنشاء مجموعة لاعبين جديدة",
+        "editDescription": "تكوين إعدادات مجموعة اللاعبين",
+        "viewDescription": "عرض تفاصيل مجموعة اللاعبين",
+        "fields": {
+          "name": "اسم المجموعة",
+          "namePlaceholder": "أدخل اسم المجموعة...",
+          "description": "الوصف",
+          "descriptionPlaceholder": "أدخل وصف المجموعة (اختياري)..."
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "table": {
+        "columns": {
+          "name": "المجموعة",
+          "description": "الوصف",
+          "playersCount": "اللاعبون",
+          "updatedAt": "تم التحديث"
+        },
+        "emptyTitle": "لا توجد مجموعات لاعبين",
+        "emptyDescription": "أنشئ أول مجموعة لاعبين",
+        "emptyDescriptionWithFilters": "لم يتم العثور على مجموعات لاعبين مطابقة للمعايير المحددة"
+      },
+      "actions": {
+        "addGroup": "إضافة"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن المجموعات (الحد الأدنى حرفان)..."
+      },
+      "group": {
+        "create": {
+          "success": "تم إنشاء مجموعة اللاعبين \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث مجموعة اللاعبين \"{name}\" بنجاح"
+        }
+      },
+      "confirm": {
+        "deleteGroup": {
+          "title": "حذف مجموعة اللاعبين؟",
+          "description": "هل أنت متأكد من أنك تريد حذف مجموعة اللاعبين \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "errors": {
+        "nameRequired": "اسم المجموعة مطلوب"
+      }
+    }
+  }
+}

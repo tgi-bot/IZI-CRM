@@ -1,0 +1,24 @@
+# Фрагмент полей кампании
+fragment CampaignFields on Campaign {
+  id
+  name
+  status
+  createdAt
+  totalTargetPlayers
+  successCountPlayers
+  clickedCount
+}
+
+# Список кампаний организации
+query GetCampaigns(
+  $organizationId: ID!
+  $limit: Int = 50
+  $offset: Int = 0
+) {
+  campaigns(organizationId: $organizationId, limit: $limit, offset: $offset) {
+    items {
+      ...CampaignFields
+    }
+    totalCount
+  }
+}

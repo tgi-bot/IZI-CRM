@@ -1,0 +1,17 @@
+{
+  "en": {
+    "headerFilters": {
+      "resetFilters": "Reset filters"
+    }
+  },
+  "ru": {
+    "headerFilters": {
+      "resetFilters": "Сбросить фильтры"
+    }
+  },
+  "ar": {
+    "headerFilters": {
+      "resetFilters": "إعادة تعيين المرشحات"
+    }
+  }
+}

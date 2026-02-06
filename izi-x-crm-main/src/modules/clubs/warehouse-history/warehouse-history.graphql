@@ -1,0 +1,38 @@
+# Фрагмент для операции
+fragment WarehouseOperationFields on WarehouseOperation {
+  id
+  type
+  reason
+  createdAt
+  itemsCount
+  createdByUser {
+    id
+    name
+    email
+  }
+  items {
+    id
+    product {
+      id
+      name
+    }
+    quantity
+    stockBefore
+    stockAfter
+  }
+}
+
+query GetWarehouseOperations(
+  $filters: WarehouseOperationFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  warehouseOperations(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...WarehouseOperationFields
+    }
+    totalCount
+  }
+}
+
+

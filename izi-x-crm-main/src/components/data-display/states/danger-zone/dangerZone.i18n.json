@@ -1,0 +1,20 @@
+{
+  "en": {
+    "dangerZone": {
+      "title": "Danger Zone",
+      "description": "Irreversible actions. Please be careful."
+    }
+  },
+  "ru": {
+    "dangerZone": {
+      "title": "Опасная зона",
+      "description": "Необратимые действия. Будьте осторожны."
+    }
+  },
+  "ar": {
+    "dangerZone": {
+      "title": "منطقة الخطر",
+      "description": "إجراءات لا رجعة فيها. يرجى الحذر."
+    }
+  }
+}

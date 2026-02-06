@@ -1,0 +1,16 @@
+fragment PlayerProductListItem on PlayerProduct {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  productId
+  playerComboId
+  comment
+  product {
+    name
+  }
+}

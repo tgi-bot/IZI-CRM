@@ -1,0 +1,437 @@
+{
+  "en": {
+    "tariffs": {
+      "refundPolicy": {
+        "title": "Refund policy",
+        "description": "Configure remaining time behavior on manual session end and possible refund when the purchased tariff becomes exhausted/expired.",
+        "earlyEnd": {
+          "label": "Remaining time on early end",
+          "tooltip": "KEEP: remaining time stays available in the purchased tariff. BURN: remaining time is consumed and cannot be used later.",
+          "keep": "Keep remaining time",
+          "burn": "Burn remaining time"
+        },
+        "refund": {
+          "label": "Refund on manual end",
+          "tooltip": "Applied only when a session is ended manually. If the purchased tariff becomes expired after ending the session, the system credits BONUS balance pro‑rata by remaining value.",
+          "disabled": "Disabled",
+          "manualEndProRataRemainingValueToBonus": "Manual end → if expired, credit BONUS pro‑rata"
+        }
+      },
+      "modal": {
+        "createTitle": "New tariff",
+        "editTitle": "Edit tariff",
+        "viewTitle": "View tariff",
+        "createDescription": "Create a new tariff",
+        "editDescription": "Edit tariff information",
+        "viewDescription": "View tariff information",
+        "fields": {
+          "name": "Tariff name",
+          "namePlaceholder": "Enter tariff name...",
+          "tariffGroup": "Tariff group",
+          "tariffGroupPlaceholder": "Select tariff group...",
+          "description": "Description",
+          "descriptionPlaceholder": "Enter description...",
+          "maxBonusPercent": "Max bonus percent"
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "list": {
+        "emptyTitle": "No tariffs",
+        "emptyDescription": "Add your first tariff to get started",
+        "emptyDescriptionWithFilters": "No tariffs found matching the selected criteria",
+        "emptyArchive": "Archive is empty",
+        "archive": "Archive",
+        "noGroup": "No group",
+        "view": "View",
+        "pagination": {
+          "total": "{from}-{to} of {total} tariffs"
+        }
+      },
+      "filters": {
+        "searchPlaceholder": "Search tariffs (min 2 characters)...",
+        "tariffGroupPlaceholder": "All tariff groups",
+        "channelPlaceholder": "Purchase channel"
+      },
+      "actions": {
+        "addTariff": "Add"
+      },
+      "tariff": {
+        "create": {
+          "success": "Tariff \"{name}\" created"
+        },
+        "update": {
+          "success": "Tariff \"{name}\" saved"
+        },
+        "archive": {
+          "success": "Tariff \"{name}\" archived"
+        },
+        "restore": {
+          "success": "Tariff \"{name}\" restored"
+        }
+      },
+      "errors": {
+        "nameRequired": "Tariff name is required",
+        "salesPoliciesRequired": "At least one sales policy is required",
+        "usagePoliciesRequired": "At least one usage policy is required",
+        "usagePolicyAtLeastOneZoneRequired": "At least one zone must have a price greater than 0",
+        "usagePolicyInvalidPrice": "All prices must be greater than or equal to 0",
+        "expirationRuleValueRequired": "Expiration rule value must be greater than 0",
+        "expirationRuleDateRequired": "Expiration date must be selected",
+        "expirationRuleDateNotInPast": "Expiration date cannot be in the past"
+      },
+      "view": {
+        "name": "Name",
+        "tariffGroup": "Tariff group",
+        "description": "Description",
+        "expirationRules": "Expiration rules",
+        "salesPolicies": "Sales policies",
+        "usagePolicies": "Usage policies",
+        "tariffId": "Tariff ID:",
+        "created": "Created:",
+        "updated": "Updated:",
+        "startSchedule": "Start:",
+        "extraFinishSchedule": "Extra finish:",
+        "extraFinishScheduleNotSet": "Extra finish not set",
+        "pricesByZone": "Prices by zone:",
+        "noZonesConfigured": "No zones configured",
+        "purchaseChannels": "Purchase channels:",
+        "allChannels": "Sales channels not selected",
+        "scheduleId": "Schedule #{id}"
+      },
+      "expirationRule": {
+        "example": {
+          "timeFromPurchase": "Tariff expires in {value} {unit} after purchase",
+          "timeFromFirstUse": "Tariff expires in {value} {unit} after first use",
+          "totalPlayTime": "Tariff expires after using {value} {unit} of total session time",
+          "uses": "Tariff expires after {value} {uses}",
+          "usesSingular": "use",
+          "usesPlural": "uses",
+          "fixedDate": "Tariff will be valid until {date} (exclusive)",
+          "fixedDateDefault": "Tariff will be valid until specified date (exclusive)"
+        }
+      },
+      "components": {
+        "expirationConditions": {
+          "title": "Expiration conditions",
+          "description": "Configure conditions when tariff expires. If multiple conditions are added, tariff expires when any of them triggers (OR logic).",
+          "addCondition": "Add condition",
+          "ruleTypePlaceholder": "Select condition type",
+          "valuePlaceholder": "Value",
+          "sessionsCountPlaceholder": "Number of sessions",
+          "datePlaceholder": "Select date"
+        },
+        "salesPolicy": {
+          "title": "Sales policy *",
+          "description": "Configure when and where tariff is available for purchase. If there is no active sales policy, tariff cannot be purchased.",
+          "addPolicy": "Add sales policy",
+          "scheduleLabel": "Schedule",
+          "channelsLabel": "Purchase channels",
+          "allChannelsPlaceholder": "Select purchase channels"
+        },
+        "usagePolicy": {
+          "title": "Usage policy and prices *",
+          "description": "Configure tariff usage modes and prices by zones. One tariff can have multiple usage policies for different schedules.",
+          "addPolicy": "Add usage policy",
+          "startScheduleLabel": "Start schedule",
+          "extraFinishScheduleLabel": "Additional finish schedule (optional)",
+          "pricesByZoneLabel": "Prices by zone *",
+          "pricesByZoneDescription": "Set prices for each zone. Leave 0 or empty to exclude zone from this policy.",
+          "noZonesAvailable": "No zones available. Please create zones first.",
+          "notSetPlaceholder": "Not set"
+        }
+      }
+    }
+  },
+  "ru": {
+    "tariffs": {
+      "refundPolicy": {
+        "title": "Политика возврата",
+        "description": "Настройте поведение остатка времени при ручном завершении сессии и возможный возврат при исчерпании/истечении купленного тарифа.",
+        "earlyEnd": {
+          "label": "Остаток времени при раннем завершении",
+          "tooltip": "Сохранять: остаток времени остаётся доступным в купленном тарифе. Сжигать: остаток времени списывается и больше недоступен.",
+          "keep": "Сохранять остаток",
+          "burn": "Сжигать остаток"
+        },
+        "refund": {
+          "label": "Возврат при ручном завершении",
+          "tooltip": "Применяется только при ручном завершении сессии. Если после завершения сессии купленный тариф стал исчерпан/истёк, система начисляет BONUS пропорционально оставшейся стоимости.",
+          "disabled": "Выключен",
+          "manualEndProRataRemainingValueToBonus": "Ручное завершение → если исчерпан/истёк, начислить BONUS пропорционально"
+        }
+      },
+      "modal": {
+        "createTitle": "Новый тариф",
+        "editTitle": "Редактировать тариф",
+        "viewTitle": "Просмотр тарифа",
+        "createDescription": "Создать новый тариф",
+        "editDescription": "Редактировать информацию о тарифе",
+        "viewDescription": "Просмотр информации о тарифе",
+        "fields": {
+          "name": "Название тарифа",
+          "namePlaceholder": "Введите название тарифа...",
+          "tariffGroup": "Группа тарифов",
+          "tariffGroupPlaceholder": "Выберите группу тарифов...",
+          "description": "Описание",
+          "descriptionPlaceholder": "Введите описание...",
+          "maxBonusPercent": "Максимальный процент бонуса"
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет тарифов",
+        "emptyDescription": "Добавьте первый тариф для начала работы",
+        "emptyDescriptionWithFilters": "Тарифов по выбранным критериям не найдено",
+        "emptyArchive": "Архив пуст",
+        "archive": "Архив",
+        "noGroup": "Без группы",
+        "view": "Просмотр",
+        "pagination": {
+          "total": "{from}-{to} из {total} тарифов"
+        }
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск тарифов (мин. 2 символа)...",
+        "tariffGroupPlaceholder": "Все группы тарифов",
+        "channelPlaceholder": "Канал покупки"
+      },
+      "actions": {
+        "addTariff": "Добавить"
+      },
+      "tariff": {
+        "create": {
+          "success": "Тариф \"{name}\" создан"
+        },
+        "update": {
+          "success": "Тариф \"{name}\" сохранен"
+        },
+        "archive": {
+          "success": "Тариф \"{name}\" архивирован"
+        },
+        "restore": {
+          "success": "Тариф \"{name}\" восстановлен"
+        }
+      },
+      "errors": {
+        "nameRequired": "Название тарифа обязательно",
+        "salesPoliciesRequired": "Необходима хотя бы одна политика продаж",
+        "usagePoliciesRequired": "Необходима хотя бы одна политика использования",
+        "usagePolicyAtLeastOneZoneRequired": "Хотя бы одна зона должна иметь цену больше 0",
+        "usagePolicyInvalidPrice": "Все цены должны быть больше или равны 0",
+        "expirationRuleValueRequired": "Значение условия истечения должно быть больше 0",
+        "expirationRuleDateRequired": "Необходимо выбрать дату истечения",
+        "expirationRuleDateNotInPast": "Дата истечения не может быть в прошлом"
+      },
+      "view": {
+        "name": "Название",
+        "tariffGroup": "Группа тарифов",
+        "description": "Описание",
+        "expirationRules": "Правила истечения",
+        "salesPolicies": "Политики продаж",
+        "usagePolicies": "Политики использования",
+        "tariffId": "ID тарифа:",
+        "created": "Создан:",
+        "updated": "Обновлен:",
+        "startSchedule": "Старт:",
+        "extraFinishSchedule": "Доп. завершение:",
+        "extraFinishScheduleNotSet": "Доп. завершение не задано",
+        "pricesByZone": "Цены по зонам:",
+        "noZonesConfigured": "Зоны не настроены",
+        "purchaseChannels": "Каналы покупки:",
+        "allChannels": "Каналы продаж не выбраны",
+        "scheduleId": "Расписание #{id}"
+      },
+      "expirationRule": {
+        "example": {
+          "timeFromPurchase": "Тариф истечет через {value} {unit} после покупки",
+          "timeFromFirstUse": "Тариф истечет через {value} {unit} после первого использования",
+          "totalPlayTime": "Тариф истечет после использования {value} {unit} суммарного времени сессий",
+          "uses": "Тариф истечет после {value} {uses}",
+          "usesSingular": "использования",
+          "usesPlural": "использований",
+          "fixedDate": "Тариф будет действителен до {date} (не включительно)",
+          "fixedDateDefault": "Тариф будет действителен до указанной даты (не включительно)"
+        }
+      },
+      "components": {
+        "expirationConditions": {
+          "title": "Условия истечения",
+          "description": "Настройте условия, при которых тариф истекает. Если добавлено несколько условий, тариф истечет при выполнении любого из них (логическое ИЛИ).",
+          "addCondition": "Добавить условие",
+          "ruleTypePlaceholder": "Выберите тип условия",
+          "valuePlaceholder": "Значение",
+          "sessionsCountPlaceholder": "Количество сессий",
+          "datePlaceholder": "Выберите дату"
+        },
+        "salesPolicy": {
+          "title": "Политика продаж *",
+          "description": "Настройте когда и где тариф доступен для покупки. Если нет активной политики продаж, тариф купить нельзя.",
+          "addPolicy": "Добавить политику продаж",
+          "scheduleLabel": "Расписание",
+          "channelsLabel": "Каналы покупки",
+          "allChannelsPlaceholder": "Выберите каналы покупки"
+        },
+        "usagePolicy": {
+          "title": "Политика использования и цены *",
+          "description": "Настройте режимы использования тарифа и цены по зонам. Один тариф может иметь несколько политик использования для разных расписаний.",
+          "addPolicy": "Добавить политику использования",
+          "startScheduleLabel": "Расписание старта",
+          "extraFinishScheduleLabel": "Доп. расписание завершения (опционально)",
+          "pricesByZoneLabel": "Цены по зонам *",
+          "pricesByZoneDescription": "Установите цены для каждой зоны. Оставьте 0 или пусто, чтобы исключить зону из этой политики.",
+          "noZonesAvailable": "Нет доступных зон. Пожалуйста, сначала создайте зоны.",
+          "notSetPlaceholder": "Не задано"
+        }
+      }
+    }
+  },
+  "ar": {
+    "tariffs": {
+      "refundPolicy": {
+        "title": "سياسة الاسترداد",
+        "description": "اضبط سلوك الوقت المتبقي عند إنهاء الجلسة يدويًا وإمكانية الاسترداد عند انتهاء/نفاد التعريفة المشتراة.",
+        "earlyEnd": {
+          "label": "الوقت المتبقي عند الإنهاء المبكر",
+          "tooltip": "KEEP: يبقى الوقت المتبقي متاحًا في التعريفة المشتراة. BURN: يتم استهلاك الوقت المتبقي ولا يمكن استخدامه لاحقًا.",
+          "keep": "الاحتفاظ بالوقت المتبقي",
+          "burn": "حرق الوقت المتبقي"
+        },
+        "refund": {
+          "label": "الاسترداد",
+          "tooltip": "يُطبّق فقط عند إنهاء الجلسة يدويًا. إذا أصبحت التعريفة المشتراة منتهية/مستهلكة بعد إنهاء الجلسة، يتم إضافة رصيد BONUS بنسبة القيمة المتبقية.",
+          "disabled": "معطّل",
+          "manualEndProRataRemainingValueToBonus": "إنهاء يدوي → إذا انتهت، إضافة BONUS بنسبة القيمة المتبقية"
+        }
+      },
+      "modal": {
+        "createTitle": "تعريفة جديدة",
+        "editTitle": "تعديل التعريفة",
+        "viewTitle": "عرض التعريفة",
+        "createDescription": "إنشاء تعريفة جديدة",
+        "editDescription": "تعديل معلومات التعريفة",
+        "viewDescription": "عرض معلومات التعريفة",
+        "fields": {
+          "name": "اسم التعريفة",
+          "namePlaceholder": "أدخل اسم التعريفة...",
+          "tariffGroup": "مجموعة التعريفات",
+          "tariffGroupPlaceholder": "اختر مجموعة التعريفات...",
+          "description": "الوصف",
+          "descriptionPlaceholder": "أدخل الوصف...",
+          "maxBonusPercent": "الحد الأقصى لنسبة المكافأة"
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد تعريفات",
+        "emptyDescription": "أضف أول تعريفة للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على تعريفات مطابقة للمعايير المحددة",
+        "emptyArchive": "الأرشيف فارغ",
+        "archive": "أرشيف",
+        "noGroup": "بدون مجموعة",
+        "view": "عرض",
+        "pagination": {
+          "total": "{from}-{to} من {total} تعريفات"
+        }
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن التعريفات (الحد الأدنى حرفان)...",
+        "tariffGroupPlaceholder": "جميع مجموعات التعريفات",
+        "channelPlaceholder": "قناة الشراء"
+      },
+      "actions": {
+        "addTariff": "إضافة"
+      },
+      "tariff": {
+        "create": {
+          "success": "تم إنشاء التعريفة \"{name}\""
+        },
+        "update": {
+          "success": "تم حفظ التعريفة \"{name}\""
+        },
+        "archive": {
+          "success": "تم أرشفة التعريفة \"{name}\""
+        },
+        "restore": {
+          "success": "تم استعادة التعريفة \"{name}\""
+        }
+      },
+      "errors": {
+        "nameRequired": "اسم التعريفة مطلوب",
+        "salesPoliciesRequired": "يجب أن تكون هناك سياسة بيع واحدة على الأقل",
+        "usagePoliciesRequired": "يجب أن تكون هناك سياسة استخدام واحدة على الأقل",
+        "usagePolicyAtLeastOneZoneRequired": "يجب أن يكون لموقع واحد على الأقل سعر أكبر من 0",
+        "usagePolicyInvalidPrice": "يجب أن تكون جميع الأسعار أكبر من أو تساوي 0",
+        "expirationRuleValueRequired": "يجب أن تكون قيمة شرط انتهاء الصلاحية أكبر من 0",
+        "expirationRuleDateRequired": "يجب تحديد تاريخ انتهاء الصلاحية",
+        "expirationRuleDateNotInPast": "لا يمكن أن يكون تاريخ انتهاء الصلاحية في الماضي"
+      },
+      "view": {
+        "name": "الاسم",
+        "tariffGroup": "مجموعة التعريفات",
+        "description": "الوصف",
+        "expirationRules": "قواعد انتهاء الصلاحية",
+        "salesPolicies": "سياسات البيع",
+        "usagePolicies": "سياسات الاستخدام",
+        "tariffId": "معرف التعريفة:",
+        "created": "تم الإنشاء:",
+        "updated": "تم التحديث:",
+        "startSchedule": "البدء:",
+        "extraFinishSchedule": "إنهاء إضافي:",
+        "extraFinishScheduleNotSet": "لم يتم تعيين إنهاء إضافي",
+        "pricesByZone": "الأسعار حسب المنطقة:",
+        "noZonesConfigured": "لم يتم تكوين المناطق",
+        "purchaseChannels": "قنوات الشراء:",
+        "allChannels": "لم يتم اختيار قنوات البيع",
+        "scheduleId": "الجدول #{id}"
+      },
+      "expirationRule": {
+        "example": {
+          "timeFromPurchase": "تنتهي التعريفة خلال {value} {unit} بعد الشراء",
+          "timeFromFirstUse": "تنتهي التعريفة خلال {value} {unit} بعد أول استخدام",
+          "totalPlayTime": "تنتهي التعريفة بعد استخدام {value} {unit} من إجمالي وقت الجلسات",
+          "uses": "تنتهي التعريفة بعد {value} {uses}",
+          "usesSingular": "استخدام",
+          "usesPlural": "استخدامات",
+          "fixedDate": "ستكون التعريفة صالحة حتى {date} (غير شامل)",
+          "fixedDateDefault": "ستكون التعريفة صالحة حتى التاريخ المحدد (غير شامل)"
+        }
+      },
+      "components": {
+        "expirationConditions": {
+          "title": "شروط انتهاء الصلاحية",
+          "description": "قم بتكوين الشروط التي تنتهي عندها التعريفة. إذا تمت إضافة عدة شروط، تنتهي التعريفة عند استيفاء أي منها (منطق OR).",
+          "addCondition": "إضافة شرط",
+          "ruleTypePlaceholder": "اختر نوع الشرط",
+          "valuePlaceholder": "القيمة",
+          "sessionsCountPlaceholder": "عدد الجلسات",
+          "datePlaceholder": "اختر التاريخ"
+        },
+        "salesPolicy": {
+          "title": "سياسة البيع *",
+          "description": "قم بتكوين متى وأين تكون التعريفة متاحة للشراء. إذا لم تكن هناك سياسة بيع نشطة، لا يمكن شراء التعريفة.",
+          "addPolicy": "إضافة سياسة بيع",
+          "scheduleLabel": "الجدول",
+          "channelsLabel": "قنوات الشراء",
+          "allChannelsPlaceholder": "اختر قنوات الشراء"
+        },
+        "usagePolicy": {
+          "title": "سياسة الاستخدام والأسعار *",
+          "description": "قم بتكوين أوضاع استخدام التعريفة والأسعار حسب المناطق. يمكن أن تحتوي التعريفة الواحدة على عدة سياسات استخدام لجدولات مختلفة.",
+          "addPolicy": "إضافة سياسة استخدام",
+          "startScheduleLabel": "جدول البدء",
+          "extraFinishScheduleLabel": "جدول إنهاء إضافي (اختياري)",
+          "pricesByZoneLabel": "الأسعار حسب المنطقة *",
+          "pricesByZoneDescription": "قم بتعيين الأسعار لكل منطقة. اترك 0 أو فارغًا لاستبعاد المنطقة من هذه السياسة.",
+          "noZonesAvailable": "لا توجد مناطق متاحة. يرجى إنشاء المناطق أولاً.",
+          "notSetPlaceholder": "لم يتم التعيين"
+        }
+      }
+    }
+  }
+}

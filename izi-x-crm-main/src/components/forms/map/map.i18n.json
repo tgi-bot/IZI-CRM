@@ -1,0 +1,26 @@
+{
+  "en": {
+    "map": {
+      "loading": "Loading map...",
+      "searchPlaceholder": "Search address...",
+      "geolocation": "Get current location",
+      "apiKeyMissing": "Google Maps API key is not configured"
+    }
+  },
+  "ru": {
+    "map": {
+      "loading": "Загрузка карты...",
+      "searchPlaceholder": "Поиск адреса...",
+      "geolocation": "Получить текущее местоположение",
+      "apiKeyMissing": "Ключ Google Maps API не настроен"
+    }
+  },
+  "ar": {
+    "map": {
+      "loading": "جاري تحميل الخريطة...",
+      "searchPlaceholder": "البحث عن عنوان...",
+      "geolocation": "تحديد الموقع الحالي",
+      "apiKeyMissing": "مفتاح Google Maps API غير مُكوّن"
+    }
+  }
+}

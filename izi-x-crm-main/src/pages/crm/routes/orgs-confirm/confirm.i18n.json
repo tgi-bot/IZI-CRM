@@ -1,0 +1,38 @@
+{
+  "en": {
+    "confirm": {
+      "title": "INVITATION",
+      "subtitle": "Organization Invite: {orgName}",
+      "description": "You have been invited to join {orgName}. Would you like to accept or decline this invitation?",
+      "accept": "Accept",
+      "decline": "Decline",
+      "accepting": "Accepting...",
+      "acceptSuccess": "Invitation accepted successfully",
+      "orgNameFallback": "this organization"
+    }
+  },
+  "ru": {
+    "confirm": {
+      "title": "ПРИГЛАШЕНИЕ",
+      "subtitle": "Приглашение в организацию {orgName}",
+      "description": "Вас пригласили присоединиться к организации {orgName}. Хотите принять или отклонить это приглашение?",
+      "accept": "Принять",
+      "decline": "Отклонить",
+      "accepting": "Принимаем...",
+      "acceptSuccess": "Приглашение успешно принято",
+      "orgNameFallback": "этой организации"
+    }
+  },
+  "ar": {
+    "confirm": {
+      "title": "دعوة",
+      "subtitle": "دعوة للمنظمة: {orgName}",
+      "description": "تمت دعوتك للانضمام إلى {orgName}. هل تريد قبول أو رفض هذه الدعوة؟",
+      "accept": "قبول",
+      "decline": "رفض",
+      "accepting": "جاري القبول...",
+      "acceptSuccess": "تم قبول الدعوة بنجاح",
+      "orgNameFallback": "هذه المنظمة"
+    }
+  }
+}

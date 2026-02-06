@@ -1,0 +1,20 @@
+{
+  "en": {
+    "confirmDialog": {
+      "deleteTitle": "Confirm deletion",
+      "deleteDescription": "Are you sure you want to delete this item? This action cannot be undone."
+    }
+  },
+  "ru": {
+    "confirmDialog": {
+      "deleteTitle": "Подтверждение удаления",
+      "deleteDescription": "Вы уверены, что хотите удалить этот элемент? Это действие нельзя отменить."
+    }
+  },
+  "ar": {
+    "confirmDialog": {
+      "deleteTitle": "تأكيد الحذف",
+      "deleteDescription": "هل أنت متأكد أنك تريد حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء."
+    }
+  }
+}

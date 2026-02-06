@@ -1,0 +1,105 @@
+{
+  "en": {
+    "clientRegister": {
+      "createClient": {
+        "label": "Register client",
+        "description": "Create new client",
+        "title": "Client registration",
+        "fields": {
+          "firstName": "First name",
+          "firstNamePlaceholder": "Enter first name",
+          "lastName": "Last name",
+          "lastNamePlaceholder": "Enter last name",
+          "phone": "Phone",
+          "phonePlaceholder": "Phone",
+          "email": "Email",
+          "emailPlaceholder": "email@example.com",
+          "groups": "Groups",
+          "groupsPlaceholder": "Select groups",
+          "note": "Note",
+          "notePlaceholder": "Additional information about the client"
+        },
+        "errors": {
+          "firstNameRequired": "First name is required.",
+          "phoneRequired": "Phone is required.",
+          "phoneInvalid": "Phone must be in E.164 format (e.g., +1234567890)",
+          "emailInvalid": "Invalid email format"
+        },
+        "buttons": {
+          "cancel": "Cancel",
+          "create": "Create"
+        },
+        "success": "Client {name} registered successfully"
+      }
+    }
+  },
+  "ru": {
+    "clientRegister": {
+      "createClient": {
+        "label": "Зарегистрировать клиента",
+        "description": "Создать нового клиента",
+        "title": "Регистрация клиента",
+        "fields": {
+          "firstName": "Имя",
+          "firstNamePlaceholder": "Введите имя",
+          "lastName": "Фамилия",
+          "lastNamePlaceholder": "Введите фамилию",
+          "phone": "Телефон",
+          "phonePlaceholder": "Телефон",
+          "email": "Email",
+          "emailPlaceholder": "email@example.com",
+          "groups": "Группы",
+          "groupsPlaceholder": "Выберите группы",
+          "note": "Примечание",
+          "notePlaceholder": "Дополнительная информация о клиенте"
+        },
+        "errors": {
+          "firstNameRequired": "Укажите имя клиента.",
+          "phoneRequired": "Укажите телефон клиента.",
+          "phoneInvalid": "Телефон должен быть в формате E.164 (например: +79001234567)",
+          "emailInvalid": "Неверный формат email"
+        },
+        "buttons": {
+          "cancel": "Отмена",
+          "create": "Создать"
+        },
+        "success": "Клиент {name} успешно зарегистрирован"
+      }
+    }
+  },
+  "ar": {
+    "clientRegister": {
+      "createClient": {
+        "label": "تسجيل عميل",
+        "description": "إنشاء عميل جديد",
+        "title": "تسجيل العميل",
+        "fields": {
+          "firstName": "الاسم الأول",
+          "firstNamePlaceholder": "أدخل الاسم الأول",
+          "lastName": "اسم العائلة",
+          "lastNamePlaceholder": "أدخل اسم العائلة",
+          "phone": "الهاتف",
+          "phonePlaceholder": "الهاتف",
+          "email": "البريد الإلكتروني",
+          "emailPlaceholder": "email@example.com",
+          "groups": "المجموعات",
+          "groupsPlaceholder": "اختر المجموعات",
+          "note": "ملاحظة",
+          "notePlaceholder": "معلومات إضافية عن العميل"
+        },
+        "errors": {
+          "firstNameRequired": "يرجى تحديد اسم العميل.",
+          "phoneRequired": "يرجى تحديد هاتف العميل.",
+          "phoneInvalid": "يجب أن يكون الهاتف بتنسيق E.164 (مثال: +1234567890)",
+          "emailInvalid": "تنسيق البريد الإلكتروني غير صحيح"
+        },
+        "buttons": {
+          "cancel": "إلغاء",
+          "create": "إنشاء"
+        },
+        "success": "تم تسجيل العميل {name} بنجاح"
+      }
+    }
+  }
+}
+

@@ -1,0 +1,56 @@
+# Общий фрагмент полей роли (используется в queries/mutations)
+fragment RoleFields on Role {
+  id
+  code
+  name
+  organizationId
+  fullAccess
+  orgPermissions
+  clubPermissions
+  createdAt
+  updatedAt
+}
+
+# Список ролей организации (включая системные)
+query GetRoles($orgId: ID!, $limit: Int = 50, $offset: Int = 0) {
+  roles(orgId: $orgId, limit: $limit, offset: $offset) {
+    items {
+      ...RoleFields
+    }
+    totalCount
+  }
+}
+
+# Получить роль по ID
+query GetRole($id: ID!) {
+  role(id: $id) {
+    ...RoleFields
+  }
+}
+
+# Создать роль
+mutation CreateRole($input: CreateRoleInput!) {
+  createRole(input: $input) {
+    role {
+      ...RoleFields
+    }
+  }
+}
+
+# Обновить роль
+mutation UpdateRole($id: ID!, $input: UpdateRoleInput!) {
+  updateRole(id: $id, input: $input) {
+    role {
+      ...RoleFields
+    }
+  }
+}
+
+# Удалить роль (soft delete)
+mutation DeleteRole($id: ID!) {
+  deleteRole(id: $id) {
+    success
+  }
+}
+
+

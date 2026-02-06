@@ -1,0 +1,236 @@
+{
+  "en": {
+    "sidebar": {
+      "selectClub": "Select Club",
+      "selectOrganization": "Select Organization",
+      "addOrganization": "Add Organization",
+      "sections": {
+        "main": "Main",
+        "catalog": "Catalog",
+        "equipment": "Equipment"
+      },
+      "clubItems": {
+        "main": {
+          "orders": "Orders",
+          "barOrders": "Bar Orders",
+          "barOrdersMap": "Active",
+          "sessionsList": "List",
+          "barOrdersHistory": "History",
+          "controlCenter": "Control Center",
+          "hall": "Hall"
+        },
+        "crm": {
+          "clients": "Clients",
+          "salesTariffs": "Tariffs",
+          "salesProducts": "Products",
+          "salesCombos": "Combos",
+          "warehouse": "Warehouse",
+          "warehouseHistory": "History",
+          "warehouseReceipt": "Receipt",
+          "warehouseWriteoff": "Write-off",
+          "warehouseInventory": "Inventory",
+          "transactions": "Transactions",
+          "transactionTags": "Tags",
+          "playerGroups": "Player Groups"
+        },
+        "settings": {
+          "products": "Products",
+          "productCategories": "Categories",
+          "promotions": "Promotions",
+          "discounts": "Discounts",
+          "tariffs": "Tariffs",
+          "tariffDiscounts": "Discounts",
+          "tariffCategories": "Categories",
+          "tariffSchedules": "Schedules",
+          "combos": "Combo Sets",
+          "devices": "Devices",
+          "zones": "Zones",
+          "screensavers": "Screensavers",
+          "banners": "Widgets",
+          "schedules": "Schedules"
+        }
+      },
+      "orgItems": {
+        "main": {
+          "marketing": "Marketing",
+          "automation": "Automation"
+        }
+      },
+      "organizationPages": {
+        "sections": {
+          "management": "Management"
+        },
+        "items": {
+          "clubs": "Clubs",
+          "roles": "Roles",
+          "users": "Users",
+          "auditLog": "Audit Log",
+          "settings": "Settings",
+          "organization": "Organization",
+          "providers": "Providers",
+          "paymentsConfigs": "Payments",
+          "notificationsConfigs": "Notifications",
+          "campaigns": "Campaigns",
+          "playerGroups": "Player Groups",
+          "promoCodes": "Promo Codes"
+        }
+      }
+    }
+  },
+  "ru": {
+    "sidebar": {
+      "selectClub": "Выберите клуб",
+      "selectOrganization": "Выберите организацию",
+      "addOrganization": "Добавить организацию",
+      "sections": {
+        "main": "Основное",
+        "catalog": "Каталог",
+        "equipment": "Оборудование"
+      },
+      "clubItems": {
+        "main": {
+          "orders": "Заказы",
+          "barOrders": "Выдача заказов",
+          "barOrdersMap": "Активные",
+          "sessionsList": "Список",
+          "barOrdersHistory": "История",
+          "controlCenter": "Центр управления",
+          "hall": "Зал"
+        },
+        "crm": {
+          "clients": "Клиенты",
+          "salesTariffs": "Тарифы",
+          "salesProducts": "Товары",
+          "salesCombos": "Комбо",
+          "warehouse": "Склад",
+          "warehouseHistory": "История",
+          "warehouseReceipt": "Приемка",
+          "warehouseWriteoff": "Списание",
+          "warehouseInventory": "Инвентаризация",
+          "transactions": "Транзакции",
+          "transactionTags": "Теги",
+          "playerGroups": "Группы игроков"
+        },
+        "settings": {
+          "products": "Товары",
+          "productCategories": "Категории",
+          "promotions": "Акции",
+          "discounts": "Скидки",
+          "tariffs": "Тарифы",
+          "tariffDiscounts": "Скидки",
+          "tariffCategories": "Категории",
+          "tariffSchedules": "Расписания",
+          "combos": "Комбо-наборы",
+          "devices": "Устройства",
+          "zones": "Зоны",
+          "screensavers": "Скринсейверы",
+          "banners": "Виджеты",
+          "schedules": "Расписания"
+        }
+      },
+      "orgItems": {
+        "main": {
+          "marketing": "Маркетинг",
+          "automation": "Автоматизация"
+        }
+      },
+      "organizationPages": {
+        "sections": {
+          "management": "Управление"
+        },
+        "items": {
+          "clubs": "Клубы",
+          "roles": "Роли",
+          "users": "Доступы",
+          "auditLog": "Журнал действий",
+          "settings": "Настройки",
+          "organization": "Организация",
+          "providers": "Интеграции",
+          "paymentsConfigs": "Платежи",
+          "notificationsConfigs": "Уведомления",
+          "campaigns": "Кампании",
+          "playerGroups": "Группы игроков",
+          "promoCodes": "Промокоды"
+        }
+      }
+    }
+  },
+  "ar": {
+    "sidebar": {
+      "selectClub": "اختر النادي",
+      "selectOrganization": "اختر المنظمة",
+      "addOrganization": "إضافة منظمة",
+      "sections": {
+        "main": "الرئيسي",
+        "catalog": "الكتالوج",
+        "equipment": "المعدات"
+      },
+      "clubItems": {
+        "main": {
+          "orders": "الطلبات",
+          "barOrders": "طلبات البار",
+          "barOrdersMap": "نشط",
+          "sessionsList": "قائمة",
+          "barOrdersHistory": "التاريخ",
+          "controlCenter": "مركز التحكم",
+          "hall": "القاعة"
+        },
+        "crm": {
+          "clients": "العملاء",
+          "salesTariffs": "التعريفات",
+          "salesProducts": "المنتجات",
+          "salesCombos": "مجموعات كومبو",
+          "warehouse": "المستودع",
+          "warehouseHistory": "التاريخ",
+          "warehouseReceipt": "الاستلام",
+          "warehouseWriteoff": "الشطب",
+          "warehouseInventory": "الجرد",
+          "transactions": "المعاملات",
+          "transactionTags": "العلامات",
+          "playerGroups": "مجموعات اللاعبين"
+        },
+        "settings": {
+          "products": "المنتجات",
+          "productCategories": "الفئات",
+          "promotions": "العروض",
+          "discounts": "الخصومات",
+          "tariffs": "التعريفات",
+          "tariffDiscounts": "الخصومات",
+          "tariffCategories": "الفئات",
+          "tariffSchedules": "الجداول",
+          "combos": "مجموعات كومبو",
+          "devices": "الأجهزة",
+          "zones": "المناطق",
+          "screensavers": "شاشات التوقف",
+          "banners": "الأدوات",
+          "schedules": "الجداول"
+        }
+      },
+      "orgItems": {
+        "main": {
+          "marketing": "التسويق",
+          "automation": "الأتمتة"
+        }
+      },
+      "organizationPages": {
+        "sections": {
+          "management": "الإدارة"
+        },
+        "items": {
+          "clubs": "الأندية",
+          "roles": "الأدوار",
+          "users": "المستخدمون",
+          "auditLog": "سجل التدقيق",
+          "settings": "الإعدادات",
+          "organization": "المنظمة",
+          "providers": "المزوّدون",
+          "paymentsConfigs": "المدفوعات",
+          "notificationsConfigs": "الإشعارات",
+          "campaigns": "الحملات",
+          "playerGroups": "مجموعات اللاعبين",
+          "promoCodes": "رموز الترويج"
+        }
+      }
+    }
+  }
+}

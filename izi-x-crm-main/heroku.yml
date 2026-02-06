@@ -1,0 +1,8 @@
+build:
+  docker:
+    web: deploy/Dockerfile
+
+run:
+  web: /docker-entrypoint.sh
+
+

@@ -1,0 +1,242 @@
+{
+  "en": {
+    "schedules": {
+      "modal": {
+        "createTitle": "New schedule",
+        "editTitle": "Edit schedule",
+        "viewTitle": "View schedule",
+        "createDescription": "Create a new schedule",
+        "editDescription": "Configure time windows and days for the schedule",
+        "viewDescription": "View schedule details",
+        "fields": {
+          "name": "Schedule name",
+          "namePlaceholder": "Enter schedule name...",
+          "daysOfWeek": "Days of week",
+          "daysOfWeekDescription": "Select days when schedule is active",
+          "timeIntervals": "Time intervals",
+          "timeIntervalsDescription": "Leave empty for all day",
+          "timeIntervalFromPlaceholder": "From",
+          "timeIntervalToPlaceholder": "To",
+          "includedDates": "Include dates",
+          "includedDatesDescription": "Specific dates when schedule IS active (regardless of days of week)",
+          "includedDatesPlaceholder": "Select dates to include...",
+          "excludedDates": "Exclude dates",
+          "excludedDatesDescription": "Specific dates when schedule is NOT active",
+          "excludedDatesPlaceholder": "Select dates to exclude...",
+          "validFrom": "Valid from",
+          "validFromPlaceholder": "Select start date...",
+          "validUntil": "Valid until",
+          "validUntilPlaceholder": "Select end date..."
+        },
+        "actions": {
+          "save": "Save",
+          "addInterval": "Add interval"
+        }
+      },
+      "list": {
+        "emptyArchive": "Archive is empty",
+        "allDay": "All day",
+        "datesCount": "{count, plural, =0 {0 dates} one {# date} other {# dates}}"
+      },
+      "table": {
+        "columns": {
+          "name": "Name",
+          "daysOfWeek": "Days of week",
+          "timeIntervals": "Time",
+          "dates": "Dates"
+        },
+        "emptyTitle": "No schedules",
+        "emptyDescription": "Create your first schedule",
+        "actions": {
+          "edit": "Edit",
+          "clone": "Clone",
+          "archive": "Archive",
+          "restore": "Restore"
+        },
+        "badges": {
+          "system": "System"
+        }
+      },
+      "actions": {
+        "addSchedule": "Add schedule"
+      },
+      "clone": {
+        "nameSuffix": "Copy"
+      },
+      "schedule": {
+        "create": {
+          "success": "Schedule \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Schedule \"{name}\" updated successfully"
+        },
+        "restore": {
+          "success": "Schedule \"{name}\" restored successfully"
+        },
+        "archive": {
+          "success": "Schedule \"{name}\" archived successfully"
+        }
+      }
+    }
+  },
+  "ru": {
+    "schedules": {
+      "modal": {
+        "createTitle": "Новое расписание",
+        "editTitle": "Редактировать расписание",
+        "viewTitle": "Просмотр расписания",
+        "createDescription": "Создать новое расписание",
+        "editDescription": "Настройте временные окна и дни для расписания",
+        "viewDescription": "Просмотр деталей расписания",
+        "fields": {
+          "name": "Название расписания",
+          "namePlaceholder": "Введите название расписания...",
+          "daysOfWeek": "Дни недели",
+          "daysOfWeekDescription": "Выберите дни, когда расписание активно",
+          "timeIntervals": "Временные интервалы",
+          "timeIntervalsDescription": "Оставьте пустым для всего дня",
+          "timeIntervalFromPlaceholder": "От",
+          "timeIntervalToPlaceholder": "До",
+          "includedDates": "Включить даты",
+          "includedDatesDescription": "Конкретные даты, когда расписание активно (независимо от дней недели)",
+          "includedDatesPlaceholder": "Выберите даты для включения...",
+          "excludedDates": "Исключить даты",
+          "excludedDatesDescription": "Конкретные даты, когда расписание не активно",
+          "excludedDatesPlaceholder": "Выберите даты для исключения...",
+          "validFrom": "Действительно с",
+          "validFromPlaceholder": "Выберите дату начала...",
+          "validUntil": "Действительно до",
+          "validUntilPlaceholder": "Выберите дату окончания..."
+        },
+        "actions": {
+          "save": "Сохранить",
+          "addInterval": "Добавить интервал"
+        }
+      },
+      "list": {
+        "emptyArchive": "Архив пуст",
+        "allDay": "Весь день",
+        "datesCount": "{count, plural, =0 {0 дат} one {# дата} few {# даты} many {# дат} other {# даты}}"
+      },
+      "table": {
+        "columns": {
+          "name": "Название",
+          "daysOfWeek": "Дни недели",
+          "timeIntervals": "Время",
+          "dates": "Даты"
+        },
+        "emptyTitle": "Нет расписаний",
+        "emptyDescription": "Создайте первое расписание",
+        "actions": {
+          "edit": "Редактировать",
+          "clone": "Клонировать",
+          "archive": "Архивировать",
+          "restore": "Восстановить"
+        },
+        "badges": {
+          "system": "Системное"
+        }
+      },
+      "actions": {
+        "addSchedule": "Добавить расписание"
+      },
+      "clone": {
+        "nameSuffix": "копия"
+      },
+      "schedule": {
+        "create": {
+          "success": "Расписание \"{name}\" успешно создано"
+        },
+        "update": {
+          "success": "Расписание \"{name}\" успешно обновлено"
+        },
+        "restore": {
+          "success": "Расписание \"{name}\" успешно восстановлено"
+        },
+        "archive": {
+          "success": "Расписание \"{name}\" успешно архивировано"
+        }
+      }
+    }
+  },
+  "ar": {
+    "schedules": {
+      "modal": {
+        "createTitle": "جدول جديد",
+        "editTitle": "تعديل الجدول",
+        "viewTitle": "عرض الجدول",
+        "createDescription": "إنشاء جدول جديد",
+        "editDescription": "قم بإعداد نوافذ الوقت والأيام للجدول",
+        "viewDescription": "عرض تفاصيل الجدول",
+        "fields": {
+          "name": "اسم الجدول",
+          "namePlaceholder": "أدخل اسم الجدول...",
+          "daysOfWeek": "أيام الأسبوع",
+          "daysOfWeekDescription": "اختر الأيام التي يكون فيها الجدول نشطاً",
+          "timeIntervals": "الفترات الزمنية",
+          "timeIntervalsDescription": "اتركه فارغاً لليوم كاملاً",
+          "timeIntervalFromPlaceholder": "من",
+          "timeIntervalToPlaceholder": "إلى",
+          "includedDates": "تضمين التواريخ",
+          "includedDatesDescription": "تواريخ محددة عندما يكون الجدول نشطاً (بغض النظر عن أيام الأسبوع)",
+          "includedDatesPlaceholder": "اختر التواريخ للتضمين...",
+          "excludedDates": "استبعاد التواريخ",
+          "excludedDatesDescription": "تواريخ محددة عندما لا يكون الجدول نشطاً",
+          "excludedDatesPlaceholder": "اختر التواريخ للاستبعاد...",
+          "validFrom": "صالح من",
+          "validFromPlaceholder": "اختر تاريخ البدء...",
+          "validUntil": "صالح حتى",
+          "validUntilPlaceholder": "اختر تاريخ الانتهاء..."
+        },
+        "actions": {
+          "save": "حفظ",
+          "addInterval": "إضافة فترة"
+        }
+      },
+      "list": {
+        "emptyArchive": "الأرشيف فارغ",
+        "allDay": "طوال اليوم",
+        "datesCount": "{count, plural, =0 {0 تاريخ} one {# تاريخ} two {# تاريخان} few {# تواريخ} many {# تاريخ} other {# تاريخ}}"
+      },
+      "table": {
+        "columns": {
+          "name": "الاسم",
+          "daysOfWeek": "أيام الأسبوع",
+          "timeIntervals": "الوقت",
+          "dates": "التواريخ"
+        },
+        "emptyTitle": "لا توجد جداول",
+        "emptyDescription": "قم بإنشاء أول جدول",
+        "actions": {
+          "edit": "تحرير",
+          "clone": "استنساخ",
+          "archive": "أرشفة",
+          "restore": "استعادة"
+        },
+        "badges": {
+          "system": "النظام"
+        }
+      },
+      "actions": {
+        "addSchedule": "إضافة جدول"
+      },
+      "clone": {
+        "nameSuffix": "نسخة"
+      },
+      "schedule": {
+        "create": {
+          "success": "تم إنشاء الجدول \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث الجدول \"{name}\" بنجاح"
+        },
+        "restore": {
+          "success": "تم استعادة الجدول \"{name}\" بنجاح"
+        },
+        "archive": {
+          "success": "تم أرشفة الجدول \"{name}\" بنجاح"
+        }
+      }
+    }
+  }
+}

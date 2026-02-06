@@ -1,0 +1,194 @@
+{
+  "en": {
+    "actions": {
+      "addUser": "Add"
+    },
+    "confirm": {
+      "deleteUser": {
+        "title": "Delete user?",
+        "description": "User will be removed from the organization. This action cannot be undone."
+      }
+    },
+    "users": {
+      "modal": {
+        "createTitle": "New user",
+        "editTitle": "Edit user",
+        "description": "Assign roles and configure access for the user within the organization",
+        "errors": {
+          "emailRequired": "Email is required",
+          "emailInvalid": "Email is invalid",
+          "roleAssignmentsRequired": "At least one role must be assigned"
+        }
+      },
+      "form": {
+        "basicInfoLegend": "Basic information",
+        "roleAssignmentsLegend": "Role assignments",
+        "emailLabel": "Email",
+        "emailPlaceholder": "user@example.com",
+        "roleLabel": "Role",
+        "rolePlaceholder": "Select role",
+        "clubsOptional": "Clubs (optional)",
+        "clubsEmptyHint": "If clubs are not selected, access will be granted only to the organization"
+      },
+      "actions": {
+        "addRole": "Add role",
+        "saveRole": "Save",
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "table": {
+        "columns": {
+          "email": "Email",
+          "name": "Name",
+          "status": "Status",
+          "rolesCount": "Roles",
+          "clubsCount": "Clubs"
+        },
+        "status": {
+          "pending": "Pending",
+          "confirmed": "Confirmed"
+        },
+        "actions": {
+          "resendInvite": "Resend invite",
+          "delete": "Delete"
+        },
+        "emptyTitle": "No users",
+        "emptyDescription": "Add your first user"
+      },
+      "save": {
+        "success": "User {name} has been saved successfully"
+      },
+      "resendInvite": {
+        "success": "Invitation has been resent to {name}"
+      }
+    }
+  },
+  "ru": {
+    "actions": {
+      "addUser": "Добавить"
+    },
+    "confirm": {
+      "deleteUser": {
+        "title": "Удалить пользователя?",
+        "description": "Пользователь будет удалён из организации. Это действие нельзя отменить."
+      }
+    },
+    "users": {
+      "modal": {
+        "createTitle": "Новый пользователь",
+        "editTitle": "Редактировать пользователя",
+        "description": "Назначьте роли и настройте доступ для пользователя в организации",
+        "errors": {
+          "emailRequired": "Email обязателен",
+          "emailInvalid": "Email неверен",
+          "roleAssignmentsRequired": "Необходимо назначить хотя бы одну роль"
+        }
+      },
+      "form": {
+        "basicInfoLegend": "Основная информация",
+        "roleAssignmentsLegend": "Назначения ролей",
+        "emailLabel": "Email",
+        "emailPlaceholder": "user@example.com",
+        "roleLabel": "Роль",
+        "rolePlaceholder": "Выберите роль",
+        "clubsOptional": "Клубы (необязательно)",
+        "clubsEmptyHint": "Если клубы не выбраны, доступы будут только к организации"
+      },
+      "actions": {
+        "addRole": "Добавить",
+        "saveRole": "Сохранить",
+        "cancel": "Отмена",
+        "save": "Сохранить"
+      },
+      "table": {
+        "columns": {
+          "email": "Email",
+          "name": "Имя",
+          "status": "Статус",
+          "rolesCount": "Ролей",
+          "clubsCount": "Клубов"
+        },
+        "status": {
+          "pending": "Ожидает",
+          "confirmed": "Подтверждён"
+        },
+        "actions": {
+          "resendInvite": "Повторно отправить приглашение",
+          "delete": "Удалить"
+        },
+        "emptyTitle": "Нет пользователей",
+        "emptyDescription": "Добавьте первого пользователя"
+      },
+      "save": {
+        "success": "Пользователь {name} успешно сохранён"
+      },
+      "resendInvite": {
+        "success": "Приглашение повторно отправлено {name}"
+      }
+    }
+  },
+  "ar": {
+    "actions": {
+      "addUser": "إضافة"
+    },
+    "confirm": {
+      "deleteUser": {
+        "title": "حذف المستخدم؟",
+        "description": "سيتم حذف المستخدم من المنظمة. لا يمكن التراجع عن هذا الإجراء."
+      }
+    },
+    "users": {
+      "modal": {
+        "createTitle": "مستخدم جديد",
+        "editTitle": "تعديل المستخدم",
+        "description": "تعيين الأدوار وتكوين الوصول للمستخدم داخل المنظمة",
+        "errors": {
+          "emailRequired": "البريد الإلكتروني مطلوب",
+          "emailInvalid": "البريد الإلكتروني غير صالح",
+          "roleAssignmentsRequired": "يجب تعيين دور واحد على الأقل"
+        }
+      },
+      "form": {
+        "basicInfoLegend": "معلومات أساسية",
+        "roleAssignmentsLegend": "تعيينات الأدوار",
+        "emailLabel": "البريد الإلكتروني",
+        "emailPlaceholder": "user@example.com",
+        "roleLabel": "الدور",
+        "rolePlaceholder": "اختر دوراً",
+        "clubsOptional": "الأندية (اختياري)",
+        "clubsEmptyHint": "إذا لم يتم اختيار الأندية، فسيتم منح الوصول فقط للمنظمة"
+      },
+      "actions": {
+        "addRole": "إضافة دور",
+        "saveRole": "حفظ",
+        "cancel": "إلغاء",
+        "save": "حفظ"
+      },
+      "table": {
+        "columns": {
+          "email": "البريد الإلكتروني",
+          "name": "الاسم",
+          "status": "الحالة",
+          "rolesCount": "الأدوار",
+          "clubsCount": "الأندية"
+        },
+        "status": {
+          "pending": "قيد الانتظار",
+          "confirmed": "مؤكد"
+        },
+        "actions": {
+          "resendInvite": "إعادة إرسال الدعوة",
+          "delete": "حذف"
+        },
+        "emptyTitle": "لا يوجد مستخدمون",
+        "emptyDescription": "أضف أول مستخدم"
+      },
+      "save": {
+        "success": "تم حفظ المستخدم {name} بنجاح"
+      },
+      "resendInvite": {
+        "success": "تم إعادة إرسال الدعوة إلى {name}"
+      }
+    }
+  }
+}

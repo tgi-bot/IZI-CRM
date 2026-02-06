@@ -1,0 +1,132 @@
+# Фрагмент полей тарифа (используется в queries/mutations)
+fragment TariffFields on Tariff {
+  id
+  clubId
+  tariffGroupId
+  name
+  description
+  maxBonusPercent
+  earlyEndTimeBehavior
+  refundMode
+  sortOrder
+  priceRange {
+    min {
+      minor
+    }
+    max {
+      minor
+    }
+  }
+  expirationRules {
+    id
+    ruleType
+    value
+    unit
+    fixedDate
+  }
+  salesPolicies {
+    id
+    scheduleId
+    purchaseChannels
+    schedule {
+      id
+      name
+      isSystem
+      daysOfWeek
+      timeIntervals {
+        startTime
+        endTime
+      }
+      includedDates
+      excludedDates
+      validFrom
+      validUntil
+    }
+  }
+  usagePolicies {
+    id
+    startScheduleId
+    extraFinishScheduleId
+    prices {
+      zoneId
+      price {
+        minor
+      }
+    }
+    availableZones {
+      id
+      name
+    }
+    startSchedule {
+      id
+      name
+    }
+    extraFinishSchedule {
+      id
+      name
+    }
+  }
+  createdAt
+  updatedAt
+  deletedAt
+  tariffGroup {
+    id
+    name
+  }
+}
+
+# Список тарифов клуба
+query GetTariffs(
+  $filters: TariffFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  tariffs(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...TariffFields
+    }
+    totalCount
+  }
+}
+
+# Получить тариф по ID
+query GetTariff($id: ID!) {
+  tariff(id: $id) {
+    ...TariffFields
+  }
+}
+
+# Создать тариф
+mutation CreateTariff($input: CreateTariffInput!) {
+  createTariff(input: $input) {
+    tariff {
+      ...TariffFields
+    }
+  }
+}
+
+# Обновить тариф
+mutation UpdateTariff($id: ID!, $input: UpdateTariffInput!) {
+  updateTariff(id: $id, input: $input) {
+    tariff {
+      ...TariffFields
+    }
+  }
+}
+
+# Удалить тариф (soft delete)
+mutation DeleteTariff($id: ID!) {
+  deleteTariff(id: $id) {
+    success
+  }
+}
+
+# Восстановить тариф
+mutation RestoreTariff($id: ID!) {
+  restoreTariff(id: $id) {
+    tariff {
+      ...TariffFields
+    }
+  }
+}
+

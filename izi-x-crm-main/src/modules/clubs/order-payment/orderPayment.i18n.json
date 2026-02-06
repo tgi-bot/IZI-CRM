@@ -1,0 +1,158 @@
+{
+  "en": {
+    "orderPayment": {
+      "title": "Order Payment",
+      "success": "Order paid successfully",
+      "page": {
+        "title": "Order Payment",
+        "description": "Select an unpaid order to pay"
+      },
+      "table": {
+        "columns": {
+          "date": "Date",
+          "client": "Client",
+          "items": "Items",
+          "totalAmount": "Total Amount",
+          "type": "Type",
+          "name": "Name",
+          "combo": "Combo",
+          "bonuses": "Bonuses",
+          "cash": "Cash",
+          "total": "Total"
+        },
+        "itemsCount": {
+          "combos": "Combos",
+          "products": "Products",
+          "tariffs": "Tariffs"
+        },
+        "max": "Max.",
+        "emptyTitle": "No unpaid orders",
+        "emptyDescription": "All orders have been paid"
+      },
+      "fields": {
+        "total": "Total",
+        "cash": "Cash",
+        "bonuses": "Bonuses"
+      },
+      "buttons": {
+        "pay": "Pay order",
+        "paying": "Paying..."
+      },
+      "sections": {
+        "details": "Details"
+      },
+      "alerts": {
+        "exceedsMax": "Maximum exceeded ({amount})",
+        "insufficientBalance": "Insufficient {amount} to pay for the order",
+        "clientNotFound": "Client not found. PlayerId: {playerId}",
+        "clientNotFoundWithName": "Client not found. PlayerId: {playerId}, Name: {name}",
+        "clientNotFoundWithPhone": "Client not found. PlayerId: {playerId}, Phone: {phone}",
+        "clientNotFoundWithNameAndPhone": "Client not found. PlayerId: {playerId}, Name: {name}, Phone: {phone}"
+      }
+    }
+  },
+  "ru": {
+    "orderPayment": {
+      "title": "Оплата заказа",
+      "success": "Заказ успешно оплачен",
+      "page": {
+        "title": "Оплата заказов",
+        "description": "Выберите неоплаченный заказ для оплаты"
+      },
+      "table": {
+        "columns": {
+          "date": "Дата",
+          "client": "Клиент",
+          "items": "Позиции",
+          "totalAmount": "Сумма к оплате",
+          "type": "Тип",
+          "name": "Название",
+          "combo": "Комбо",
+          "bonuses": "Бонусы",
+          "cash": "Реальными",
+          "total": "Итого"
+        },
+        "itemsCount": {
+          "combos": "Комбо",
+          "products": "Товаров",
+          "tariffs": "Тарифов"
+        },
+        "max": "Макс.",
+        "emptyTitle": "Нет неоплаченных заказов",
+        "emptyDescription": "Все заказы оплачены"
+      },
+      "fields": {
+        "total": "Итого",
+        "cash": "Реальными",
+        "bonuses": "Бонусы"
+      },
+      "buttons": {
+        "pay": "Оплатить заказ",
+        "paying": "Оплата..."
+      },
+      "sections": {
+        "details": "Подробно"
+      },
+      "alerts": {
+        "exceedsMax": "Превышен максимум ({amount})",
+        "insufficientBalance": "Не хватает {amount} для оплаты заказа",
+        "clientNotFound": "Клиент не найден. PlayerId: {playerId}",
+        "clientNotFoundWithName": "Клиент не найден. PlayerId: {playerId}, Имя: {name}",
+        "clientNotFoundWithPhone": "Клиент не найден. PlayerId: {playerId}, Телефон: {phone}",
+        "clientNotFoundWithNameAndPhone": "Клиент не найден. PlayerId: {playerId}, Имя: {name}, Телефон: {phone}"
+      }
+    }
+  },
+  "ar": {
+    "orderPayment": {
+      "title": "دفع الطلب",
+      "success": "تم دفع الطلب بنجاح",
+      "page": {
+        "title": "دفع الطلبات",
+        "description": "اختر طلباً غير مدفوع للدفع"
+      },
+      "table": {
+        "columns": {
+          "date": "التاريخ",
+          "client": "العميل",
+          "items": "العناصر",
+          "totalAmount": "المبلغ الإجمالي",
+          "type": "النوع",
+          "name": "الاسم",
+          "combo": "الكومبو",
+          "bonuses": "المكافآت",
+          "cash": "نقداً",
+          "total": "الإجمالي"
+        },
+        "itemsCount": {
+          "combos": "الكومبو",
+          "products": "المنتجات",
+          "tariffs": "التعريفات"
+        },
+        "max": "الحد الأقصى",
+        "emptyTitle": "لا توجد طلبات غير مدفوعة",
+        "emptyDescription": "تم دفع جميع الطلبات"
+      },
+      "fields": {
+        "total": "الإجمالي",
+        "cash": "نقداً",
+        "bonuses": "المكافآت"
+      },
+      "buttons": {
+        "pay": "دفع الطلب",
+        "paying": "جاري الدفع..."
+      },
+      "sections": {
+        "details": "التفاصيل"
+      },
+      "alerts": {
+        "exceedsMax": "تم تجاوز الحد الأقصى ({amount})",
+        "insufficientBalance": "نقص {amount} لدفع الطلب",
+        "clientNotFound": "العميل غير موجود. معرف اللاعب: {playerId}",
+        "clientNotFoundWithName": "العميل غير موجود. معرف اللاعب: {playerId}, الاسم: {name}",
+        "clientNotFoundWithPhone": "العميل غير موجود. معرف اللاعب: {playerId}, الهاتف: {phone}",
+        "clientNotFoundWithNameAndPhone": "العميل غير موجود. معرف اللاعب: {playerId}, الاسم: {name}, الهاتف: {phone}"
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "en": {
+    "paymentsConfigs": {
+      "table": {
+        "columns": {
+          "club": "Club",
+          "card": "Card",
+          "applePay": "Apple Pay",
+          "cashbox": "Cashbox"
+        },
+        "emptyTitle": "No clubs"
+      },
+      "modal": {
+        "title": "Payment settings for {club}",
+        "description": "Configure payment methods and cashbox for the club",
+        "fields": {
+          "card": "Card",
+          "cardPlaceholder": "Select provider...",
+          "applePay": "Apple Pay",
+          "applePayPlaceholder": "Select provider...",
+          "cashbox": "Cashbox",
+          "cashboxPlaceholder": "Select provider..."
+        },
+        "actions": {
+          "save": "Save",
+          "saving": "Saving..."
+        },
+        "saveSuccess": "Payment settings saved successfully"
+      }
+    }
+  },
+  "ru": {
+    "paymentsConfigs": {
+      "table": {
+        "columns": {
+          "club": "Клуб",
+          "card": "Карты",
+          "applePay": "Apple Pay",
+          "cashbox": "Касса"
+        },
+        "emptyTitle": "Нет клубов"
+      },
+      "modal": {
+        "title": "Настройки платежей для {club}",
+        "description": "Настройте методы оплаты и кассу для клуба",
+        "fields": {
+          "card": "Карты",
+          "cardPlaceholder": "Выберите провайдера...",
+          "applePay": "Apple Pay",
+          "applePayPlaceholder": "Выберите провайдера...",
+          "cashbox": "Касса",
+          "cashboxPlaceholder": "Выберите провайдера..."
+        },
+        "actions": {
+          "save": "Сохранить",
+          "saving": "Сохранение..."
+        },
+        "saveSuccess": "Настройки платежей успешно сохранены"
+      }
+    }
+  },
+  "ar": {
+    "paymentsConfigs": {
+      "table": {
+        "columns": {
+          "club": "النادي",
+          "card": "البطاقة",
+          "applePay": "Apple Pay",
+          "cashbox": "الصندوق"
+        },
+        "emptyTitle": "لا توجد أندية"
+      },
+      "modal": {
+        "title": "إعدادات الدفع لـ {club}",
+        "description": "تكوين طرق الدفع والصندوق للنادي",
+        "fields": {
+          "card": "البطاقة",
+          "cardPlaceholder": "اختر المزود...",
+          "applePay": "Apple Pay",
+          "applePayPlaceholder": "اختر المزود...",
+          "cashbox": "الصندوق",
+          "cashboxPlaceholder": "اختر المزود..."
+        },
+        "actions": {
+          "save": "حفظ",
+          "saving": "جاري الحفظ..."
+        },
+        "saveSuccess": "تم حفظ إعدادات الدفع بنجاح"
+      }
+    }
+  }
+}

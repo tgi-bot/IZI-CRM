@@ -1,0 +1,17 @@
+{
+  "en": {
+    "layout": {
+      "publicFooter": "© {year} IZI X. All rights reserved."
+    }
+  },
+  "ru": {
+    "layout": {
+      "publicFooter": "© {year} IZI X. Все права защищены."
+    }
+  },
+  "ar": {
+    "layout": {
+      "publicFooter": "© {year} IZI X. جميع الحقوق محفوظة."
+    }
+  }
+}

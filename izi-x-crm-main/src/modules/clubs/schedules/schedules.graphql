@@ -1,0 +1,76 @@
+# Фрагмент полей расписания (используется в queries/mutations)
+fragment ScheduleFields on Schedule {
+  id
+  clubId
+  name
+  isSystem
+  daysOfWeek
+  timeIntervals {
+    startTime
+    endTime
+  }
+  includedDates
+  excludedDates
+  validFrom
+  validUntil
+  sortOrder
+  createdAt
+  updatedAt
+  deletedAt
+}
+
+# Список расписаний клуба
+query GetSchedules(
+  $filters: ScheduleFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  schedules(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ScheduleFields
+    }
+    totalCount
+  }
+}
+
+# Получить расписание по ID
+query GetSchedule($id: ID!) {
+  schedule(id: $id) {
+    ...ScheduleFields
+  }
+}
+
+# Создать расписание
+mutation CreateSchedule($input: CreateScheduleInput!) {
+  createSchedule(input: $input) {
+    schedule {
+      ...ScheduleFields
+    }
+  }
+}
+
+# Обновить расписание
+mutation UpdateSchedule($id: ID!, $input: UpdateScheduleInput!) {
+  updateSchedule(id: $id, input: $input) {
+    schedule {
+      ...ScheduleFields
+    }
+  }
+}
+
+# Удалить расписание (soft delete)
+mutation DeleteSchedule($id: ID!) {
+  deleteSchedule(id: $id) {
+    success
+  }
+}
+
+# Восстановить расписание
+mutation RestoreSchedule($id: ID!) {
+  restoreSchedule(id: $id) {
+    schedule {
+      ...ScheduleFields
+    }
+  }
+}
+

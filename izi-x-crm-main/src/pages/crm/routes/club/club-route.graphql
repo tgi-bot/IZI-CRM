@@ -1,0 +1,59 @@
+query GetClubCashboxAdapter($clubId: ID!) {
+  clubCashboxProviderConfig(clubId: $clubId) {
+    organizationCashboxProvider {
+      adapter
+      countryCode
+      cashier {
+        value
+      }
+    }
+  }
+}
+
+query ClubGateBootstrap($clubId: ID!, $skipClub: Boolean!) {
+  organizations {
+    items {
+      id
+      name
+      clubsCount
+      ownerId
+      myMembershipStatus
+      createdAt
+      updatedAt
+    }
+    totalCount
+  }
+
+  club(id: $clubId) @skip(if: $skipClub) {
+    id
+    name
+    organizationId
+    address
+    currency
+    currencyMultiplier
+  }
+}
+
+query GetCrmClubsForGate($organizationId: ID!, $limit: Int) {
+  crmClubs(organizationId: $organizationId, limit: $limit) {
+    items {
+      id
+      name
+      organizationId
+      address
+      currency
+      currencyMultiplier
+    }
+  }
+}
+
+query GetCrmClubsSwitcher($organizationId: ID!, $limit: Int) {
+  crmClubs(organizationId: $organizationId, limit: $limit) {
+    items {
+      id
+      name
+    }
+  }
+}
+
+

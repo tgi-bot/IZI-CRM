@@ -1,0 +1,122 @@
+{
+  "en": {
+    "playersCombos": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "clientPlaceholder": "Client (min 2 characters)",
+        "comboPlaceholder": "Combo (min 2 characters)",
+        "priceFromPlaceholder": "From",
+        "priceToPlaceholder": "To"
+      },
+      "table": {
+        "columns": {
+          "date": "Purchase date",
+          "client": "Client",
+          "combo": "Combo",
+          "price": "Price",
+          "status": "Status"
+        },
+        "emptyTitle": "No player combos",
+        "emptyDescription": "Player combos will appear here after purchase",
+        "emptyDescriptionWithFilters": "No player combos found matching the selected criteria"
+      },
+      "view": {
+        "price": "Price",
+        "status": "Status",
+        "combo": "Combo",
+        "client": "Client",
+        "order": "Order",
+        "playerTariffs": "Purchased tariffs",
+        "playerProducts": "Purchased products",
+        "playerComboId": "Player combo ID",
+        "created": "Created",
+        "orderId": "Order ID",
+        "orderCreated": "Order created",
+        "comboCreated": "Combo created",
+        "inCombo": "In combo",
+        "zone": "Zone",
+        "purchaseMultiplier": "Purchase multiplier"
+      }
+    }
+  },
+  "ru": {
+    "playersCombos": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "clientPlaceholder": "Клиент (мин. 2 символа)",
+        "comboPlaceholder": "Комбо (мин. 2 символа)",
+        "priceFromPlaceholder": "От",
+        "priceToPlaceholder": "До"
+      },
+      "table": {
+        "columns": {
+          "date": "Дата покупки",
+          "client": "Клиент",
+          "combo": "Комбо",
+          "price": "Цена",
+          "status": "Статус"
+        },
+        "emptyTitle": "Нет купленных комбо",
+        "emptyDescription": "Купленные комбо появятся здесь после покупки",
+        "emptyDescriptionWithFilters": "Купленных комбо по выбранным критериям не найдено"
+      },
+      "view": {
+        "price": "Цена",
+        "status": "Статус",
+        "combo": "Комбо",
+        "client": "Клиент",
+        "order": "Заказ",
+        "playerTariffs": "Купленные тарифы",
+        "playerProducts": "Купленные товары",
+        "playerComboId": "ID купленного комбо",
+        "created": "Создано",
+        "orderId": "ID заказа",
+        "orderCreated": "Дата заказа",
+        "comboCreated": "Дата создания комбо",
+        "inCombo": "В комбо",
+        "zone": "Зона",
+        "purchaseMultiplier": "Множитель покупки"
+      }
+    }
+  },
+  "ar": {
+    "playersCombos": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "clientPlaceholder": "العميل (الحد الأدنى حرفان)",
+        "comboPlaceholder": "الكومبو (الحد الأدنى حرفان)",
+        "priceFromPlaceholder": "من",
+        "priceToPlaceholder": "إلى"
+      },
+      "table": {
+        "columns": {
+          "date": "تاريخ الشراء",
+          "client": "العميل",
+          "combo": "المجموعة",
+          "price": "السعر",
+          "status": "الحالة"
+        },
+        "emptyTitle": "لا توجد مجموعات مشتراة",
+        "emptyDescription": "ستظهر المجموعات المشتراة هنا بعد الشراء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على مجموعات مشتراة تطابق المعايير المحددة"
+      },
+      "view": {
+        "price": "السعر",
+        "status": "الحالة",
+        "combo": "الكومبو",
+        "client": "العميل",
+        "order": "الطلب",
+        "playerTariffs": "الاشتراكات المشتراة",
+        "playerProducts": "المنتجات المشتراة",
+        "playerComboId": "معرف مجموعة اللاعب",
+        "created": "تم الإنشاء",
+        "orderId": "معرف الطلب",
+        "orderCreated": "تاريخ الطلب",
+        "comboCreated": "تاريخ إنشاء الكومبو",
+        "inCombo": "في الكومبو",
+        "zone": "المنطقة",
+        "purchaseMultiplier": "مضاعف الشراء"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+# Product discounts (CRM)
+
+fragment ProductDiscountRuleFields on ProductDiscountRule {
+  id
+  clubId
+  categoryIds
+  productIds
+  playerGroupIds
+  percent
+  createdAt
+  updatedAt
+}
+
+query GetProductDiscountRules(
+  $filters: ProductDiscountRuleFilters!
+  $limit: Int = 100
+  $offset: NonNegativeInt = 0
+) {
+  productDiscountRules(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ProductDiscountRuleFields
+    }
+    totalCount
+  }
+}
+
+query GetProductDiscountRuleOptions(
+  $productCategoryFilters: ProductCategoryFilters!
+  $productFilters: ProductFilters!
+  $playerGroupFilters: PlayerGroupFilters!
+) {
+  productCategories(filters: $productCategoryFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+  products(filters: $productFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+  playerGroups(filters: $playerGroupFilters, limit: 100, offset: 0) {
+    items {
+      id
+      name
+    }
+  }
+}
+
+mutation CreateProductDiscountRule($input: CreateProductDiscountRuleInput!) {
+  createProductDiscountRule(input: $input) {
+    rule {
+      ...ProductDiscountRuleFields
+    }
+  }
+}
+
+mutation UpdateProductDiscountRule($id: ID!, $input: UpdateProductDiscountRuleInput!) {
+  updateProductDiscountRule(id: $id, input: $input) {
+    rule {
+      ...ProductDiscountRuleFields
+    }
+  }
+}
+
+mutation DeleteProductDiscountRule($id: ID!) {
+  deleteProductDiscountRule(id: $id) {
+    success
+  }
+}
+
+
+

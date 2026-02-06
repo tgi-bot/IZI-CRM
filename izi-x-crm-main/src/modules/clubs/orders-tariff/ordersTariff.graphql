@@ -1,0 +1,91 @@
+# Фрагмент полей игрока для player tariffs
+fragment PlayerTariffPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей тарифа для player tariffs
+fragment PlayerTariffTariffFields on Tariff {
+  id
+  name
+}
+
+# Фрагмент полей player tariff
+fragment PlayerTariffFields on PlayerTariff {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  expiresAt
+  activatedAt
+  usageSecondsLimit
+  usageCountLimit
+  purchaseMultiplier
+  player {
+    ...PlayerTariffPlayerFields
+  }
+  playerId
+  tariff {
+    ...PlayerTariffTariffFields
+  }
+  tariffId
+  order {
+    id
+    createdAt
+  }
+  orderId
+  playerCombo {
+    ...PlayerComboListItem
+  }
+  playerComboId
+  sessionId
+  usagePolicy {
+    id
+  }
+  usagePolicyId
+  zone {
+    id
+    name
+  }
+  zoneId
+  startSchedule {
+    id
+    name
+  }
+  startScheduleId
+  extraFinishSchedule {
+    id
+    name
+  }
+  extraFinishScheduleId
+}
+
+# Получить player tariff по ID (at — момент для расчёта остатка, обычно «сейчас»)
+query GetPlayerTariff($id: ID!, $playerTariffAt: DateTime!) {
+  playerTariff(id: $id) {
+    ...PlayerTariffFields
+    maxBookingSeconds(at: $playerTariffAt)
+  }
+}
+
+# Список player tariffs с фильтрами
+query GetPlayerTariffs(
+  $filters: PlayerTariffFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  playerTariffs(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PlayerTariffFields
+    }
+    totalCount
+  }
+}
+

@@ -1,0 +1,10 @@
+query GetUserPermissions($clubId: ID, $organizationId: ID) {
+  userPermissions(clubId: $clubId, organizationId: $organizationId) {
+    clubPermissions
+    orgPermissions
+    fullAccess
+  }
+}
+
+
+

@@ -1,0 +1,245 @@
+{
+  "en": {
+    "products": {
+      "modal": {
+        "createTitle": "New product",
+        "editTitle": "Edit product",
+        "viewTitle": "View product",
+        "createDescription": "Create a new product",
+        "editDescription": "Edit product information",
+        "viewDescription": "View product information",
+        "fields": {
+          "name": "Product name",
+          "namePlaceholder": "Enter product name...",
+          "category": "Category",
+          "categoryPlaceholder": "Select category...",
+          "price": "Price",
+          "description": "Marketing description",
+          "descriptionPlaceholder": "What users see in the app",
+          "technicalDescription": "Technical description",
+          "technicalDescriptionPlaceholder": "Ingredients, details (visible in product card)",
+          "minStock": "Min. stock",
+          "trackMinStock": "Track minimum stock",
+          "image": "Product photo",
+          "imagePlaceholder": "Upload product photo",
+          "visibleIn": "Sales channels"
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "list": {
+        "emptyTitle": "Products without category",
+        "emptyDescription": "Add your first product to get started",
+        "emptyDescriptionWithFilters": "No products found matching the selected criteria",
+        "emptyArchive": "Archive is empty",
+        "stock": "Stock: {stock}",
+        "archive": "Archive",
+        "lowStock": "Low stock",
+        "view": "View"
+      },
+      "filters": {
+        "searchPlaceholder": "Search products (min 2 characters)...",
+        "categoryPlaceholder": "All categories",
+        "channelPlaceholder": "Sales channel",
+        "lowStock": "Low stock"
+      },
+      "actions": {
+        "addProduct": "Add"
+      },
+      "product": {
+        "create": {
+          "success": "Product \"{name}\" created"
+        },
+        "update": {
+          "success": "Product \"{name}\" saved"
+        },
+        "archive": {
+          "success": "Product \"{name}\" archived"
+        },
+        "restore": {
+          "success": "Product \"{name}\" restored"
+        }
+      },
+      "view": {
+        "name": "Name",
+        "price": "Price",
+        "category": "Category",
+        "status": "Status",
+        "archived": "Archived",
+        "active": "Active",
+        "marketingDescription": "Marketing description",
+        "technicalDescription": "Technical description",
+        "warehouse": "Warehouse",
+        "stock": "Stock",
+        "minStock": "Min. stock",
+        "display": "Display",
+        "productId": "Product ID:",
+        "created": "Created:",
+        "updated": "Updated:"
+      }
+    }
+  },
+  "ru": {
+    "products": {
+      "modal": {
+        "createTitle": "Новый товар",
+        "editTitle": "Редактировать товар",
+        "viewTitle": "Просмотр товара",
+        "createDescription": "Создать новый товар",
+        "editDescription": "Редактировать информацию о товаре",
+        "viewDescription": "Просмотр информации о товаре",
+        "fields": {
+          "name": "Название товара",
+          "namePlaceholder": "Введите название товара...",
+          "category": "Категория",
+          "categoryPlaceholder": "Выберите категорию...",
+          "price": "Цена",
+          "description": "Рекламное описание",
+          "descriptionPlaceholder": "Что пользователь видит в приложении",
+          "technicalDescription": "Техническое описание",
+          "technicalDescriptionPlaceholder": "Состав, детали (видно в карточке товара)",
+          "minStock": "Мин. остаток",
+          "trackMinStock": "Отслеживать минимальный остаток",
+          "image": "Фото товара",
+          "imagePlaceholder": "Загрузите фото товара",
+          "visibleIn": "Каналы продаж"
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "list": {
+        "emptyTitle": "Товары без категории",
+        "emptyDescription": "Добавьте первый товар, чтобы начать работу",
+        "emptyDescriptionWithFilters": "Товаров по выбранным критериям не найдено",
+        "emptyArchive": "Архив пуст",
+        "stock": "Остаток: {stock}",
+        "archive": "Архив",
+        "lowStock": "Низкий остаток",
+        "view": "Просмотр"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск товаров (мин. 2 символа)...",
+        "categoryPlaceholder": "Все категории",
+        "channelPlaceholder": "Канал продаж",
+        "lowStock": "Мало на складе"
+      },
+      "actions": {
+        "addProduct": "Добавить"
+      },
+      "product": {
+        "create": {
+          "success": "Товар «{name}» создан"
+        },
+        "update": {
+          "success": "Товар «{name}» сохранен"
+        },
+        "archive": {
+          "success": "Товар «{name}» архивирован"
+        },
+        "restore": {
+          "success": "Товар «{name}» восстановлен"
+        }
+      },
+      "view": {
+        "name": "Название",
+        "price": "Цена",
+        "category": "Категория",
+        "status": "Статус",
+        "archived": "Архивирован",
+        "active": "Активен",
+        "marketingDescription": "Рекламное описание",
+        "technicalDescription": "Техническое описание",
+        "warehouse": "Склад",
+        "stock": "Остаток",
+        "minStock": "Мин. остаток",
+        "display": "Отображение",
+        "productId": "ID товара:",
+        "created": "Создано:",
+        "updated": "Обновлено:"
+      }
+    }
+  },
+  "ar": {
+    "products": {
+      "modal": {
+        "createTitle": "منتج جديد",
+        "editTitle": "تعديل المنتج",
+        "viewTitle": "عرض المنتج",
+        "createDescription": "إنشاء منتج جديد",
+        "editDescription": "تعديل معلومات المنتج",
+        "viewDescription": "عرض معلومات المنتج",
+        "fields": {
+          "name": "اسم المنتج",
+          "namePlaceholder": "أدخل اسم المنتج...",
+          "category": "الفئة",
+          "categoryPlaceholder": "اختر الفئة...",
+          "price": "السعر",
+          "description": "الوصف التسويقي",
+          "descriptionPlaceholder": "ما يراه المستخدمون في التطبيق",
+          "technicalDescription": "الوصف التقني",
+          "technicalDescriptionPlaceholder": "المكونات، التفاصيل (مرئية في بطاقة المنتج)",
+          "minStock": "الحد الأدنى للمخزون",
+          "trackMinStock": "تتبع الحد الأدنى للمخزون",
+          "image": "صورة المنتج",
+          "imagePlaceholder": "تحميل صورة المنتج",
+          "visibleIn": "قنوات البيع"
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "list": {
+        "emptyTitle": "منتجات بدون فئة",
+        "emptyDescription": "أضف منتجك الأول للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على منتجات مطابقة للمعايير المحددة",
+        "emptyArchive": "الأرشيف فارغ",
+        "stock": "المخزون: {stock}",
+        "archive": "أرشيف",
+        "lowStock": "مخزون منخفض",
+        "view": "عرض"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن المنتجات (الحد الأدنى حرفان)...",
+        "categoryPlaceholder": "جميع الفئات",
+        "channelPlaceholder": "قناة البيع",
+        "lowStock": "مخزون منخفض"
+      },
+      "actions": {
+        "addProduct": "إضافة"
+      },
+      "product": {
+        "create": {
+          "success": "تم إنشاء المنتج \"{name}\""
+        },
+        "update": {
+          "success": "تم حفظ المنتج \"{name}\""
+        },
+        "archive": {
+          "success": "تم أرشفة المنتج \"{name}\""
+        },
+        "restore": {
+          "success": "تم استعادة المنتج \"{name}\""
+        }
+      },
+      "view": {
+        "name": "الاسم",
+        "price": "السعر",
+        "category": "الفئة",
+        "status": "الحالة",
+        "archived": "مؤرشف",
+        "active": "نشط",
+        "marketingDescription": "الوصف التسويقي",
+        "technicalDescription": "الوصف التقني",
+        "warehouse": "المستودع",
+        "stock": "المخزون",
+        "minStock": "الحد الأدنى للمخزون",
+        "display": "العرض",
+        "productId": "معرف المنتج:",
+        "created": "تم الإنشاء:",
+        "updated": "تم التحديث:"
+      }
+    }
+  }
+}

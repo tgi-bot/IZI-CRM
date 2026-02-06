@@ -1,0 +1,32 @@
+{
+  "en": {
+    "clubs": {
+      "features": {
+        "Chips": "Chips",
+        "Hookah": "Hookah",
+        "AlcoholDrinks": "Alcoholic drinks",
+        "EnergeticDrinks": "Energy drinks"
+      }
+    }
+  },
+  "ru": {
+    "clubs": {
+      "features": {
+        "Chips": "Чипсы",
+        "Hookah": "Кальян",
+        "AlcoholDrinks": "Алкогольные напитки",
+        "EnergeticDrinks": "Энергетические напитки"
+      }
+    }
+  },
+  "ar": {
+    "clubs": {
+      "features": {
+        "Chips": "رقائق",
+        "Hookah": "شيشة",
+        "AlcoholDrinks": "مشروبات كحولية",
+        "EnergeticDrinks": "مشروبات طاقة"
+      }
+    }
+  }
+}

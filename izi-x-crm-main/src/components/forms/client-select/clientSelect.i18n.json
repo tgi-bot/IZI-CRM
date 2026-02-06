@@ -1,0 +1,65 @@
+{
+  "en": {
+    "clientSelect": {
+      "noName": "No name",
+      "noContactData": "No contact data",
+      "balance": {
+        "gaming": "Gaming",
+        "bonus": "Bonus"
+      },
+      "unknownGuest": {
+        "label": "Unknown guest",
+        "description": "Guest without registration"
+      },
+      "createClient": {
+        "label": "Register client",
+        "description": "Create new client"
+      },
+      "registerGuestPlayer": {
+        "error": "Failed to register guest client"
+      }
+    }
+  },
+  "ru": {
+    "clientSelect": {
+      "noName": "Без имени",
+      "noContactData": "Нет контактных данных",
+      "balance": {
+        "gaming": "Игровой",
+        "bonus": "Бонусный"
+      },
+      "unknownGuest": {
+        "label": "Неизвестный гость",
+        "description": "Гость без регистрации"
+      },
+      "createClient": {
+        "label": "Зарегистрировать клиента",
+        "description": "Создать нового клиента"
+      },
+      "registerGuestPlayer": {
+        "error": "Ошибка при регистрации гостя"
+      }
+    }
+  },
+  "ar": {
+    "clientSelect": {
+      "noName": "بدون اسم",
+      "noContactData": "لا توجد بيانات اتصال",
+      "balance": {
+        "gaming": "الألعاب",
+        "bonus": "المكافآت"
+      },
+      "unknownGuest": {
+        "label": "ضيف غير معروف",
+        "description": "ضيف بدون تسجيل"
+      },
+      "createClient": {
+        "label": "تسجيل عميل",
+        "description": "إنشاء عميل جديد"
+      },
+      "registerGuestPlayer": {
+        "error": "فشل تسجيل الضيف"
+      }
+    }
+  }
+}

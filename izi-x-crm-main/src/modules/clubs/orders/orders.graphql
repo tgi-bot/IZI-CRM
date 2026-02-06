@@ -1,0 +1,62 @@
+# Фрагмент полей игрока для orders
+fragment OrderPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей заказа
+fragment OrderFields on Order {
+  id
+  createdAt
+  updatedAt
+  status
+  totalAmount {
+    minor
+  }
+  paidAmount {
+    minor
+  }
+  paymentStatus
+  clubId
+  player {
+    ...OrderPlayerFields
+  }
+  playerId
+  playerTariffs {
+    ...PlayerTariffListItem
+  }
+  playerProducts {
+    ...PlayerProductListItem
+  }
+  playerCombos {
+    ...PlayerComboListItem
+  }
+  transactions {
+    ...TransactionFields
+  }
+}
+
+# Получить заказ по ID
+query GetOrder($id: ID!) {
+  order(id: $id) {
+    ...OrderFields
+  }
+}
+
+# Список заказов с фильтрами
+query GetOrders(
+  $filters: OrderFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  orders(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...OrderFields
+    }
+    totalCount
+  }
+}
+

@@ -1,0 +1,13 @@
+fragment OrderListItem on Order {
+  id
+  createdAt
+  totalAmount {
+    minor
+  }
+  paidAmount {
+    minor
+  }
+  status
+  paymentStatus
+  playerId
+}

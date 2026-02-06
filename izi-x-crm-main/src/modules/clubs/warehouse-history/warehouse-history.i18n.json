@@ -1,0 +1,65 @@
+{
+  "en": {
+    "warehouseHistory": {
+      "filters": {
+        "type": "Operation type",
+        "dateRange": "Period",
+        "receipt": "Receipt",
+        "writeOff": "Write-off",
+        "inventory": "Inventory"
+      },
+      "table": {
+        "itemsCount": "{count, plural, =0 {no items} one {# item} other {# items}}",
+        "comment": "Comment",
+        "empty": "No operations",
+        "emptyDescription": "Perform an operation to see it here",
+        "noItems": "All values match"
+      },
+      "pagination": {
+        "total": "{start}-{end} of {total} operations"
+      }
+    }
+  },
+  "ru": {
+    "warehouseHistory": {
+      "filters": {
+        "type": "Тип операции",
+        "dateRange": "Период",
+        "receipt": "Приемка",
+        "writeOff": "Списание",
+        "inventory": "Инвентаризация"
+      },
+      "table": {
+        "itemsCount": "{count, plural, =0 {нет товаров} one {# товар} few {# товара} other {# товаров}}",
+        "comment": "Комментарий",
+        "empty": "Нет операций",
+        "emptyDescription": "Проведите операцию, чтобы увидеть её здесь",
+        "noItems": "Все значения совпадают"
+      },
+      "pagination": {
+        "total": "{start}-{end} из {total} операций"
+      }
+    }
+  },
+  "ar": {
+    "warehouseHistory": {
+      "filters": {
+        "type": "نوع العملية",
+        "dateRange": "الفترة",
+        "receipt": "الاستلام",
+        "writeOff": "الشطب",
+        "inventory": "الجرد"
+      },
+      "table": {
+        "itemsCount": "{count, plural, =0 {لا عناصر} one {# عنصر} other {# عناصر}}",
+        "comment": "تعليق",
+        "empty": "لا توجد عمليات",
+        "emptyDescription": "قم بإجراء عملية لرؤيتها هنا",
+        "noItems": "جميع القيم متطابقة"
+      },
+      "pagination": {
+        "total": "{start}-{end} من {total} عملية"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# Fragments
+fragment ClubMediaFields on Club {
+  logoMedia {
+    id
+    url
+  }
+  coverMedia {
+    id
+    url
+  }
+  media {
+    id
+    url
+  }
+}
+
+# Queries
+query GetClub($id: ID!) {
+  club(id: $id) {
+    ...ClubBasicFields
+    ...ClubMediaFields
+  }
+}
+
+# Mutations
+mutation CreateClub($input: CreateClubInput!) {
+  createClub(input: $input) {
+    club {
+      ...ClubBasicFields
+    }
+  }
+}
+
+mutation UpdateClub($id: ID!, $input: UpdateClubInput!) {
+  updateClub(id: $id, input: $input) {
+    club {
+      ...ClubBasicFields
+      ...ClubMediaFields
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# Фрагмент полей игрока для player combos
+fragment PlayerComboPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей комбо для player combos
+fragment PlayerComboComboFields on Combo {
+  id
+  name
+}
+
+# Фрагмент полей player combo
+fragment PlayerComboFields on PlayerCombo {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  player {
+    ...PlayerComboPlayerFields
+  }
+  playerId
+  combo {
+    ...PlayerComboComboFields
+  }
+  comboId
+  order {
+    id
+    createdAt
+  }
+  orderId
+  playerTariffs {
+    ...PlayerTariffListItem
+  }
+  playerProducts {
+    ...PlayerProductListItem
+  }
+}
+
+# Получить player combo по ID
+query GetPlayerCombo($id: ID!) {
+  playerCombo(id: $id) {
+    ...PlayerComboFields
+  }
+}
+
+# Список player combos с фильтрами
+query GetPlayerCombos(
+  $filters: PlayerComboFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  playerCombos(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PlayerComboFields
+    }
+    totalCount
+  }
+}
+

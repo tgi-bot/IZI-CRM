@@ -1,0 +1,262 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react/recommended",
+    "prettier"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "plugins": ["@typescript-eslint", "react", "react-hooks", "unused-imports", "@stylistic/ts"],
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "rules": {
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "unused-imports/no-unused-imports": "error",
+    "unused-imports/no-unused-vars": [
+      "error",
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "padding-line-between-statements": "off",
+    "@stylistic/ts/padding-line-between-statements": [
+      "error",
+
+      { "blankLine": "always", "prev": "import", "next": "*" },
+      { "blankLine": "never", "prev": "import", "next": "import" },
+
+      { "blankLine": "always", "prev": "export", "next": "*" },
+      { "blankLine": "any", "prev": "export", "next": "export" },
+
+      { "blankLine": "always", "prev": ["const", "let", "var"], "next": "*" },
+      { "blankLine": "any", "prev": ["const", "let", "var"], "next": ["const", "let", "var"] },
+
+      { "blankLine": "always", "prev": "*", "next": "return" },
+      { "blankLine": "always", "prev": "block-like", "next": "*" }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "react/prop-types": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@/src/core/**"],
+            "message": "Do not deep-import from core. Import from '@/src/core' barrel instead."
+          },
+          {
+            "group": ["./core/**", "../core/**"],
+            "message": "Do not deep-import from core. Import from './core' (index) instead."
+          },
+          {
+            "group": ["@/src/components/*", "@/src/components/*/**"],
+            "message": "Do not import from components internals. Import from '@/src/components' only."
+          },
+          {
+            "group": ["@/src/hooks/**"],
+            "message": "Do not deep-import from hooks. Import from '@/src/hooks' barrel instead."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/App.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/src/core/**"],
+                "message": "Do not deep-import from core. Import from '@/src/core' barrel instead."
+              },
+              {
+                "group": ["./core/**", "../core/**"],
+                "message": "Do not deep-import from core. Import from './core' (index) instead."
+              },
+              {
+                "group": ["@/src/components/*", "@/src/components/*/**"],
+                "message": "Do not import from components internals. Import from '@/src/components' only."
+              },
+              {
+                "group": ["@/src/hooks/**"],
+                "message": "Do not deep-import from hooks. Import from '@/src/hooks' barrel instead."
+              },
+              {
+                "group": ["./pages/**", "@/src/pages/**"],
+                "message": "App should not import from pages directly. Import routes via '@/src/core'."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/core/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["src/components/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/src/modules",
+                  "@/src/modules/**",
+                  "./modules/**",
+                  "../modules/**",
+                  "../../modules/**",
+                  "../../../modules/**"
+                ],
+                "message": "src/components must not import from src/modules. Only modules may import shared components (invert the dependency)."
+              },
+              {
+                "group": [
+                  "@/src/entities",
+                  "@/src/entities/**",
+                  "./entities/**",
+                  "../entities/**",
+                  "../../entities/**",
+                  "../../../entities/**"
+                ],
+                "message": "src/components must not import from src/entities. Only entities may import shared components (invert the dependency)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/hooks/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/src/modules",
+                  "@/src/modules/**",
+                  "./modules/**",
+                  "../modules/**",
+                  "../../modules/**",
+                  "../../../modules/**"
+                ],
+                "message": "src/hooks must not import from src/modules. Only modules may import shared hooks (invert the dependency)."
+              },
+              {
+                "group": [
+                  "@/src/entities",
+                  "@/src/entities/**",
+                  "./entities/**",
+                  "../entities/**",
+                  "../../entities/**",
+                  "../../../entities/**"
+                ],
+                "message": "src/hooks must not import from src/entities. Only entities may import shared hooks (invert the dependency)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/entities/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/src/core/**"],
+                "message": "Do not deep-import from core. Import from '@/src/core' barrel instead."
+              },
+              {
+                "group": ["./core/**", "../core/**"],
+                "message": "Do not deep-import from core. Import from './core' (index) instead."
+              },
+              {
+                "group": ["@/src/components/*", "@/src/components/*/**"],
+                "message": "Do not import from components internals. Import from '@/src/components' only."
+              },
+              {
+                "group": ["@/src/hooks/**"],
+                "message": "Do not deep-import from hooks. Import from '@/src/hooks' barrel instead."
+              },
+              {
+                "group": ["@/src/modules/**", "./modules/**", "../modules/**", "../../modules/**"],
+                "message": "Entities must not import from modules. Use core/nav-stack for interaction, or move shared code to core/hooks/components."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/modules/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/src/core/**"],
+                "message": "Do not deep-import from core. Import from '@/src/core' barrel instead."
+              },
+              {
+                "group": ["./core/**", "../core/**"],
+                "message": "Do not deep-import from core. Import from './core' (index) instead."
+              },
+              {
+                "group": ["@/src/components/*", "@/src/components/*/**"],
+                "message": "Do not import from components internals. Import from '@/src/components' only."
+              },
+              {
+                "group": ["@/src/hooks/**"],
+                "message": "Do not deep-import from hooks. Import from '@/src/hooks' barrel instead."
+              },
+              {
+                "group": ["@/src/entities/**", "./entities/**", "../entities/**", "../../entities/**"],
+                "message": "Modules must not import from entities. Use core/nav-stack (EntityType + push/openEntity) instead."
+              }
+            ]
+          }
+        ]
+      }
+    }
+    ,
+    {
+      "files": ["src/entities/types.ts"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,395 @@
+{
+  "en": {
+    "providers": {
+      "table": {
+        "columns": {
+          "name": "Provider",
+          "type": "Type",
+          "usage": "Usage",
+          "status": "Status",
+          "updatedAt": "Updated"
+        },
+        "badges": {
+          "active": "Active",
+          "notConfigured": "Not configured"
+        },
+        "usage": {
+          "payments": "{count, plural, =0 {0 payments} one {# payment} other {# payments}}",
+          "cashbox": "{count, plural, =0 {0 cashboxes} one {# cashbox} other {# cashboxes}}"
+        },
+        "emptyTitle": "No providers",
+        "emptyDescription": "Providers will appear here after creation"
+      },
+      "modal": {
+        "createTitle": "New integration",
+        "editDescription": "Configure integration settings",
+        "fields": {
+          "type": "Integration type",
+          "typePlaceholder": "Select integration type..."
+        },
+        "types": {
+          "payment": "Payment Provider",
+          "cashbox": "Cashbox Provider"
+        },
+        "actions": {
+          "save": "Save"
+        },
+        "errors": {
+          "typeRequired": "Integration type is required"
+        }
+      },
+      "payment": {
+        "modal": {
+          "createTitle": "New payment provider",
+          "editTitle": "Edit payment provider",
+          "editDescription": "Configure payment provider credentials",
+          "fields": {
+            "name": "Name",
+            "namePlaceholder": "Enter name...",
+            "providerCode": "Provider",
+            "providerCodePlaceholder": "Select provider...",
+            "webhookUrl": "Webhook URL",
+            "webhookUrlHintAfterSave": "Will appear after saving",
+            "cloudpaymentsSettings": "CloudPayments Settings",
+            "cloudpaymentsPublicId": "Public ID",
+            "cloudpaymentsPublicIdPlaceholder": "Enter public ID...",
+            "cloudpaymentsApiSecret": "API Secret",
+            "cloudpaymentsApiSecretPlaceholder": "Enter API secret...",
+            "stripeSettings": "Stripe Settings",
+            "stripePublishableKey": "Publishable Key",
+            "stripePublishableKeyPlaceholder": "Enter publishable key...",
+            "stripeSecretKey": "Secret Key",
+            "stripeSecretKeyPlaceholder": "Enter secret key...",
+            "stripeWebhookSecret": "Webhook Secret",
+            "stripeWebhookSecretPlaceholder": "Enter webhook secret...",
+            "stripeApplePaySettings": "Apple Pay Settings",
+            "stripeApplePayEnabled": "Enable Apple Pay",
+            "stripeApplePayMerchantId": "Merchant ID",
+            "stripeApplePayMerchantIdPlaceholder": "Enter merchant ID..."
+          },
+          "actions": {
+            "save": "Save",
+            "saving": "Saving...",
+            "copy": "Copy"
+          }
+        },
+        "errors": {
+          "nameRequired": "Name is required",
+          "providerCodeRequired": "Provider is required",
+          "cloudpaymentsPublicIdRequired": "Public ID is required",
+          "cloudpaymentsApiSecretRequired": "API Secret is required",
+          "stripePublishableKeyRequired": "Publishable Key is required",
+          "stripeSecretKeyRequired": "Secret Key is required",
+          "stripeWebhookSecretRequired": "Webhook Secret is required",
+          "stripeApplePayMerchantIdRequired": "Merchant ID is required"
+        },
+        "create": {
+          "success": "Payment provider created successfully"
+        },
+        "update": {
+          "success": "Payment provider updated successfully"
+        },
+        "delete": {
+          "title": "Delete payment provider",
+          "description": "Are you sure you want to delete payment provider \"{name}\"? This action cannot be undone."
+        }
+      },
+      "cashbox": {
+        "modal": {
+          "createTitle": "New cashbox provider",
+          "editTitle": "Edit cashbox provider",
+          "editDescription": "Configure cashbox provider settings",
+          "fields": {
+            "adapter": "Adapter",
+            "adapterPlaceholder": "Select adapter...",
+            "countryCode": "Country",
+            "countryCodePlaceholder": "Select country...",
+            "cashierValue": "Cashier",
+            "cashierValuePlaceholder": "Enter cashier name..."
+          },
+          "actions": {
+            "save": "Save",
+            "saving": "Saving..."
+          }
+        },
+        "errors": {
+          "adapterRequired": "Adapter is required",
+          "countryCodeRequired": "Country is required",
+          "cashierValueRequired": "Cashier is required"
+        },
+        "create": {
+          "success": "Cashbox provider created successfully"
+        },
+        "update": {
+          "success": "Cashbox provider updated successfully"
+        },
+        "delete": {
+          "title": "Delete cashbox provider",
+          "description": "Are you sure you want to delete cashbox provider \"{adapter} - {country}\"? This action cannot be undone."
+        }
+      }
+    }
+  },
+  "ru": {
+    "providers": {
+      "table": {
+        "columns": {
+          "name": "Провайдер",
+          "type": "Тип",
+          "usage": "Использование",
+          "status": "Статус",
+          "updatedAt": "Обновлено"
+        },
+        "badges": {
+          "active": "Активен",
+          "notConfigured": "Не настроен"
+        },
+        "usage": {
+          "payments": "{count, plural, =0 {0 платежей} one {# платеж} few {# платежа} other {# платежей}}",
+          "cashbox": "{count, plural, =0 {0 касс} one {# касса} few {# кассы} other {# касс}}"
+        },
+        "emptyTitle": "Нет провайдеров",
+        "emptyDescription": "Провайдеры появятся здесь после создания"
+      },
+      "modal": {
+        "createTitle": "Новая интеграция",
+        "editDescription": "Настройте параметры интеграции",
+        "fields": {
+          "type": "Тип интеграции",
+          "typePlaceholder": "Выберите тип интеграции..."
+        },
+        "types": {
+          "payment": "Платежный провайдер",
+          "cashbox": "Кассовый провайдер"
+        },
+        "actions": {
+          "save": "Сохранить"
+        },
+        "errors": {
+          "typeRequired": "Тип интеграции обязателен"
+        }
+      },
+      "payment": {
+        "modal": {
+          "createTitle": "Новый платежный провайдер",
+          "editTitle": "Редактировать платежный провайдер",
+          "editDescription": "Настройте учетные данные платежного провайдера",
+          "fields": {
+            "name": "Название",
+            "namePlaceholder": "Введите название...",
+            "providerCode": "Провайдер",
+            "providerCodePlaceholder": "Выберите провайдера...",
+            "webhookUrl": "Webhook URL",
+            "webhookUrlHintAfterSave": "Появится после сохранения",
+            "cloudpaymentsSettings": "Настройки CloudPayments",
+            "cloudpaymentsPublicId": "Public ID",
+            "cloudpaymentsPublicIdPlaceholder": "Введите public ID...",
+            "cloudpaymentsApiSecret": "API Secret",
+            "cloudpaymentsApiSecretPlaceholder": "Введите API secret...",
+            "stripeSettings": "Настройки Stripe",
+            "stripePublishableKey": "Publishable Key",
+            "stripePublishableKeyPlaceholder": "Введите publishable key...",
+            "stripeSecretKey": "Secret Key",
+            "stripeSecretKeyPlaceholder": "Введите secret key...",
+            "stripeWebhookSecret": "Webhook Secret",
+            "stripeWebhookSecretPlaceholder": "Введите webhook secret...",
+            "stripeApplePaySettings": "Настройки Apple Pay",
+            "stripeApplePayEnabled": "Включить Apple Pay",
+            "stripeApplePayMerchantId": "Merchant ID",
+            "stripeApplePayMerchantIdPlaceholder": "Введите merchant ID..."
+          },
+          "actions": {
+            "save": "Сохранить",
+            "saving": "Сохранение...",
+            "copy": "Копировать"
+          }
+        },
+        "errors": {
+          "nameRequired": "Название обязательно",
+          "providerCodeRequired": "Провайдер обязателен",
+          "cloudpaymentsPublicIdRequired": "Public ID обязателен",
+          "cloudpaymentsApiSecretRequired": "API Secret обязателен",
+          "stripePublishableKeyRequired": "Publishable Key обязателен",
+          "stripeSecretKeyRequired": "Secret Key обязателен",
+          "stripeWebhookSecretRequired": "Webhook Secret обязателен",
+          "stripeApplePayMerchantIdRequired": "Merchant ID обязателен"
+        },
+        "create": {
+          "success": "Платежный провайдер успешно создан"
+        },
+        "update": {
+          "success": "Платежный провайдер успешно обновлен"
+        },
+        "delete": {
+          "title": "Удалить платежный провайдер",
+          "description": "Вы уверены, что хотите удалить платежный провайдер \"{name}\"? Это действие нельзя отменить."
+        }
+      },
+      "cashbox": {
+        "modal": {
+          "createTitle": "Новый кассовый провайдер",
+          "editTitle": "Редактировать кассовый провайдер",
+          "editDescription": "Настройте параметры кассового провайдера",
+          "fields": {
+            "adapter": "Адаптер",
+            "adapterPlaceholder": "Выберите адаптер...",
+            "countryCode": "Страна",
+            "countryCodePlaceholder": "Выберите страну...",
+            "cashierValue": "Кассир",
+            "cashierValuePlaceholder": "Введите имя кассира..."
+          },
+          "actions": {
+            "save": "Сохранить",
+            "saving": "Сохранение..."
+          }
+        },
+        "errors": {
+          "adapterRequired": "Адаптер обязателен",
+          "countryCodeRequired": "Страна обязательна",
+          "cashierValueRequired": "Кассир обязателен"
+        },
+        "create": {
+          "success": "Кассовый провайдер успешно создан"
+        },
+        "update": {
+          "success": "Кассовый провайдер успешно обновлен"
+        },
+        "delete": {
+          "title": "Удалить кассовый провайдер",
+          "description": "Вы уверены, что хотите удалить кассовый провайдер \"{adapter} - {country}\"? Это действие нельзя отменить."
+        }
+      }
+    }
+  },
+  "ar": {
+    "providers": {
+      "table": {
+        "columns": {
+          "name": "المزود",
+          "type": "النوع",
+          "usage": "الاستخدام",
+          "status": "الحالة",
+          "updatedAt": "تم التحديث"
+        },
+        "badges": {
+          "active": "نشط",
+          "notConfigured": "غير مكون"
+        },
+        "usage": {
+          "payments": "{count, plural, =0 {0 دفعة} one {# دفعة} other {# دفعة}}",
+          "cashbox": "{count, plural, =0 {0 صناديق} one {# صندوق} other {# صناديق}}"
+        },
+        "emptyTitle": "لا توجد مزودات",
+        "emptyDescription": "ستظهر المزودات هنا بعد الإنشاء"
+      },
+      "modal": {
+        "createTitle": "تكامل جديد",
+        "editDescription": "تكوين إعدادات التكامل",
+        "fields": {
+          "type": "نوع التكامل",
+          "typePlaceholder": "اختر نوع التكامل..."
+        },
+        "types": {
+          "payment": "مزود الدفع",
+          "cashbox": "مزود الصندوق"
+        },
+        "actions": {
+          "save": "حفظ"
+        },
+        "errors": {
+          "typeRequired": "نوع التكامل مطلوب"
+        }
+      },
+      "payment": {
+        "modal": {
+          "createTitle": "مزود دفع جديد",
+          "editTitle": "تعديل مزود الدفع",
+          "editDescription": "تكوين بيانات اعتماد مزود الدفع",
+          "fields": {
+            "name": "الاسم",
+            "namePlaceholder": "أدخل الاسم...",
+            "providerCode": "المزود",
+            "providerCodePlaceholder": "اختر المزود...",
+            "webhookUrl": "Webhook URL",
+            "webhookUrlHintAfterSave": "سيظهر بعد الحفظ",
+            "cloudpaymentsSettings": "إعدادات CloudPayments",
+            "cloudpaymentsPublicId": "معرف عام",
+            "cloudpaymentsPublicIdPlaceholder": "أدخل المعرف العام...",
+            "cloudpaymentsApiSecret": "سر API",
+            "cloudpaymentsApiSecretPlaceholder": "أدخل سر API...",
+            "stripeSettings": "إعدادات Stripe",
+            "stripePublishableKey": "مفتاح قابل للنشر",
+            "stripePublishableKeyPlaceholder": "أدخل المفتاح القابل للنشر...",
+            "stripeSecretKey": "المفتاح السري",
+            "stripeSecretKeyPlaceholder": "أدخل المفتاح السري...",
+            "stripeWebhookSecret": "سر Webhook",
+            "stripeWebhookSecretPlaceholder": "أدخل سر webhook...",
+            "stripeApplePaySettings": "إعدادات Apple Pay",
+            "stripeApplePayEnabled": "تفعيل Apple Pay",
+            "stripeApplePayMerchantId": "معرف التاجر",
+            "stripeApplePayMerchantIdPlaceholder": "أدخل معرف التاجر..."
+          },
+          "actions": {
+            "save": "حفظ",
+            "saving": "جاري الحفظ...",
+            "copy": "نسخ"
+          }
+        },
+        "errors": {
+          "nameRequired": "الاسم مطلوب",
+          "providerCodeRequired": "المزود مطلوب",
+          "cloudpaymentsPublicIdRequired": "معرف عام مطلوب",
+          "cloudpaymentsApiSecretRequired": "سر API مطلوب",
+          "stripePublishableKeyRequired": "مفتاح قابل للنشر مطلوب",
+          "stripeSecretKeyRequired": "المفتاح السري مطلوب",
+          "stripeWebhookSecretRequired": "سر webhook مطلوب",
+          "stripeApplePayMerchantIdRequired": "معرف التاجر مطلوب"
+        },
+        "create": {
+          "success": "تم إنشاء مزود الدفع بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث مزود الدفع بنجاح"
+        },
+        "delete": {
+          "title": "حذف مزود الدفع",
+          "description": "هل أنت متأكد أنك تريد حذف مزود الدفع \"{name}\"? لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "cashbox": {
+        "modal": {
+          "createTitle": "مزود صندوق جديد",
+          "editTitle": "تعديل مزود الصندوق",
+          "editDescription": "تكوين إعدادات مزود الصندوق",
+          "fields": {
+            "adapter": "المحول",
+            "adapterPlaceholder": "اختر المحول...",
+            "countryCode": "البلد",
+            "countryCodePlaceholder": "اختر البلد...",
+            "cashierValue": "أمين الصندوق",
+            "cashierValuePlaceholder": "أدخل اسم أمين الصندوق..."
+          },
+          "actions": {
+            "save": "حفظ",
+            "saving": "جاري الحفظ..."
+          }
+        },
+        "errors": {
+          "adapterRequired": "المحول مطلوب",
+          "countryCodeRequired": "البلد مطلوب",
+          "cashierValueRequired": "أمين الصندوق مطلوب"
+        },
+        "create": {
+          "success": "تم إنشاء مزود الصندوق بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث مزود الصندوق بنجاح"
+        },
+        "delete": {
+          "title": "حذف مزود الصندوق",
+          "description": "هل أنت متأكد أنك تريد حذف مزود الصندوق \"{adapter} - {country}\"? لا يمكن التراجع عن هذا الإجراء."
+        }
+      }
+    }
+  }
+}

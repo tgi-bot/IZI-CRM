@@ -1,0 +1,33 @@
+mutation CreateOrder($input: CreateOrderInput!) {
+  createOrder(input: $input) {
+    order {
+      id
+      totalAmount {
+        minor
+      }
+      paidAmount {
+        minor
+      }
+      paymentStatus
+      status
+      playerId
+      clubId
+      createdAt
+    }
+    playerProducts {
+      id
+      productId
+      orderId
+    }
+    playerTariffs {
+      id
+      tariffId
+      orderId
+    }
+    playerCombos {
+      id
+      comboId
+      orderId
+    }
+  }
+}

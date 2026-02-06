@@ -1,0 +1,332 @@
+{
+  "en": {
+    "players": {
+      "filters": {
+        "searchPlaceholder": "Search players (min 2 characters)...",
+        "groupsPlaceholder": "Groups",
+        "gamingBalanceFromPlaceholder": "From",
+        "gamingBalanceToPlaceholder": "To",
+        "bonusBalanceFromPlaceholder": "From",
+        "bonusBalanceToPlaceholder": "To",
+        "totalPlayTimeFromPlaceholder": "From",
+        "totalPlayTimeToPlaceholder": "To",
+        "totalSpentFromPlaceholder": "From",
+        "totalSpentToPlaceholder": "To"
+      },
+      "table": {
+        "columns": {
+          "player": "Player",
+          "contacts": "Contacts",
+          "groups": "Groups",
+          "registeredAt": "Registered",
+          "gamingBalance": "Gaming balance",
+          "bonusBalance": "Bonus balance",
+          "totalPlayTime": "Play time",
+          "totalSpent": "Total spent",
+          "lastVisitAt": "Last visit"
+        },
+        "emptyTitle": "No players",
+        "emptyDescription": "Players will appear here after registration",
+        "emptyDescriptionWithFilters": "No players found matching the selected criteria",
+        "actions": {
+          "archive": "Archive",
+          "restore": "Restore"
+        }
+      },
+      "view": {
+        "edit": "Edit",
+        "cancel": "Cancel",
+        "save": "Save",
+        "editSuccess": "Player {name} updated successfully",
+        "playerName": "Player name",
+        "playerPhone": "Phone",
+        "playerEmail": "Email",
+        "registeredAt": "Registered",
+        "groups": "Groups",
+        "selectGroups": "No groups",
+        "lastVisitAt": "Last visit",
+        "notes": "Notes",
+        "notesPlaceholder": "Additional information about the player",
+        "noNotes": "No notes",
+        "financialInfo": "Financial information",
+        "statistics": "Statistics",
+        "sessionsCount": "Sessions count",
+        "recentTransactions": "Recent transactions",
+        "recentOrders": "Recent orders",
+        "recentTariffs": "Recent tariffs",
+        "recentProducts": "Recent products",
+        "recentCombos": "Recent combos",
+        "recentProductOrders": "Recent product orders",
+        "recentSessions": "Recent sessions"
+      },
+      "topUp": {
+        "reason": "Balance top-up",
+        "success": "Balance topped up successfully",
+        "errors": {
+          "noContext": "Something went wrong. Please try again.",
+          "balanceTypeRequired": "Select balance type",
+          "amountRequired": "Amount is required",
+          "amountMustBePositive": "Amount must be greater than 0",
+          "amountInvalid": "Invalid amount",
+          "transactionFailed": "Failed to create transaction"
+        }
+      },
+      "player": {
+        "archive": {
+          "success": "Player {name} archived successfully"
+        },
+        "restore": {
+          "success": "Player {name} restored successfully"
+        }
+      },
+      "groups": {
+        "assign": {
+          "success": "Assigned {groupsCount, plural, one {# group} other {# groups}} to {playersCount, plural, one {# player} other {# players}}"
+        },
+        "remove": {
+          "success": "Removed {groupsCount, plural, one {# group} other {# groups}} from {playersCount, plural, one {# player} other {# players}}"
+        }
+      },
+      "actions": {
+        "register": "Register"
+      },
+      "bulkActions": {
+        "selected": "Selected",
+        "addGroup": "Add group",
+        "removeGroup": "Remove group",
+        "dialog": {
+          "addTitle": "Add groups",
+          "removeTitle": "Remove groups",
+          "addDescription": "Select groups to add to {count, plural, one {# selected player} other {# selected players}}",
+          "removeDescription": "Select groups to remove from {count, plural, one {# selected player} other {# selected players}}",
+          "selectGroups": "Select groups",
+          "addButton": "Add",
+          "removeButton": "Remove",
+          "errors": {
+            "groupsRequired": "At least one group must be selected"
+          }
+        }
+      }
+    }
+  },
+  "ru": {
+    "players": {
+      "filters": {
+        "searchPlaceholder": "Поиск игроков (мин. 2 символа)...",
+        "groupsPlaceholder": "Группы",
+        "gamingBalanceFromPlaceholder": "От",
+        "gamingBalanceToPlaceholder": "До",
+        "bonusBalanceFromPlaceholder": "От",
+        "bonusBalanceToPlaceholder": "До",
+        "totalPlayTimeFromPlaceholder": "От",
+        "totalPlayTimeToPlaceholder": "До",
+        "totalSpentFromPlaceholder": "От",
+        "totalSpentToPlaceholder": "До"
+      },
+      "table": {
+        "columns": {
+          "player": "Игрок",
+          "contacts": "Контакты",
+          "groups": "Группы",
+          "registeredAt": "Зарегистрирован",
+          "gamingBalance": "Игровой баланс",
+          "bonusBalance": "Бонусный баланс",
+          "totalPlayTime": "Отыгранное время",
+          "totalSpent": "Всего потрачено",
+          "lastVisitAt": "Последний визит"
+        },
+        "emptyTitle": "Нет игроков",
+        "emptyDescription": "Игроки появятся здесь после регистрации",
+        "emptyDescriptionWithFilters": "Игроков по выбранным критериям не найдено",
+        "actions": {
+          "archive": "Архивировать",
+          "restore": "Восстановить"
+        }
+      },
+      "view": {
+        "edit": "Редактировать",
+        "cancel": "Отмена",
+        "save": "Сохранить",
+        "editSuccess": "Игрок {name} успешно обновлён",
+        "playerName": "Имя игрока",
+        "playerPhone": "Телефон",
+        "playerEmail": "Email",
+        "registeredAt": "Зарегистрирован",
+        "groups": "Группы",
+        "selectGroups": "Нет групп",
+        "lastVisitAt": "Последний визит",
+        "notes": "Заметки",
+        "notesPlaceholder": "Дополнительная информация об игроке",
+        "noNotes": "Нет заметок",
+        "financialInfo": "Финансовая информация",
+        "statistics": "Статистика",
+        "sessionsCount": "Количество сессий",
+        "recentTransactions": "Последние транзакции",
+        "recentOrders": "Последние заказы",
+        "recentTariffs": "Последние тарифы",
+        "recentProducts": "Последние товары",
+        "recentCombos": "Последние комбо",
+        "recentProductOrders": "Последние заказы выдачи",
+        "recentSessions": "Последние сессии"
+      },
+      "topUp": {
+        "reason": "Пополнение баланса",
+        "success": "Баланс успешно пополнен",
+        "errors": {
+          "noContext": "Что-то пошло не так. Попробуйте ещё раз.",
+          "balanceTypeRequired": "Выберите тип баланса",
+          "amountRequired": "Сумма обязательна",
+          "amountMustBePositive": "Сумма должна быть больше 0",
+          "amountInvalid": "Некорректная сумма",
+          "transactionFailed": "Не удалось создать транзакцию"
+        }
+      },
+      "player": {
+        "archive": {
+          "success": "Игрок {name} успешно архивирован"
+        },
+        "restore": {
+          "success": "Игрок {name} успешно восстановлен"
+        }
+      },
+      "groups": {
+        "assign": {
+          "success": "Присвоено {groupsCount, plural, one {# группа} few {# группы} other {# групп}} {playersCount, plural, one {# игроку} few {# игрокам} other {# игрокам}}"
+        },
+        "remove": {
+          "success": "Удалено {groupsCount, plural, one {# группа} few {# группы} other {# групп}} у {playersCount, plural, one {# игрока} few {# игроков} other {# игроков}}"
+        }
+      },
+      "actions": {
+        "register": "Зарегистрировать"
+      },
+      "bulkActions": {
+        "selected": "Выбрано",
+        "addGroup": "Добавить группу",
+        "removeGroup": "Убрать группу",
+        "dialog": {
+          "addTitle": "Добавить группы",
+          "removeTitle": "Убрать группы",
+          "addDescription": "Выберите группы для добавления {count, plural, one {# выбранному игроку} few {# выбранным игрокам} other {# выбранным игрокам}}",
+          "removeDescription": "Выберите группы для удаления {count, plural, one {# у выбранного игрока} few {# у выбранных игроков} other {# у выбранных игроков}}",
+          "selectGroups": "Выберите группы",
+          "addButton": "Добавить",
+          "removeButton": "Убрать",
+          "errors": {
+            "groupsRequired": "Необходимо выбрать хотя бы одну группу"
+          }
+        }
+      }
+    }
+  },
+  "ar": {
+    "players": {
+      "filters": {
+        "searchPlaceholder": "البحث عن اللاعبين (الحد الأدنى حرفان)...",
+        "groupsPlaceholder": "المجموعات",
+        "gamingBalanceFromPlaceholder": "من",
+        "gamingBalanceToPlaceholder": "إلى",
+        "bonusBalanceFromPlaceholder": "من",
+        "bonusBalanceToPlaceholder": "إلى",
+        "totalPlayTimeFromPlaceholder": "من",
+        "totalPlayTimeToPlaceholder": "إلى",
+        "totalSpentFromPlaceholder": "من",
+        "totalSpentToPlaceholder": "إلى"
+      },
+      "table": {
+        "columns": {
+          "player": "اللاعب",
+          "contacts": "جهات الاتصال",
+          "groups": "المجموعات",
+          "registeredAt": "مسجل",
+          "gamingBalance": "رصيد اللعب",
+          "bonusBalance": "رصيد المكافآت",
+          "totalPlayTime": "وقت اللعب",
+          "totalSpent": "إجمالي الإنفاق",
+          "lastVisitAt": "آخر زيارة"
+        },
+        "emptyTitle": "لا يوجد لاعبون",
+        "emptyDescription": "سيظهر اللاعبون هنا بعد التسجيل",
+        "emptyDescriptionWithFilters": "لم يتم العثور على لاعبين يطابقون المعايير المحددة",
+        "actions": {
+          "archive": "أرشفة",
+          "restore": "استعادة"
+        }
+      },
+      "view": {
+        "edit": "تعديل",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "editSuccess": "تم تحديث اللاعب {name} بنجاح",
+        "playerName": "اسم اللاعب",
+        "playerPhone": "الهاتف",
+        "playerEmail": "البريد الإلكتروني",
+        "registeredAt": "مسجل",
+        "groups": "المجموعات",
+        "selectGroups": "لا توجد مجموعات",
+        "lastVisitAt": "آخر زيارة",
+        "notes": "ملاحظات",
+        "notesPlaceholder": "معلومات إضافية عن اللاعب",
+        "noNotes": "لا توجد ملاحظات",
+        "financialInfo": "المعلومات المالية",
+        "statistics": "الإحصائيات",
+        "sessionsCount": "عدد الجلسات",
+        "recentTransactions": "المعاملات الأخيرة",
+        "recentOrders": "الطلبات الأخيرة",
+        "recentTariffs": "التعريفات الأخيرة",
+        "recentProducts": "المنتجات الأخيرة",
+        "recentCombos": "الكومبو الأخيرة",
+        "recentProductOrders": "طلبات الإصدار الأخيرة",
+        "recentSessions": "الجلسات الأخيرة"
+      },
+      "topUp": {
+        "reason": "شحن الرصيد",
+        "success": "تم شحن الرصيد بنجاح",
+        "errors": {
+          "noContext": "حدث خطأ ما. حاول مرة أخرى.",
+          "balanceTypeRequired": "اختر نوع الرصيد",
+          "amountRequired": "المبلغ مطلوب",
+          "amountMustBePositive": "يجب أن يكون المبلغ أكبر من 0",
+          "amountInvalid": "مبلغ غير صالح",
+          "transactionFailed": "فشل إنشاء المعاملة"
+        }
+      },
+      "player": {
+        "archive": {
+          "success": "تم أرشفة اللاعب {name} بنجاح"
+        },
+        "restore": {
+          "success": "تم استعادة اللاعب {name} بنجاح"
+        }
+      },
+      "groups": {
+        "assign": {
+          "success": "تم تعيين {groupsCount, plural, one {# مجموعة} other {# مجموعات}} إلى {playersCount, plural, one {# لاعب} other {# لاعبين}}"
+        },
+        "remove": {
+          "success": "تمت إزالة {groupsCount, plural, one {# مجموعة} other {# مجموعات}} من {playersCount, plural, one {# لاعب} other {# لاعبين}}"
+        }
+      },
+      "actions": {
+        "register": "تسجيل"
+      },
+      "bulkActions": {
+        "selected": "المحدد",
+        "addGroup": "إضافة مجموعة",
+        "removeGroup": "إزالة مجموعة",
+        "dialog": {
+          "addTitle": "إضافة مجموعات",
+          "removeTitle": "إزالة مجموعات",
+          "addDescription": "حدد المجموعات للإضافة إلى {count, plural, one {# لاعب محدد} other {# لاعبين محددين}}",
+          "removeDescription": "حدد المجموعات للإزالة من {count, plural, one {# لاعب محدد} other {# لاعبين محددين}}",
+          "selectGroups": "حدد المجموعات",
+          "addButton": "إضافة",
+          "removeButton": "إزالة",
+          "errors": {
+            "groupsRequired": "يجب تحديد مجموعة واحدة على الأقل"
+          }
+        }
+      }
+    }
+  }
+}

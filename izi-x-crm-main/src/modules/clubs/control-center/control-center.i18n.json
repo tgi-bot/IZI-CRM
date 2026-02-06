@@ -1,0 +1,275 @@
+{
+  "en": {
+    "controlCenter": {
+      "holds": {
+        "modal": {
+          "createTitle": "Create Hold",
+          "createDescription": "Block device booking",
+          "deleteTitle": "Delete Device Hold",
+          "deleteDescription": "Are you sure you want to delete this device hold? This action cannot be undone.",
+          "fields": {
+            "device": "Device",
+            "devicePlaceholder": "Select device...",
+            "reason": "Reason",
+            "reasonPlaceholder": "Enter reason for hold...",
+            "startDate": "Start Date",
+            "startTime": "Start Time",
+            "endDate": "End Date",
+            "endTime": "End Time"
+          },
+          "booking": {
+            "button": "Book Session"
+          },
+          "actions": {
+            "create": "Create Hold",
+            "creating": "Creating..."
+          },
+          "errors": {
+            "deviceRequired": "Device is required",
+            "reasonRequired": "Reason is required",
+            "startDateRequired": "Start date is required",
+            "startTimeRequired": "Start time is required",
+            "endDateRequired": "End date is required",
+            "endTimeRequired": "End time is required",
+            "endDateBeforeStart": "End date cannot be before start date",
+            "endTimeBeforeStart": "End time cannot be before or equal to start time"
+          }
+        }
+      },
+      "device": {
+        "status": {
+          "free": "Free",
+          "occupied": "Occupied",
+          "hold": "Hold"
+        }
+      },
+      "devices": {
+        "menu": {
+          "commands": "Commands",
+          "maintenance": "Maintenance"
+        },
+        "commands": {
+          "lock": "Lock",
+          "unlock": "Unlock",
+          "powerOff": "Power Off",
+          "reboot": "Reboot",
+          "diskProtectionOn": "Enable Disk Protection",
+          "diskProtectionOff": "Disable Disk Protection",
+          "lockDisabled": "Device does not have an active session or hold, so locked command cannot be sent",
+          "unlockDisabled": "Device does not have an active session or hold, so unlock command cannot be sent",
+          "success": "Command sent successfully",
+          "confirmDiskProtectionOn": {
+            "title": "Enable Disk Protection",
+            "description": "Are you sure you want to enable disk protection for this device?"
+          },
+          "confirmDiskProtectionOff": {
+            "title": "Disable Disk Protection",
+            "description": "Are you sure you want to disable disk protection for this device?"
+          }
+        },
+        "status": {
+          "loading": "Loading...",
+          "unknown": "Unknown",
+          "off": "Off",
+          "locked": "Locked",
+          "unlocked": "Unlocked",
+          "unlockedWithoutSession": "Unlocked (no session)",
+          "diskProtectedOff": "Disk protection off",
+          "diskProtectedOn": "Disk protection on"
+        },
+        "noZone": "No zone"
+      },
+      "timeline": {
+        "now": "Now"
+      },
+      "errors": {
+        "failed": {
+          "deleteHold": "Failed to delete device hold",
+          "sendCommand": "Failed to send device command"
+        }
+      }
+    }
+  },
+  "ru": {
+    "controlCenter": {
+      "holds": {
+        "modal": {
+          "createTitle": "Создать удержание",
+          "createDescription": "Заблокировать бронирование устройства",
+          "deleteTitle": "Удалить холд устройства",
+          "deleteDescription": "Вы уверены, что хотите удалить этот холд устройства? Это действие нельзя отменить.",
+          "fields": {
+            "device": "Устройство",
+            "devicePlaceholder": "Выберите устройство...",
+            "reason": "Причина",
+            "reasonPlaceholder": "Введите причину холда...",
+            "startDate": "Дата начала",
+            "startTime": "Время начала",
+            "endDate": "Дата окончания",
+            "endTime": "Время окончания"
+          },
+          "booking": {
+            "button": "Забронировать сессию"
+          },
+          "actions": {
+            "create": "Создать удержание",
+            "creating": "Создание..."
+          },
+          "errors": {
+            "deviceRequired": "Устройство обязательно",
+            "reasonRequired": "Причина обязательна",
+            "startDateRequired": "Дата начала обязательна",
+            "startTimeRequired": "Время начала обязательно",
+            "endDateRequired": "Дата окончания обязательна",
+            "endTimeRequired": "Время окончания обязательно",
+            "endDateBeforeStart": "Дата окончания не может быть раньше даты начала",
+            "endTimeBeforeStart": "Время окончания не может быть раньше или равно времени начала"
+          }
+        }
+      },
+      "device": {
+        "status": {
+          "free": "Свободен",
+          "occupied": "Занят",
+          "hold": "Удержание"
+        }
+      },
+      "devices": {
+        "menu": {
+          "commands": "Команды",
+          "maintenance": "Обслуживание"
+        },
+        "commands": {
+          "lock": "Заблокировать",
+          "unlock": "Разблокировать",
+          "powerOff": "Выключить",
+          "reboot": "Перезагрузить",
+          "diskProtectionOn": "Включить защиту диска",
+          "diskProtectionOff": "Выключить защиту диска",
+          "lockDisabled": "Устройство не имеет активной сессии или удержания, поэтому команда блокировки не может быть отправлена",
+          "unlockDisabled": "Устройство не имеет активной сессии или удержания, поэтому команда разблокировки не может быть отправлена",
+          "success": "Команда успешно отправлена",
+          "confirmDiskProtectionOn": {
+            "title": "Включить защиту диска",
+            "description": "Вы уверены, что хотите включить защиту диска для этого устройства?"
+          },
+          "confirmDiskProtectionOff": {
+            "title": "Выключить защиту диска",
+            "description": "Вы уверены, что хотите выключить защиту диска для этого устройства?"
+          }
+        },
+        "status": {
+          "loading": "Загрузка...",
+          "unknown": "Неизвестно",
+          "off": "Выключено",
+          "locked": "Заблокировано",
+          "unlocked": "Разблокировано",
+          "unlockedWithoutSession": "Разблокировано (нет сессии)",
+          "diskProtectedOff": "Защита диска выключена",
+          "diskProtectedOn": "Защита диска включена"
+        },
+        "noZone": "Нет зоны"
+      },
+      "timeline": {
+        "now": "Сейчас"
+      },
+      "errors": {
+        "failed": {
+          "deleteHold": "Не удалось удалить холд устройства",
+          "sendCommand": "Не удалось отправить команду устройству"
+        }
+      }
+    }
+  },
+  "ar": {
+    "controlCenter": {
+      "holds": {
+        "modal": {
+          "createTitle": "إنشاء حجز",
+          "createDescription": "حظر حجز الجهاز",
+          "deleteTitle": "حذف حجز الجهاز",
+          "deleteDescription": "هل أنت متأكد أنك تريد حذف حجز الجهاز هذا؟ لا يمكن التراجع عن هذا الإجراء.",
+          "fields": {
+            "device": "الجهاز",
+            "devicePlaceholder": "اختر الجهاز...",
+            "reason": "السبب",
+            "reasonPlaceholder": "أدخل سبب الحجز...",
+            "startDate": "تاريخ البدء",
+            "startTime": "وقت البدء",
+            "endDate": "تاريخ الانتهاء",
+            "endTime": "وقت الانتهاء"
+          },
+          "booking": {
+            "button": "حجز جلسة"
+          },
+          "actions": {
+            "create": "إنشاء حجز",
+            "creating": "جاري الإنشاء..."
+          },
+          "errors": {
+            "deviceRequired": "الجهاز مطلوب",
+            "reasonRequired": "السبب مطلوب",
+            "startDateRequired": "تاريخ البدء مطلوب",
+            "startTimeRequired": "وقت البدء مطلوب",
+            "endDateRequired": "تاريخ الانتهاء مطلوب",
+            "endTimeRequired": "وقت الانتهاء مطلوب",
+            "endDateBeforeStart": "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء",
+            "endTimeBeforeStart": "لا يمكن أن يكون وقت الانتهاء قبل أو يساوي وقت البدء"
+          }
+        }
+      },
+      "device": {
+        "status": {
+          "free": "حر",
+          "occupied": "مشغول",
+          "hold": "احتجاز"
+        }
+      },
+      "devices": {
+        "menu": {
+          "commands": "الأوامر",
+          "maintenance": "الصيانة"
+        },
+        "commands": {
+          "lock": "قفل",
+          "unlock": "فتح",
+          "powerOff": "إيقاف التشغيل",
+          "reboot": "إعادة التشغيل",
+          "diskProtectionOn": "تفعيل حماية القرص",
+          "diskProtectionOff": "تعطيل حماية القرص",
+          "lockDisabled": "لا يحتوي الجهاز على جلسة نشطة أو احتجاز، لذلك لا يمكن إرسال أمر القفل",
+          "unlockDisabled": "لا يحتوي الجهاز على جلسة نشطة أو احتجاز، لذلك لا يمكن إرسال أمر فتح القفل",
+          "confirmDiskProtectionOn": {
+            "title": "تفعيل حماية القرص",
+            "description": "هل أنت متأكد أنك تريد تفعيل حماية القرص لهذا الجهاز؟"
+          },
+          "confirmDiskProtectionOff": {
+            "title": "تعطيل حماية القرص",
+            "description": "هل أنت متأكد أنك تريد تعطيل حماية القرص لهذا الجهاز؟"
+          },
+          "success": "تم إرسال الأمر بنجاح"
+        },
+        "status": {
+          "loading": "جاري التحميل...",
+          "unknown": "غير معروف",
+          "off": "مطفأ",
+          "locked": "مقفل",
+          "unlocked": "مفتوح",
+          "unlockedWithoutSession": "مفتوح (لا توجد جلسة)",
+          "diskProtectedOff": "حماية القرص معطلة",
+          "diskProtectedOn": "حماية القرص مفعلة"
+        },
+        "noZone": "لا توجد منطقة"
+      },
+      "timeline": {
+        "now": "الآن"
+      },
+      "errors": {
+        "failed": {
+          "deleteHold": "فشل حذف حجز الجهاز",
+          "sendCommand": "فشل إرسال أمر الجهاز"
+        }
+      }
+    }
+  }
+}

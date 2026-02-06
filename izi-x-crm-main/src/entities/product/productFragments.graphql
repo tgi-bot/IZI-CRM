@@ -1,0 +1,7 @@
+fragment ProductListItem on Product {
+  id
+  name
+  price {
+    minor
+  }
+}

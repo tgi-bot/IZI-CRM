@@ -1,0 +1,189 @@
+# Фрагмент полей игрока
+fragment PlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей группы для списка игроков
+fragment PlayerGroupFieldsForPlayers on PlayerGroup {
+  id
+  name
+  description
+}
+
+# Фрагмент полей ClubPlayer для списка
+fragment ClubPlayerListFields on ClubPlayer {
+  playerId
+  clubId
+  notes
+  createdAt
+  updatedAt
+  gamingBalance {
+    minor
+  }
+  bonusBalance {
+    minor
+  }
+  totalPlayTimeMinutes
+  totalSpent {
+    minor
+  }
+  sessionsCount
+  lastVisitAt
+  player {
+    ...PlayerFields
+  }
+  groups {
+    ...PlayerGroupFieldsForPlayers
+  }
+}
+
+# Список игроков клуба
+query GetClubPlayers(
+  $filters: ClubPlayerFilters!
+  $limit: Int = 50
+  $offset: Int = 0
+) {
+  clubPlayers(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ClubPlayerListFields
+    }
+    totalCount
+  }
+}
+
+# Получить игрока клуба по ID с recent данными
+query GetClubPlayer($clubId: ID!, $playerId: ID!, $playerFilter: PlayerFilter!) {
+  clubPlayer(clubId: $clubId, playerId: $playerId) {
+    ...ClubPlayerListFields
+  }
+  recentTransactions: transactions(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...TransactionFields
+    }
+  }
+  recentOrders: orders(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...OrderListItem
+    }
+  }
+  recentPlayerTariffs: playerTariffs(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...PlayerTariffListItem
+    }
+  }
+  recentPlayerProducts: playerProducts(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...PlayerProductListItem
+    }
+  }
+  recentPlayerCombos: playerCombos(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...PlayerComboListItem
+    }
+  }
+  recentPlayerProductOrders: playerProductOrders(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...PlayerProductOrderFields
+    }
+  }
+  recentSessions: sessions(
+    filters: { clubId: $clubId, players: $playerFilter }
+    limit: 3
+    offset: 0
+  ) {
+    items {
+      ...SessionFields
+    }
+  }
+}
+
+# Обновление заметок игрока
+mutation UpdateClubPlayer($clubId: ID!, $playerId: ID!, $input: UpdateClubPlayerInput!) {
+  updateClubPlayer(clubId: $clubId, playerId: $playerId, input: $input) {
+    ...ClubPlayerListFields
+  }
+}
+
+# Удаление игрока из клуба (soft delete)
+mutation DeleteClubPlayer($clubId: ID!, $playerId: ID!) {
+  deleteClubPlayer(clubId: $clubId, playerId: $playerId) {
+    success
+  }
+}
+
+# Восстановление игрока в клубе
+mutation RestoreClubPlayer($clubId: ID!, $playerId: ID!) {
+  restoreClubPlayer(clubId: $clubId, playerId: $playerId) {
+    ...ClubPlayerListFields
+  }
+}
+
+# Присвоение игроков группам
+mutation AssignPlayersToGroups($clubId: ID!, $groupIds: [ID!]!, $playerIds: [ID!]!) {
+  assignPlayersToGroups(clubId: $clubId, groupIds: $groupIds, playerIds: $playerIds) {
+    success
+  }
+}
+
+# Удаление игроков из групп
+mutation RemovePlayersFromGroups($clubId: ID!, $groupIds: [ID!]!, $playerIds: [ID!]!) {
+  removePlayersFromGroups(clubId: $clubId, groupIds: $groupIds, playerIds: $playerIds) {
+    success
+  }
+}
+
+# Фрагмент полей ClubPlayer для регистрации
+fragment ClubPlayerRegistrationFields on ClubPlayer {
+  playerId
+  clubId
+  notes
+  createdAt
+  player {
+    ...PlayerFields
+  }
+  groups {
+    ...PlayerGroupFieldsForPlayers
+  }
+}
+
+# Регистрация игрока в клубе
+mutation RegisterClubPlayer($input: CreateClubPlayerInput!) {
+  registerClubPlayer(input: $input) {
+    ...ClubPlayerRegistrationFields
+  }
+}
+
+# Регистрация гостевого клиента (без имени/телефона)
+mutation RegisterClubGuestPlayer($clubId: ID!) {
+  registerClubGuestPlayer(clubId: $clubId) {
+    ...ClubPlayerRegistrationFields
+  }
+}

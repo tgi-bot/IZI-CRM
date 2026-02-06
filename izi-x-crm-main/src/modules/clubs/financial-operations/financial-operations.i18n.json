@@ -1,0 +1,434 @@
+{
+  "en": {
+    "financialOperations": {
+      "title": "Financial Operations",
+      "description": "Perform financial operations with player balance",
+      "modal": {
+        "fields": {
+          "player": "Player",
+          "playerPlaceholder": "Search player (min 2 characters)...",
+          "amount": "Top-up Amount",
+          "amountPlaceholder": "Enter top-up amount",
+          "debitAmount": "Withdrawal Amount",
+          "debitAmountPlaceholder": "Enter withdrawal amount",
+          "paymentMethod": "Payment Method",
+          "paymentMethodCard": "Card",
+          "paymentMethodCash": "Cash",
+          "cashAmount": "Cash Amount",
+          "cashAmountPlaceholder": "Enter cash amount",
+          "change": "Change",
+          "adjustAction": "Operation",
+          "reason": "Comment",
+          "reasonPlaceholder": "Specify the reason for the operation",
+          "transaction": "Transaction",
+          "transactionPlaceholder": "Select transaction",
+          "refundAmount": "Refund amount",
+          "refundAmountPlaceholder": "Enter refund amount"
+        },
+        "adjust": {
+          "actions": {
+            "credit": "Top up",
+            "debit": "Withdraw"
+          }
+        },
+        "operations": {
+          "topUp": {
+            "label": "Record payment",
+            "description": "Record a payment and top up player balance",
+            "shortLabel": "Record payment"
+          },
+          "adjustRealBalance": {
+            "label": "Adjust balance",
+            "description": "Manually adjust player gaming balance",
+            "shortLabel": "Adjust balance"
+          },
+          "creditBonus": {
+            "label": "Top up bonuses",
+            "description": "Add bonus balance to player account",
+            "shortLabel": "Top up bonuses"
+          },
+          "debitBonus": {
+            "label": "Withdraw bonuses",
+            "description": "Remove bonus balance from player account",
+            "shortLabel": "Withdraw bonuses"
+          },
+          "refund": {
+            "label": "Refund (cash)",
+            "description": "Refund from cash register to the client. Requires open shift.",
+            "shortLabel": "Refund"
+          },
+          "refundTransaction": {
+            "label": "Reverse transaction",
+            "description": "Reverse the selected transaction (internal balance operation, no cash)",
+            "shortLabel": "Reverse transaction"
+          }
+        },
+        "actions": {
+          "save": "Top up",
+          "debitSave": "Withdraw",
+          "refund": "Reverse transaction",
+          "refundCash": "Process refund",
+          "cancel": "Cancel"
+        },
+        "defaultReason": {
+          "topUp": "Balance top-up",
+          "creditBonus": "Bonus balance top-up"
+        },
+        "success": {
+          "topUp": "Payment recorded successfully",
+          "adjustRealBalance": "Balance adjusted successfully",
+          "creditBonus": "Bonuses credited successfully",
+          "debitBonus": "Bonuses debited successfully",
+          "refundTransaction": "Transaction reversed successfully",
+          "refund": "Refund processed successfully"
+        },
+        "errors": {
+          "operationTypeRequired": "Operation type is required",
+          "playerRequired": "Player is required",
+          "amountRequired": "Amount is required",
+          "amountInvalid": "Amount must be greater than 0",
+          "cashAmountLessThanAmount": "Cash amount cannot be less than top-up amount",
+          "reasonRequired": "Comment is required",
+          "tagOrReasonRequired": "Enter a tag or comment (at least one required)",
+          "transactionRequired": "Transaction is required",
+          "transactionFailed": "Failed to create transaction"
+        }
+      }
+    },
+    "refund": {
+      "spec": {
+        "channel": {
+          "cash": "Tied to current shift. Refunds only for transactions in this shift. Via cash register.",
+          "card": "Not tied to shift. Via cash register.",
+          "app": "Not tied to shift or cash register. Via payment provider."
+        },
+        "operationType": {
+          "topUp": "Top-up",
+          "bar": "Bar",
+          "combo": "Combo",
+          "tariff": "Tariff"
+        },
+        "positionsNote": "For bar/combo — by positions (in development)",
+        "positionsTitle": "Positions for partial refund",
+        "positionsHint": "Select items to refund partially",
+        "selectAll": "Select all",
+        "deselectAll": "Deselect all",
+        "applyActionToAll": "To all",
+        "positionsColumnProductName": "Product name",
+        "positionsColumnPrice": "Price",
+        "positionsColumnAction": "Action",
+        "positionsTariffs": "Tariffs",
+        "positionsProducts": "Products",
+        "quantityShort": "pcs",
+        "positionReturnToWarehouse": "Return to warehouse",
+        "positionsSum": "Selected total",
+        "transactionFormat": "Format: date • operation type • payment method (Cash/Card/App) • amount",
+        "channelAutoHint": "Determined automatically by the selected transaction's payment method",
+        "operationsHint": "Top-up, bar and combo payments",
+        "amountToClient": "Amount to refund",
+        "amountToClientPlaceholder": "Enter amount to refund (can be partial)",
+        "amountMustMatchSelectedPositions": "Refund amount must exactly match the sum of selected items",
+        "maxAmountAvailable": "Max. available for refund: {amount}",
+        "maxAmountConstraint": "Max.: {amount}",
+        "tariffInfo": "Tariff: {name}",
+        "tariffPlayed": "Played",
+        "tariffRemaining": "Remaining",
+        "transactionContentTitle": "Transaction contents",
+        "mockTariffName": "2 hours (test)",
+        "warehouseAction": {
+          "returnToWarehouse": "Return to warehouse",
+          "writeOffAsDefect": "Write off as defect",
+          "leaveAsSold": "Sold"
+        }
+      }
+    }
+  },
+  "ru": {
+    "financialOperations": {
+      "title": "Финансовые операции",
+      "description": "Проведение финансовых операций с балансом игрока",
+      "modal": {
+        "fields": {
+          "player": "Игрок",
+          "playerPlaceholder": "Поиск игрока (минимум 2 символа)...",
+          "amount": "Сумма пополнения",
+          "amountPlaceholder": "Введите сумму пополнения",
+          "debitAmount": "Сумма списания",
+          "debitAmountPlaceholder": "Введите сумму списания",
+          "paymentMethod": "Способ оплаты",
+          "paymentMethodCard": "Картой",
+          "paymentMethodCash": "Наличными",
+          "cashAmount": "Сумма",
+          "cashAmountPlaceholder": "Введите сумму наличных",
+          "change": "Сдача",
+          "adjustAction": "Операция",
+          "reason": "Комментарий",
+          "reasonPlaceholder": "Укажите причину операции",
+          "transaction": "Транзакция",
+          "transactionPlaceholder": "Выберите транзакцию",
+          "refundAmount": "Сумма к возврату на баланс",
+          "refundAmountPlaceholder": "Введите сумму для возврата (можно частично)"
+        },
+        "adjust": {
+          "actions": {
+            "credit": "Пополнить",
+            "debit": "Списать"
+          }
+        },
+        "operations": {
+          "topUp": {
+            "label": "Принять оплату",
+            "description": "Принять оплату и пополнить баланс игрока.",
+            "shortLabel": "Принять оплату"
+          },
+          "adjustRealBalance": {
+            "label": "Скорректировать баланс",
+            "description": "Вручную изменить баланс игрока без приёма оплаты",
+            "shortLabel": "Скорректировать баланс"
+          },
+          "creditBonus": {
+            "label": "Пополнить бонусы",
+            "description": "Начислить бонусы на счёт игрока",
+            "shortLabel": "Пополнить бонусы"
+          },
+          "debitBonus": {
+            "label": "Списать бонусы",
+            "description": "Списать бонусы со счёта игрока",
+            "shortLabel": "Списать бонусы"
+          },
+          "refund": {
+            "label": "Возврат",
+            "description": "Возврат средств из кассы клиенту. Требуется открытая смена.",
+            "shortLabel": "Возврат"
+          },
+          "refundTransaction": {
+            "label": "Отмена транзакции",
+            "description": "Отменить выбранную транзакцию полностью или частично (внутренняя операция по балансу, без кассы)",
+            "shortLabel": "Отмена транзакции"
+          }
+        },
+        "actions": {
+          "save": "Пополнить",
+          "debitSave": "Списать",
+          "refund": "Отменить транзакцию",
+          "refundCash": "Оформить возврат",
+          "cancel": "Отмена"
+        },
+        "defaultReason": {
+          "topUp": "Пополнение баланса",
+          "creditBonus": "Пополнение бонусного баланса"
+        },
+        "success": {
+          "topUp": "Оплата успешно записана",
+          "adjustRealBalance": "Баланс успешно скорректирован",
+          "creditBonus": "Бонусы успешно начислены",
+          "debitBonus": "Бонусы успешно списаны",
+          "refundTransaction": "Транзакция успешно отменена",
+          "refund": "Возврат успешно оформлен"
+        },
+        "errors": {
+          "operationTypeRequired": "Тип операции обязателен",
+          "playerRequired": "Игрок обязателен",
+          "amountRequired": "Сумма обязательна",
+          "amountInvalid": "Сумма должна быть больше 0",
+          "cashAmountLessThanAmount": "Сумма наличных не может быть меньше суммы пополнения",
+          "reasonRequired": "Комментарий обязателен",
+          "tagOrReasonRequired": "Укажите тег или комментарий (нужно хотя бы одно)",
+          "transactionRequired": "Выберите транзакцию",
+          "transactionFailed": "Не удалось создать транзакцию"
+        }
+      }
+    },
+    "refund": {
+      "spec": {
+        "channel": {
+          "cash": "Привязаны к текущей смене. Возвраты только по транзакциям этой смены. Через кассу.",
+          "card": "Не привязаны к смене. Проходят через кассу.",
+          "app": "Не привязаны к смене и кассе. Через платёжного провайдера."
+        },
+        "operationType": {
+          "topUp": "Пополнение счёта",
+          "bar": "Бар",
+          "combo": "Комбо наборы",
+          "tariff": "Тарифы"
+        },
+        "positionsNote": "Для бара/комбо — по позициям (в разработке)",
+        "positionsTitle": "Позиции для частичного возврата",
+        "positionsHint": "Выберите товары или тарифы для возврата",
+        "selectAll": "Выбрать все",
+        "deselectAll": "Снять все",
+        "applyActionToAll": "Для всех",
+        "positionsColumnProductName": "Название товара",
+        "positionsColumnPrice": "Цена",
+        "positionsColumnAction": "Действие",
+        "positionsTariffs": "Тарифы",
+        "positionsProducts": "Товары",
+        "quantityShort": "шт.",
+        "positionReturnToWarehouse": "Вернуть на склад",
+        "positionsSum": "Сумма выбранного",
+        "transactionFormat": "Формат: дата • тип операции • способ оплаты (Наличные/Карта/Приложение) • сумма",
+        "channelAutoHint": "Определяется автоматически по способу оплаты выбранной транзакции",
+        "operationsHint": "Пополнение счёта, оплата бара и комбо",
+        "amountToClient": "Сумма к возврату",
+        "amountToClientPlaceholder": "Введите сумму к возврату (можно частично)",
+        "amountMustMatchSelectedPositions": "Сумма к возврату должна совпадать с суммой выбранных товаров",
+        "maxAmountAvailable": "Доступно к возврату по транзакции: {amount}",
+        "maxAmountConstraint": "Макс.: {amount}",
+        "tariffInfo": "Тариф: {name}",
+        "tariffPlayed": "Отыграно",
+        "tariffRemaining": "Остаток",
+        "transactionContentTitle": "Состав транзакции",
+        "mockTariffName": "2 часа (тест)",
+        "warehouseAction": {
+          "returnToWarehouse": "Вернуть на склад",
+          "writeOffAsDefect": "Списать как брак",
+          "leaveAsSold": "Реализован"
+        }
+      }
+    }
+  },
+  "ar": {
+    "financialOperations": {
+      "title": "العمليات المالية",
+      "description": "إجراء عمليات مالية على رصيد اللاعب",
+      "modal": {
+        "fields": {
+          "player": "اللاعب",
+          "playerPlaceholder": "ابحث عن لاعب (حرفان على الأقل)...",
+          "amount": "مبلغ الشحن",
+          "amountPlaceholder": "أدخل مبلغ الشحن",
+          "debitAmount": "مبلغ السحب",
+          "debitAmountPlaceholder": "أدخل مبلغ السحب",
+          "paymentMethod": "طريقة الدفع",
+          "paymentMethodCard": "بطاقة",
+          "paymentMethodCash": "نقدي",
+          "cashAmount": "المبلغ النقدي",
+          "cashAmountPlaceholder": "أدخل المبلغ النقدي",
+          "change": "الباقي",
+          "adjustAction": "العملية",
+          "reason": "ملاحظة",
+          "reasonPlaceholder": "اذكر سبب العملية",
+          "transaction": "المعاملة",
+          "transactionPlaceholder": "اختر المعاملة",
+          "refundAmount": "مبلغ الاسترداد",
+          "refundAmountPlaceholder": "أدخل مبلغ الاسترداد"
+        },
+        "adjust": {
+          "actions": {
+            "credit": "شحن",
+            "debit": "خصم"
+          }
+        },
+        "operations": {
+          "topUp": {
+            "label": "شحن الرصيد",
+            "description": "تسجيل دفعة وشحن رصيد اللاعب",
+            "shortLabel": "شحن الرصيد"
+          },
+          "adjustRealBalance": {
+            "label": "تعديل الرصيد",
+            "description": "تعديل رصيد اللعبة للاعب يدوياً",
+            "shortLabel": "تعديل الرصيد"
+          },
+          "creditBonus": {
+            "label": "شحن المكافآت",
+            "description": "إضافة رصيد المكافآت إلى حساب اللاعب",
+            "shortLabel": "شحن المكافآت"
+          },
+          "debitBonus": {
+            "label": "خصم المكافآت",
+            "description": "خصم رصيد المكافآت من حساب اللاعب",
+            "shortLabel": "خصم المكافآت"
+          },
+          "refund": {
+            "label": "استرداد (نقدي)",
+            "description": "استرداد من الكاشير للعميل. يتطلب نوبة مفتوحة.",
+            "shortLabel": "استرداد"
+          },
+          "refundTransaction": {
+            "label": "إلغاء المعاملة",
+            "description": "إلغاء المعاملة المحددة (عملية رصيد داخلية، بدون كاشير)",
+            "shortLabel": "إلغاء المعاملة"
+          }
+        },
+        "actions": {
+          "save": "شحن",
+          "debitSave": "سحب",
+          "refund": "إلغاء المعاملة",
+          "refundCash": "تنفيذ الاسترداد",
+          "cancel": "إلغاء"
+        },
+        "defaultReason": {
+          "topUp": "شحن الرصيد",
+          "creditBonus": "شحن رصيد المكافآت"
+        },
+        "success": {
+          "topUp": "تم تسجيل الدفعة بنجاح",
+          "adjustRealBalance": "تم تعديل الرصيد بنجاح",
+          "creditBonus": "تم إضافة المكافآت بنجاح",
+          "debitBonus": "تم خصم المكافآت بنجاح",
+          "refundTransaction": "تم إلغاء المعاملة بنجاح",
+          "refund": "تم تنفيذ الاسترداد بنجاح"
+        },
+        "errors": {
+          "operationTypeRequired": "نوع العملية مطلوب",
+          "playerRequired": "اللاعب مطلوب",
+          "amountRequired": "المبلغ مطلوب",
+          "amountInvalid": "يجب أن يكون المبلغ أكبر من 0",
+          "cashAmountLessThanAmount": "لا يمكن أن يكون المبلغ النقدي أقل من مبلغ التعبئة",
+          "reasonRequired": "الملاحظة مطلوبة",
+          "tagOrReasonRequired": "أدخل وسمًا أو تعليقًا (مطلوب واحد على الأقل)",
+          "transactionRequired": "المعاملة مطلوبة",
+          "transactionFailed": "فشل إنشاء المعاملة"
+        }
+      }
+    },
+    "refund": {
+      "spec": {
+        "channel": {
+          "cash": "مرتبط بالنوبة الحالية. الاسترداد فقط لمعاملات هذه النوبة. عبر الكاشير.",
+          "card": "غير مرتبط بالنوبة. عبر الكاشير.",
+          "app": "غير مرتبط بالنوبة والكاشير. عبر مزود الدفع."
+        },
+        "operationType": {
+          "topUp": "شحن الرصيد",
+          "bar": "البار",
+          "combo": "كومبو",
+          "tariff": "التعريفات"
+        },
+        "positionsNote": "للبار/كومبو — حسب المواضع (قيد التطوير)",
+        "positionsTitle": "المواضع للاسترداد الجزئي",
+        "positionsHint": "حدد العناصر للاسترداد",
+        "selectAll": "تحديد الكل",
+        "deselectAll": "إلغاء تحديد الكل",
+        "applyActionToAll": "للكل",
+        "positionsColumnProductName": "اسم المنتج",
+        "positionsColumnPrice": "السعر",
+        "positionsColumnAction": "إجراء",
+        "positionsTariffs": "التعريفات",
+        "positionsProducts": "المنتجات",
+        "quantityShort": "قطعة",
+        "positionReturnToWarehouse": "إرجاع للمستودع",
+        "positionsSum": "المجموع المحدد",
+        "transactionFormat": "التنسيق: التاريخ • نوع العملية • طريقة الدفع (نقداً/بطاقة/تطبيق) • المبلغ",
+        "channelAutoHint": "يتم تحديده تلقائيًا وفقًا لطريقة الدفع للعملية المحددة",
+        "operationsHint": "شحن الرصيد، دفع البار والكومبو",
+        "amountToClient": "المبلغ للاسترداد",
+        "amountToClientPlaceholder": "أدخل المبلغ للاسترداد (يمكن جزئياً)",
+        "amountMustMatchSelectedPositions": "يجب أن يتطابق مبلغ الاسترداد مع مجموع العناصر المحددة",
+        "maxAmountAvailable": "الحد الأقصى المتاح للاسترداد: {amount}",
+        "maxAmountConstraint": "الحد الأقصى: {amount}",
+        "tariffInfo": "التعريفة: {name}",
+        "tariffPlayed": "تم اللعب",
+        "tariffRemaining": "المتبقي",
+        "transactionContentTitle": "محتوى المعاملة",
+        "mockTariffName": "ساعتان (اختبار)",
+        "warehouseAction": {
+          "returnToWarehouse": "إرجاع للمستودع",
+          "writeOffAsDefect": "إسقاط كعيب",
+          "leaveAsSold": "مُحقّق"
+        }
+      }
+    }
+  }
+}

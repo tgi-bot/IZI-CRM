@@ -1,0 +1,16 @@
+query GetOrganizations {
+  organizations {
+    items {
+      id
+      name
+      clubsCount
+      ownerId
+      myMembershipStatus
+      createdAt
+      updatedAt
+    }
+    totalCount
+  }
+}
+
+

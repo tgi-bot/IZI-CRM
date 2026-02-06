@@ -1,0 +1,179 @@
+{
+  "en": {
+    "tariffDiscounts": {
+      "actions": {
+        "add": "Add discount",
+        "delete": "Delete"
+      },
+      "toasts": {
+        "created": "Discount created",
+        "updated": "Discount updated"
+      },
+      "list": {
+        "emptyTitle": "No discounts",
+        "emptyDescription": "Create the first discount rule to apply a percent discount for selected groups.",
+        "itemTitle": "{percent}% discount",
+        "summary": {
+          "tariffCategoriesCount": "{count, plural, =0 {No categories} one {# category} other {# categories}}",
+          "tariffsCount": "{count, plural, =0 {No tariffs} one {# tariff} other {# tariffs}}",
+          "groupsAny": "Groups: any",
+          "groups": "Groups: {names}{extra, plural, =0 {} other { +{extra}}}"
+        },
+        "pagination": {
+          "total": "Showing {from} to {to} of {total} discounts"
+        }
+      },
+      "delete": {
+        "title": "Delete discount",
+        "description": "This will delete the {percent}% discount rule. This action cannot be undone."
+      },
+      "modal": {
+        "createTitle": "New discount",
+        "editTitle": "Edit discount",
+        "description": "Configure target, conditions and percent discount.",
+        "actions": {
+          "save": "Save"
+        },
+        "sections": {
+          "target": "Target",
+          "conditions": "Conditions",
+          "discount": "Discount"
+        }
+      },
+      "fields": {
+        "tariffCategories": "Tariff categories",
+        "tariffCategoriesPlaceholder": "Select tariff categories",
+        "tariffs": "Tariffs",
+        "tariffsPlaceholder": "Select tariffs",
+        "targetUnionHint": "If a tariff is outside the selected categories, you can select it here.",
+        "playerGroups": "Groups",
+        "playerGroupsPlaceholder": "Select groups",
+        "playerGroupsEmptyHint": "You can leave this field empty — then the discount will apply to all users.",
+        "percent": "Percent"
+      },
+      "validation": {
+        "percentRequired": "Enter discount percent",
+        "percentRange": "Percent must be between 0 and 100",
+        "targetRequired": "Select at least one tariff category or tariff"
+      }
+    }
+  },
+  "ru": {
+    "tariffDiscounts": {
+      "actions": {
+        "add": "Добавить скидку",
+        "delete": "Удалить"
+      },
+      "toasts": {
+        "created": "Скидка создана",
+        "updated": "Скидка обновлена"
+      },
+      "list": {
+        "emptyTitle": "Скидок пока нет",
+        "emptyDescription": "Создайте правило скидки, чтобы применить процент для выбранных групп.",
+        "itemTitle": "Скидка {percent}%",
+        "summary": {
+          "tariffCategoriesCount": "{count, plural, =0 {0 категорий} one {# категория} few {# категории} many {# категорий} other {# категории}}",
+          "tariffsCount": "{count, plural, =0 {0 тарифов} one {# тариф} few {# тарифа} many {# тарифов} other {# тарифа}}",
+          "groupsAny": "Группы: любые",
+          "groups": "Группы: {names}{extra, plural, =0 {} other { +{extra}}}"
+        },
+        "pagination": {
+          "total": "Показано {from}–{to} из {total} скидок"
+        }
+      },
+      "delete": {
+        "title": "Удалить скидку",
+        "description": "Правило со скидкой {percent}% будет удалено. Это действие нельзя отменить."
+      },
+      "modal": {
+        "createTitle": "Новая скидка",
+        "editTitle": "Редактирование скидки",
+        "description": "Настройте цель, условия и процент скидки.",
+        "actions": {
+          "save": "Сохранить"
+        },
+        "sections": {
+          "target": "Цель",
+          "conditions": "Условия",
+          "discount": "Скидка"
+        }
+      },
+      "fields": {
+        "tariffCategories": "Категории тарифов",
+        "tariffCategoriesPlaceholder": "Выберите категории тарифов",
+        "tariffs": "Тарифы",
+        "tariffsPlaceholder": "Выберите тарифы",
+        "targetUnionHint": "Если тариф находится вне отмеченных категорий, вы можете выбрать его здесь.",
+        "playerGroups": "Группы",
+        "playerGroupsPlaceholder": "Выберите группы",
+        "playerGroupsEmptyHint": "Поле можно оставить пустым — тогда скидка применится для всех пользователей.",
+        "percent": "Процент"
+      },
+      "validation": {
+        "percentRequired": "Укажите процент скидки",
+        "percentRange": "Процент должен быть от 0 до 100",
+        "targetRequired": "Выберите хотя бы одну категорию тарифов или тариф"
+      }
+    }
+  },
+  "ar": {
+    "tariffDiscounts": {
+      "actions": {
+        "add": "إضافة خصم",
+        "delete": "حذف"
+      },
+      "toasts": {
+        "created": "تم إنشاء الخصم",
+        "updated": "تم تحديث الخصم"
+      },
+      "list": {
+        "emptyTitle": "لا توجد خصومات",
+        "emptyDescription": "أنشئ أول قاعدة خصم لتطبيق نسبة مئوية على مجموعات محددة.",
+        "itemTitle": "خصم {percent}%",
+        "summary": {
+          "tariffCategoriesCount": "{count, plural, =0 {لا فئات} one {فئة واحدة} two {فئتان} few {# فئات} many {# فئة} other {# فئة}}",
+          "tariffsCount": "{count, plural, =0 {لا تعريفات} one {تعريفة واحدة} two {تعريفتان} few {# تعريفات} many {# تعريفة} other {# تعريفة}}",
+          "groupsAny": "المجموعات: أي",
+          "groups": "المجموعات: {names}{extra, plural, =0 {} other { +{extra}}}"
+        },
+        "pagination": {
+          "total": "عرض {from} إلى {to} من {total} خصم"
+        }
+      },
+      "delete": {
+        "title": "حذف الخصم",
+        "description": "سيتم حذف قاعدة الخصم {percent}%. لا يمكن التراجع عن هذا الإجراء."
+      },
+      "modal": {
+        "createTitle": "خصم جديد",
+        "editTitle": "تعديل الخصم",
+        "description": "قم بتكوين الهدف والشروط ونسبة الخصم.",
+        "actions": {
+          "save": "حفظ"
+        },
+        "sections": {
+          "target": "الهدف",
+          "conditions": "الشروط",
+          "discount": "الخصم"
+        }
+      },
+      "fields": {
+        "tariffCategories": "فئات التعريفات",
+        "tariffCategoriesPlaceholder": "اختر فئات التعريفات",
+        "tariffs": "التعريفات",
+        "tariffsPlaceholder": "اختر التعريفات",
+        "targetUnionHint": "إذا كان التعريفة خارج الفئات المحددة، يمكنك اختياره هنا.",
+        "playerGroups": "المجموعات",
+        "playerGroupsPlaceholder": "اختر المجموعات",
+        "playerGroupsEmptyHint": "يمكنك ترك هذا الحقل فارغًا — عندها سيُطبَّق الخصم على جميع المستخدمين.",
+        "percent": "النسبة"
+      },
+      "validation": {
+        "percentRequired": "أدخل نسبة الخصم",
+        "percentRange": "يجب أن تكون النسبة بين 0 و 100",
+        "targetRequired": "اختر فئة تعريف واحدة على الأقل أو تعريفًا"
+      }
+    }
+  }
+}

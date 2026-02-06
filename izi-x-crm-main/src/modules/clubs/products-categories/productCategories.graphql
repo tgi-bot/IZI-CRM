@@ -1,0 +1,63 @@
+# Фрагмент полей категории товаров (используется в queries/mutations)
+fragment ProductCategoryFields on ProductCategory {
+  id
+  clubId
+  name
+  sortOrder
+  productsCount
+  createdAt
+  updatedAt
+  deletedAt
+}
+
+# Список категорий товаров клуба
+query GetProductCategories($filters: ProductCategoryFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  productCategories(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ProductCategoryFields
+    }
+    totalCount
+  }
+}
+
+# Получить категорию по ID
+query GetProductCategory($id: ID!) {
+  productCategory(id: $id) {
+    ...ProductCategoryFields
+  }
+}
+
+# Создать категорию товаров
+mutation CreateProductCategory($input: CreateProductCategoryInput!) {
+  createProductCategory(input: $input) {
+    category {
+      ...ProductCategoryFields
+    }
+  }
+}
+
+# Обновить категорию товаров
+mutation UpdateProductCategory($id: ID!, $input: UpdateProductCategoryInput!) {
+  updateProductCategory(id: $id, input: $input) {
+    category {
+      ...ProductCategoryFields
+    }
+  }
+}
+
+# Удалить категорию товаров (soft delete)
+mutation DeleteProductCategory($id: ID!) {
+  deleteProductCategory(id: $id) {
+    success
+  }
+}
+
+# Восстановить категорию товаров
+mutation RestoreProductCategory($id: ID!) {
+  restoreProductCategory(id: $id) {
+    category {
+      ...ProductCategoryFields
+    }
+  }
+}
+

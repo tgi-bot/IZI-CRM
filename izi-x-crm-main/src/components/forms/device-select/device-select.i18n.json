@@ -1,0 +1,45 @@
+{
+  "en": {
+    "deviceSelect": {
+      "status": {
+        "occupiedUntil": "Occupied until",
+        "freeUntil": "Free until",
+        "free": "Free",
+        "onHold": "On hold"
+      },
+      "tooltip": {
+        "occupied": "Device is occupied until {time}",
+        "onHold": "Device is on hold until {time}"
+      }
+    }
+  },
+  "ru": {
+    "deviceSelect": {
+      "status": {
+        "occupiedUntil": "Занят до",
+        "freeUntil": "Свободен до",
+        "free": "Свободен",
+        "onHold": "На удержании"
+      },
+      "tooltip": {
+        "occupied": "Устройство занято до {time}",
+        "onHold": "Устройство на удержании до {time}"
+      }
+    }
+  },
+  "ar": {
+    "deviceSelect": {
+      "status": {
+        "occupiedUntil": "مشغول حتى",
+        "freeUntil": "متاح حتى",
+        "free": "متاح",
+        "onHold": "قيد الانتظار"
+      },
+      "tooltip": {
+        "occupied": "الجهاز مشغول حتى {time}",
+        "onHold": "الجهاز قيد الانتظار حتى {time}"
+      }
+    }
+  }
+}
+

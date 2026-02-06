@@ -1,0 +1,203 @@
+{
+  "en": {
+    "transactionTags": {
+      "modal": {
+        "createTitle": "New transaction tag",
+        "editTitle": "Edit transaction tag",
+        "viewTitle": "View transaction tag",
+        "createDescription": "Create a new transaction tag",
+        "editDescription": "Configure transaction tag settings",
+        "viewDescription": "View transaction tag details",
+        "fields": {
+          "title": "Tag name",
+          "titlePlaceholder": "Enter tag name...",
+          "applicableTypes": "Transaction types",
+          "applicableTypesDescription": "Select transaction types this tag applies to",
+          "applicableSubjects": "Subjects",
+          "applicableSubjectsDescription": "Select subjects (leave empty for all)",
+          "applicableSubjectsPlaceholder": "All subjects",
+          "applicableAccountTypes": "Account types",
+          "applicableAccountTypesDescription": "Select account types (leave empty for all)",
+          "applicableAccountTypesPlaceholder": "All account types",
+          "applicableDirections": "Directions",
+          "applicableDirectionsDescription": "Select transaction directions (leave empty for all)"
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "table": {
+        "columns": {
+          "title": "Tag",
+          "applicableTypes": "Types",
+          "applicableSubjects": "Subjects",
+          "applicableAccountTypes": "Account types",
+          "applicableDirections": "Directions",
+          "updatedAt": "Updated"
+        },
+        "emptyTitle": "No transaction tags",
+        "emptyDescription": "Create your first transaction tag",
+        "emptyDescriptionWithFilters": "No transaction tags found matching the selected criteria",
+        "all": "All"
+      },
+      "actions": {
+        "addTag": "Add"
+      },
+      "filters": {
+        "searchPlaceholder": "Search tags (min. 2 characters)..."
+      },
+      "tag": {
+        "create": {
+          "success": "Transaction tag \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Transaction tag \"{name}\" updated successfully"
+        }
+      },
+      "confirm": {
+        "deleteTag": {
+          "title": "Delete transaction tag?",
+          "description": "Are you sure you want to delete transaction tag \"{name}\"? This action cannot be undone."
+        }
+      },
+      "errors": {
+        "titleRequired": "Tag name is required",
+        "applicableTypesRequired": "At least one transaction type must be selected"
+      }
+    }
+  },
+  "ru": {
+    "transactionTags": {
+      "modal": {
+        "createTitle": "Новый тег транзакции",
+        "editTitle": "Редактировать тег транзакции",
+        "viewTitle": "Просмотр тега транзакции",
+        "createDescription": "Создайте новый тег транзакции",
+        "editDescription": "Настройте параметры тега транзакции",
+        "viewDescription": "Просмотр деталей тега транзакции",
+        "fields": {
+          "title": "Название тега",
+          "titlePlaceholder": "Введите название тега...",
+          "applicableTypes": "Типы транзакций",
+          "applicableTypesDescription": "Выберите типы транзакций, к которым применяется этот тег",
+          "applicableSubjects": "Назначения",
+          "applicableSubjectsDescription": "Выберите назначения (оставьте пустым для всех)",
+          "applicableSubjectsPlaceholder": "Все назначения",
+          "applicableAccountTypes": "Типы балансов",
+          "applicableAccountTypesDescription": "Выберите типы балансов (оставьте пустым для всех)",
+          "applicableAccountTypesPlaceholder": "Все типы балансов",
+          "applicableDirections": "Направления",
+          "applicableDirectionsDescription": "Выберите направления транзакций (оставьте пустым для всех)"
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "table": {
+        "columns": {
+          "title": "Тег",
+          "applicableTypes": "Типы",
+          "applicableSubjects": "Назначения",
+          "applicableAccountTypes": "Типы балансов",
+          "applicableDirections": "Направления",
+          "updatedAt": "Обновлено"
+        },
+        "emptyTitle": "Нет тегов транзакций",
+        "emptyDescription": "Создайте первый тег транзакции",
+        "emptyDescriptionWithFilters": "Тегов транзакций по выбранным критериям не найдено",
+        "all": "Все"
+      },
+      "actions": {
+        "addTag": "Добавить"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск тегов (мин. 2 символа)..."
+      },
+      "tag": {
+        "create": {
+          "success": "Тег транзакции \"{name}\" успешно создан"
+        },
+        "update": {
+          "success": "Тег транзакции \"{name}\" успешно обновлен"
+        }
+      },
+      "confirm": {
+        "deleteTag": {
+          "title": "Удалить тег транзакции?",
+          "description": "Вы уверены, что хотите удалить тег транзакции \"{name}\"? Это действие нельзя отменить."
+        }
+      },
+      "errors": {
+        "titleRequired": "Название тега обязательно",
+        "applicableTypesRequired": "Необходимо выбрать хотя бы один тип транзакции"
+      }
+    }
+  },
+  "ar": {
+    "transactionTags": {
+      "modal": {
+        "createTitle": "علامة معاملة جديدة",
+        "editTitle": "تعديل علامة المعاملة",
+        "viewTitle": "عرض علامة المعاملة",
+        "createDescription": "إنشاء علامة معاملة جديدة",
+        "editDescription": "تكوين إعدادات علامة المعاملة",
+        "viewDescription": "عرض تفاصيل علامة المعاملة",
+        "fields": {
+          "title": "اسم العلامة",
+          "titlePlaceholder": "أدخل اسم العلامة...",
+          "applicableTypes": "أنواع المعاملات",
+          "applicableTypesDescription": "حدد أنواع المعاملات التي تنطبق عليها هذه العلامة",
+          "applicableSubjects": "المواضيع",
+          "applicableSubjectsDescription": "حدد المواضيع (اتركه فارغاً للكل)",
+          "applicableSubjectsPlaceholder": "جميع المواضيع",
+          "applicableAccountTypes": "أنواع الحسابات",
+          "applicableAccountTypesDescription": "حدد أنواع الحسابات (اتركه فارغاً للكل)",
+          "applicableAccountTypesPlaceholder": "جميع أنواع الحسابات",
+          "applicableDirections": "الاتجاهات",
+          "applicableDirectionsDescription": "حدد اتجاهات المعاملات (اتركه فارغاً للكل)"
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "table": {
+        "columns": {
+          "title": "العلامة",
+          "applicableTypes": "الأنواع",
+          "applicableSubjects": "المواضيع",
+          "applicableAccountTypes": "أنواع الحسابات",
+          "applicableDirections": "الاتجاهات",
+          "updatedAt": "تم التحديث"
+        },
+        "emptyTitle": "لا توجد علامات معاملات",
+        "emptyDescription": "أنشئ أول علامة معاملة",
+        "emptyDescriptionWithFilters": "لم يتم العثور على علامات معاملات مطابقة للمعايير المحددة",
+        "all": "الكل"
+      },
+      "actions": {
+        "addTag": "إضافة"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن العلامات (الحد الأدنى حرفان)..."
+      },
+      "tag": {
+        "create": {
+          "success": "تم إنشاء علامة المعاملة \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث علامة المعاملة \"{name}\" بنجاح"
+        }
+      },
+      "confirm": {
+        "deleteTag": {
+          "title": "حذف علامة المعاملة؟",
+          "description": "هل أنت متأكد من أنك تريد حذف علامة المعاملة \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "errors": {
+        "titleRequired": "اسم العلامة مطلوب",
+        "applicableTypesRequired": "يجب اختيار نوع معاملة واحد على الأقل"
+      }
+    }
+  }
+}

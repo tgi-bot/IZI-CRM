@@ -1,0 +1,73 @@
+# Фрагмент полей игрока для player products
+fragment PlayerProductPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей продукта для player products
+fragment PlayerProductProductFields on Product {
+  id
+  name
+}
+
+# Фрагмент полей player product
+fragment PlayerProductFields on PlayerProduct {
+  id
+  createdAt
+  status
+  name
+  price {
+    minor
+  }
+  maxBonusPercent
+  preparedAt
+  deliveredAt
+  player {
+    ...PlayerProductPlayerFields
+  }
+  playerId
+  product {
+    ...PlayerProductProductFields
+  }
+  productId
+  order {
+    id
+    createdAt
+  }
+  orderId
+  playerCombo {
+    ...PlayerComboListItem
+  }
+  playerComboId
+  playerProductOrder {
+    id
+    createdAt
+    status
+  }
+  playerProductOrderId
+}
+
+# Получить player product по ID
+query GetPlayerProduct($id: ID!) {
+  playerProduct(id: $id) {
+    ...PlayerProductFields
+  }
+}
+
+# Список player products с фильтрами
+query GetPlayerProducts(
+  $filters: PlayerProductFilters!
+  $limit: Int = 100
+  $offset: NonNegativeInt = 0
+) {
+  playerProducts(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PlayerProductFields
+    }
+    totalCount
+  }
+}
+

@@ -1,0 +1,56 @@
+{
+  "en": {
+    "dataTable": {
+      "empty": "No data found",
+      "error": "Loading error",
+      "reload": "Reload",
+      "pagination": {
+        "total": "{from}-{to} of {total}"
+      },
+      "actions": {
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "repeat": "Repeat",
+        "more": "More",
+        "action": "Action"
+      }
+    }
+  },
+  "ru": {
+    "dataTable": {
+      "empty": "Данные не найдены",
+      "error": "Ошибка загрузки",
+      "reload": "Обновить",
+      "pagination": {
+        "total": "{from}-{to} из {total}"
+      },
+      "actions": {
+        "view": "Просмотр",
+        "edit": "Редактировать",
+        "delete": "Удалить",
+        "repeat": "Повторить",
+        "more": "Еще",
+        "action": "Действие"
+      }
+    }
+  },
+  "ar": {
+    "dataTable": {
+      "empty": "لم يتم العثور على بيانات",
+      "error": "خطأ في التحميل",
+      "reload": "إعادة التحميل",
+      "pagination": {
+        "total": "{from}-{to} من {total}"
+      },
+      "actions": {
+        "view": "عرض",
+        "edit": "تحرير",
+        "delete": "حذف",
+        "repeat": "تكرار",
+        "more": "المزيد",
+        "action": "إجراء"
+      }
+    }
+  }
+}

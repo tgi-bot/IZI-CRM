@@ -1,0 +1,36 @@
+# Используем существующие фрагменты из transactions.graphql
+# fragment TransactionFields
+# fragment TransactionPlayerFields
+
+# Мутация: Начисление на игровой баланс (ADJUSTMENT)
+mutation CreditGamingBalance($input: AdjustBalanceInput!) {
+  creditGamingBalance(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# Мутация: Списание с игрового баланса (ADJUSTMENT)
+mutation DebitGamingBalance($input: AdjustBalanceInput!) {
+  debitGamingBalance(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# Мутация: Списание с бонусного баланса (ADJUSTMENT)
+mutation DebitBonusBalance($input: AdjustBalanceInput!) {
+  debitBonusBalance(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# Мутация: Возврат транзакции (REFUND)
+mutation RefundTransaction($input: RefundTransactionInput!) {
+  refundTransaction(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# Запрос для получения транзакций игрока (для возврата)
+# Используем существующий GetClubTransactions из transactions.graphql
+# с фильтрацией по playerId и direction: CREDIT
+

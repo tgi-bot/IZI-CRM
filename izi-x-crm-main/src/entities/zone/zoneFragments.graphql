@@ -1,0 +1,6 @@
+fragment ZoneListItem on Zone {
+  id
+  name
+  deviceCount
+}
+

@@ -1,0 +1,109 @@
+# Import fragments from other modules
+# Note: These fragments are defined in their respective .graphql files
+# and will be merged during codegen
+
+# DeviceHold queries
+query GetDeviceHolds(
+  $filters: DeviceHoldFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  deviceHolds(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...DeviceHoldFields
+    }
+    totalCount
+  }
+}
+
+# Sessions queries for timeline
+query GetSessionsForTimeline(
+  $filters: SessionFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  sessions(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...SessionFields
+    }
+    totalCount
+  }
+}
+
+# DeviceHold mutations
+mutation CreateDeviceHold($input: CreateDeviceHoldInput!) {
+  createDeviceHold(input: $input) {
+    deviceHold {
+      ...DeviceHoldFields
+    }
+  }
+}
+
+mutation DeleteDeviceHold($id: ID!) {
+  deleteDeviceHold(id: $id) {
+    success
+  }
+}
+
+# Session mutations
+mutation StartSession($input: StartSessionInput!) {
+  startSession(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}
+
+mutation EndSession($input: EndSessionInput!) {
+  endSession(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}
+
+mutation ExtendSession($input: ExtendSessionInput!) {
+  extendSession(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}
+
+mutation SwitchSessionDevice($input: SwitchSessionDeviceInput!) {
+  switchSessionDevice(input: $input) {
+    session {
+      ...SessionFields
+    }
+  }
+}
+
+# Device command mutation
+mutation SendDeviceCommand($input: SendDeviceCommandInput!) {
+  sendDeviceCommand(input: $input) {
+    success
+  }
+}
+
+# Subscription for real-time device status updates
+subscription ClubDevicesUpdates($clubId: ID!) {
+  clubDevicesUpdates(clubId: $clubId) {
+    deviceId
+    desiredState {
+      status
+      diskProtected
+    }
+    actualState {
+      status
+      diskProtected
+    }
+  }
+}
+
+# Subscription for real-time session updates
+subscription SessionUpdates($clubId: ID!, $playerId: ID) {
+  sessionUpdates(clubId: $clubId, playerId: $playerId) {
+    ...SessionFields
+  }
+}
+

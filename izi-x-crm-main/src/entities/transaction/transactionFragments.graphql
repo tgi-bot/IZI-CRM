@@ -1,0 +1,9 @@
+fragment TransactionListItem on Transaction {
+  id
+  createdAt
+  type
+  subject
+  amount {
+    minor
+  }
+}

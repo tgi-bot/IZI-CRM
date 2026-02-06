@@ -1,0 +1,95 @@
+{
+  "en": {
+    "sections": {
+      "generalInfo": {
+        "title": "General Information",
+        "orgName": {
+          "label": "Organization Name",
+          "placeholder": "Enter organization name..."
+        }
+      },
+      "dangerZone": {
+        "title": "Danger Zone",
+        "description": "Irreversible actions. Please be careful.",
+        "deleteOrg": "Delete Organization",
+        "deleteDescription": "After deletion, the organization and all related data will be permanently deleted."
+      }
+    },
+    "deleteModal": {
+      "title": "Delete Organization?",
+      "description": "Are you sure you want to delete the organization {name}? This action cannot be undone. All clubs in this organization will also be deleted."
+    },
+    "loading": {
+      "organization": "Loading organization"
+    },
+    "errors": {
+      "orgNameRequired": "Organization name is required"
+    },
+    "update": {
+      "success": "Organization {name} updated successfully",
+      "error": "Failed to update organization"
+    }
+  },
+  "ru": {
+    "sections": {
+      "generalInfo": {
+        "title": "Основная информация",
+        "orgName": {
+          "label": "Название организации",
+          "placeholder": "Введите название организации..."
+        }
+      },
+      "dangerZone": {
+        "title": "Опасная зона",
+        "description": "Необратимые действия. Будьте осторожны.",
+        "deleteOrg": "Удалить организацию",
+        "deleteDescription": "После удаления организация и все связанные данные будут безвозвратно удалены."
+      }
+    },
+    "deleteModal": {
+      "title": "Удалить организацию?",
+      "description": "Вы уверены, что хотите удалить организацию {name}? Это действие нельзя отменить. Все клубы этой организации также будут удалены."
+    },
+    "loading": {
+      "organization": "Загружаем организацию"
+    },
+    "errors": {
+      "orgNameRequired": "Название организации обязательно"
+    },
+    "update": {
+      "success": "Организация {name} успешно обновлена",
+      "error": "Не удалось обновить организацию"
+    }
+  },
+  "ar": {
+    "sections": {
+      "generalInfo": {
+        "title": "المعلومات العامة",
+        "orgName": {
+          "label": "اسم المنظمة",
+          "placeholder": "أدخل اسم المنظمة..."
+        }
+      },
+      "dangerZone": {
+        "title": "منطقة الخطر",
+        "description": "إجراءات لا رجعة فيها. يرجى الحذر.",
+        "deleteOrg": "حذف المنظمة",
+        "deleteDescription": "بعد الحذف، سيتم حذف المنظمة وجميع البيانات المرتبطة بها بشكل دائم."
+      }
+    },
+    "deleteModal": {
+      "title": "حذف المنظمة؟",
+      "description": "هل أنت متأكد أنك تريد حذف المنظمة {name}? لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع الأندية في هذه المنظمة أيضًا."
+    },
+    "loading": {
+      "organization": "جاري تحميل المنظمة"
+    },
+    "errors": {
+      "orgNameRequired": "اسم المنظمة مطلوب"
+    },
+    "update": {
+      "success": "تم تحديث المنظمة {name} بنجاح",
+      "error": "فشل تحديث المنظمة"
+    }
+  }
+}

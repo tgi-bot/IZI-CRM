@@ -1,0 +1,19 @@
+# Обновить организацию
+mutation UpdateOrganization($id: ID!, $input: UpdateOrganizationInput!) {
+  updateOrganization(id: $id, input: $input) {
+    organization {
+      id
+      name
+      ownerId
+      createdAt
+      updatedAt
+    }
+  }
+}
+
+# Удалить организацию
+mutation DeleteOrganization($id: ID!) {
+  deleteOrganization(id: $id) {
+    success
+  }
+}

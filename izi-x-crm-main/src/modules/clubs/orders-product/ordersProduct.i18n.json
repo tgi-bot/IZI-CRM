@@ -1,0 +1,131 @@
+{
+  "en": {
+    "playersProducts": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "clientPlaceholder": "Client (min 2 characters)",
+        "productPlaceholder": "Product (min 2 characters)",
+        "priceFromPlaceholder": "From",
+        "priceToPlaceholder": "To"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Purchase date",
+          "client": "Client",
+          "product": "Product",
+          "price": "Price",
+          "status": "Status"
+        },
+        "emptyTitle": "No player products",
+        "emptyDescription": "Player products will appear here after purchase",
+        "emptyDescriptionWithFilters": "No player products found matching the selected criteria"
+      },
+      "view": {
+        "price": "Price",
+        "status": "Status",
+        "product": "Product",
+        "client": "Client",
+        "order": "Order",
+        "playerCombo": "Combo",
+        "playerProductOrder": "Bar delivery order",
+        "playerProductId": "Player product ID",
+        "preparedAt": "Prepared at",
+        "deliveredAt": "Delivered at",
+        "orderId": "Order ID",
+        "orderCreated": "Order created",
+        "playerProductOrderId": "Bar delivery order ID",
+        "playerProductOrderCreated": "Bar delivery order created",
+        "productCreated": "Product created"
+      },
+      "listItem": {
+        "inCombo": "In combo"
+      }
+    }
+  },
+  "ru": {
+    "playersProducts": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "clientPlaceholder": "Клиент (мин. 2 символа)",
+        "productPlaceholder": "Товар (мин. 2 символа)",
+        "priceFromPlaceholder": "От",
+        "priceToPlaceholder": "До"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Дата покупки",
+          "client": "Клиент",
+          "product": "Товар",
+          "price": "Цена",
+          "status": "Статус"
+        },
+        "emptyTitle": "Нет купленных товаров",
+        "emptyDescription": "Купленные товары появятся здесь после покупки",
+        "emptyDescriptionWithFilters": "Купленных товаров по выбранным критериям не найдено"
+      },
+      "view": {
+        "price": "Цена",
+        "status": "Статус",
+        "product": "Товар",
+        "client": "Клиент",
+        "order": "Заказ",
+        "playerCombo": "Комбо",
+        "playerProductOrder": "Заказ выдачи бара",
+        "playerProductId": "ID купленного товара",
+        "preparedAt": "Подготовлен",
+        "deliveredAt": "Выдан",
+        "orderId": "ID заказа",
+        "orderCreated": "Дата заказа",
+        "playerProductOrderId": "ID заказа выдачи бара",
+        "playerProductOrderCreated": "Дата заказа выдачи бара",
+        "productCreated": "Дата создания товара"
+      },
+      "listItem": {
+        "inCombo": "В рамках комбо-набора"
+      }
+    }
+  },
+  "ar": {
+    "playersProducts": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "clientPlaceholder": "العميل (الحد الأدنى حرفان)",
+        "productPlaceholder": "المنتج (الحد الأدنى حرفان)",
+        "priceFromPlaceholder": "من",
+        "priceToPlaceholder": "إلى"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "تاريخ الشراء",
+          "client": "العميل",
+          "product": "المنتج",
+          "price": "السعر",
+          "status": "الحالة"
+        },
+        "emptyTitle": "لا توجد منتجات مشتراة",
+        "emptyDescription": "ستظهر المنتجات المشتراة هنا بعد الشراء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على منتجات مشتراة تطابق المعايير المحددة"
+      },
+      "view": {
+        "price": "السعر",
+        "status": "الحالة",
+        "product": "المنتج",
+        "client": "العميل",
+        "order": "الطلب",
+        "playerCombo": "الكومبو",
+        "playerProductOrder": "طلب تسليم البار",
+        "playerProductId": "معرف المنتج المشتراة",
+        "preparedAt": "تم التحضير",
+        "deliveredAt": "تم التسليم",
+        "orderId": "معرف الطلب",
+        "orderCreated": "تاريخ الطلب",
+        "playerProductOrderId": "معرف طلب تسليم البار",
+        "playerProductOrderCreated": "تاريخ طلب تسليم البار",
+        "productCreated": "تاريخ إنشاء المنتج"
+      },
+      "listItem": {
+        "inCombo": "في الكومبو"
+      }
+    }
+  }
+}

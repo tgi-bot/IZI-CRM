@@ -1,0 +1,130 @@
+# Фрагмент полей игрока для транзакций
+fragment TransactionPlayerFields on Player {
+  id
+  name
+  surname
+  phone
+  email
+}
+
+# Фрагмент полей транзакции
+fragment TransactionFields on Transaction {
+  id
+  createdAt
+  type
+  subject
+  amount {
+    minor
+  }
+  subjectId
+  tagIds
+  tags {
+    id
+    title
+  }
+  club {
+    id
+    organizationId
+  }
+  creditAccount {
+    id
+    type
+    player {
+      ...TransactionPlayerFields
+    }
+    playerId
+  }
+  debitAccount {
+    id
+    type
+    player {
+      ...TransactionPlayerFields
+    }
+    playerId
+  }
+  order {
+    id
+    player {
+      ...TransactionPlayerFields
+    }
+    playerId
+  }
+  orderId
+  reason
+  relatedTransactionId
+  relatedTransaction {
+    id
+    createdAt
+    type
+    amount {
+      minor
+    }
+  }
+  topUpSource
+  externalPayment {
+    id
+    method
+    paymentSource {
+      organizationPaymentProvider {
+        name
+      }
+    }
+  }
+}
+
+# Получить транзакцию по ID
+query GetTransaction($id: ID!) {
+  transaction(id: $id) {
+    ...TransactionFields
+  }
+}
+
+# Список транзакций клуба
+query GetClubTransactions(
+  $filters: TransactionFilters!
+  $limit: Int = 50
+  $offset: Int = 0
+) {
+  transactions(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...TransactionFields
+    }
+    totalCount
+  }
+}
+
+# Фрагмент полей клиента для фильтра
+fragment ClubPlayerFieldsForFilter on ClubPlayer {
+  playerId
+  gamingBalance {
+    minor
+  }
+  bonusBalance {
+    minor
+  }
+  player {
+    ...TransactionPlayerFields
+  }
+}
+
+# Список клиентов клуба для фильтрации
+query GetClubPlayersForFilter(
+  $filters: ClubPlayerFilters!
+  $limit: Int = 100
+  $offset: Int = 0
+) {
+  clubPlayers(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ClubPlayerFieldsForFilter
+    }
+    totalCount
+  }
+}
+
+# Обновление транзакции
+mutation UpdateTransaction($id: ID!, $input: UpdateTransactionInput!) {
+  updateTransaction(id: $id, input: $input) {
+    ...TransactionFields
+  }
+}
+

@@ -1,0 +1,40 @@
+query Countries {
+  countries {
+    items {
+      code
+      names {
+        local
+        global
+        soundLocale
+      }
+    }
+  }
+}
+
+query ClusterConfig($country: CountryCode!) {
+  clusterConfig(country: $country) {
+    baseUrls {
+      api
+      emqx
+      go
+      ws
+      userTerms
+      userPrivacy
+    }
+  }
+}
+
+mutation CheckEmail($email: EmailAddress!) {
+  checkEmail(email: $email) {
+    exists
+    passwordAuthAllowed
+  }
+}
+
+mutation SendEmailOtp($email: EmailAddress!, $countryCode: CountryCode!) {
+  sendEmailOtp(email: $email, countryCode: $countryCode) {
+    retryAfterSeconds
+  }
+}
+
+

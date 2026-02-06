@@ -1,0 +1,173 @@
+{
+  "en": {
+    "zones": {
+      "modal": {
+        "createTitle": "New zone",
+        "editTitle": "Edit zone",
+        "createDescription": "Create a new zone for devices",
+        "editDescription": "Edit zone information",
+        "fields": {
+          "name": "Zone name",
+          "namePlaceholder": "Enter zone name..."
+        },
+        "actions": {
+          "save": "Save"
+        }
+      },
+      "list": {
+        "emptyTitle": "No zones",
+        "emptyDescription": "Create your first zone to get started",
+        "emptyDescriptionWithFilters": "No zones found matching the selected criteria",
+        "devicesCount": "{count} devices",
+        "pagination": {
+          "total": "{from}-{to} of {total} zones"
+        }
+      },
+      "confirm": {
+        "deleteZone": {
+          "title": "Delete zone",
+          "description": "Are you sure you want to delete the zone \"{name}\"? This action cannot be undone."
+        }
+      },
+      "zone": {
+        "create": {
+          "success": "Zone \"{name}\" created"
+        },
+        "update": {
+          "success": "Zone \"{name}\" saved"
+        }
+      },
+      "actions": {
+        "addZone": "Add"
+      },
+      "filters": {
+        "searchPlaceholder": "Search zones (min 2 characters)..."
+      },
+      "errors": {
+        "zoneNameRequired": "Zone name is required"
+      },
+      "view": {
+        "name": "Name",
+        "devicesCount": "Devices",
+        "devices": "Devices",
+        "zoneId": "Zone ID",
+        "created": "Created",
+        "updated": "Updated"
+      }
+    }
+  },
+  "ru": {
+    "zones": {
+      "modal": {
+        "createTitle": "Новая зона",
+        "editTitle": "Редактировать зону",
+        "createDescription": "Создайте новую зону для устройств",
+        "editDescription": "Редактировать информацию о зоне",
+        "fields": {
+          "name": "Название зоны",
+          "namePlaceholder": "Введите название зоны..."
+        },
+        "actions": {
+          "save": "Сохранить"
+        }
+      },
+      "list": {
+        "emptyTitle": "Нет зон",
+        "emptyDescription": "Создайте первую зону для начала работы",
+        "emptyDescriptionWithFilters": "Зон по выбранным критериям не найдено",
+        "devicesCount": "{count, plural, =0 {0 устройств} one {# устройство} few {# устройства} many {# устройств} other {# устройства}}",
+        "pagination": {
+          "total": "{from}-{to} из {total} зон"
+        }
+      },
+      "confirm": {
+        "deleteZone": {
+          "title": "Удалить зону",
+          "description": "Вы уверены, что хотите удалить зону «{name}»? Это действие нельзя отменить."
+        }
+      },
+      "zone": {
+        "create": {
+          "success": "Зона «{name}» создана"
+        },
+        "update": {
+          "success": "Зона «{name}» сохранена"
+        }
+      },
+      "actions": {
+        "addZone": "Добавить"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск зон (мин. 2 символа)..."
+      },
+      "errors": {
+        "zoneNameRequired": "Название зоны обязательно"
+      },
+      "view": {
+        "name": "Название",
+        "devicesCount": "Устройства",
+        "devices": "Устройства",
+        "zoneId": "ID зоны",
+        "created": "Создано",
+        "updated": "Обновлено"
+      }
+    }
+  },
+  "ar": {
+    "zones": {
+      "modal": {
+        "createTitle": "منطقة جديدة",
+        "editTitle": "تعديل المنطقة",
+        "createDescription": "إنشاء منطقة جديدة للأجهزة",
+        "editDescription": "تعديل معلومات المنطقة",
+        "fields": {
+          "name": "اسم المنطقة",
+          "namePlaceholder": "أدخل اسم المنطقة..."
+        },
+        "actions": {
+          "save": "حفظ"
+        }
+      },
+      "list": {
+        "emptyTitle": "لا توجد مناطق",
+        "emptyDescription": "أنشئ منطقتك الأولى للبدء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على مناطق مطابقة للمعايير المحددة",
+        "devicesCount": "{count} أجهزة",
+        "pagination": {
+          "total": "{from}-{to} من {total} مناطق"
+        }
+      },
+      "confirm": {
+        "deleteZone": {
+          "title": "حذف المنطقة",
+          "description": "هل أنت متأكد أنك تريد حذف المنطقة \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "zone": {
+        "create": {
+          "success": "تم إنشاء المنطقة \"{name}\""
+        },
+        "update": {
+          "success": "تم حفظ المنطقة \"{name}\""
+        }
+      },
+      "actions": {
+        "addZone": "إضافة"
+      },
+      "filters": {
+        "searchPlaceholder": "البحث عن المناطق (الحد الأدنى حرفان)..."
+      },
+      "errors": {
+        "zoneNameRequired": "اسم المنطقة مطلوب"
+      },
+      "view": {
+        "name": "الاسم",
+        "devicesCount": "الأجهزة",
+        "devices": "الأجهزة",
+        "zoneId": "معرف المنطقة",
+        "created": "تم الإنشاء",
+        "updated": "تم التحديث"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "en": {
+    "orders": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "paymentStatusPlaceholder": "Payment",
+        "clientPlaceholder": "Client (min 2 characters)"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Purchase date",
+          "payment": "Payment",
+          "client": "Client",
+          "items": "Items"
+        },
+        "itemsCount": {
+          "combos": "Combos",
+          "products": "Products",
+          "tariffs": "Tariffs"
+        },
+        "emptyTitle": "No orders",
+        "emptyDescription": "Orders will appear here after creation",
+        "emptyDescriptionWithFilters": "No orders found matching the selected criteria"
+      },
+      "view": {
+        "status": "Order status",
+        "paymentStatus": "Payment status",
+        "client": "Client",
+        "playerTariffs": "Purchased tariffs",
+        "playerProducts": "Purchased products",
+        "playerCombos": "Purchased combos",
+        "transactions": "Transactions",
+        "orderId": "Order ID",
+        "created": "Created",
+        "updated": "Updated"
+      },
+      "listItem": {
+        "orderPrefix": "Order",
+        "orderNumberPrefix": "Order #"
+      },
+      "actions": {
+        "addOrder": "New order"
+      }
+    }
+  },
+  "ru": {
+    "orders": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "paymentStatusPlaceholder": "Оплата",
+        "clientPlaceholder": "Клиент (мин. 2 символа)"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Дата покупки",
+          "payment": "Оплата",
+          "client": "Клиент",
+          "items": "Состав"
+        },
+        "itemsCount": {
+          "combos": "Комбо",
+          "products": "Товары",
+          "tariffs": "Тарифы"
+        },
+        "emptyTitle": "Нет заказов",
+        "emptyDescription": "Заказы появятся здесь после создания",
+        "emptyDescriptionWithFilters": "Заказов по выбранным критериям не найдено"
+      },
+      "view": {
+        "status": "Статус заказа",
+        "paymentStatus": "Статус оплаты",
+        "client": "Клиент",
+        "playerTariffs": "Купленные тарифы",
+        "playerProducts": "Купленные товары",
+        "playerCombos": "Купленные комбо",
+        "transactions": "Транзакции",
+        "orderId": "ID заказа",
+        "created": "Создан",
+        "updated": "Обновлен"
+      },
+      "listItem": {
+        "orderPrefix": "Заказ",
+        "orderNumberPrefix": "Заказ #"
+      },
+      "actions": {
+        "addOrder": "Новый заказ"
+      }
+    }
+  },
+  "ar": {
+    "orders": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "paymentStatusPlaceholder": "الدفع",
+        "clientPlaceholder": "العميل (الحد الأدنى حرفان)"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "تاريخ الشراء",
+          "payment": "الدفع",
+          "client": "العميل",
+          "items": "المكونات"
+        },
+        "itemsCount": {
+          "combos": "الكومبو",
+          "products": "المنتجات",
+          "tariffs": "التعريفات"
+        },
+        "emptyTitle": "لا توجد طلبات",
+        "emptyDescription": "ستظهر الطلبات هنا بعد الإنشاء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على طلبات تطابق المعايير المحددة"
+      },
+      "view": {
+        "status": "حالة الطلب",
+        "paymentStatus": "حالة الدفع",
+        "client": "العميل",
+        "playerTariffs": "التعريفات المشتراة",
+        "playerProducts": "المنتجات المشتراة",
+        "playerCombos": "الكومبو المشتراة",
+        "transactions": "المعاملات",
+        "orderId": "معرف الطلب",
+        "created": "تم الإنشاء",
+        "updated": "تم التحديث"
+      },
+      "listItem": {
+        "orderPrefix": "طلب",
+        "orderNumberPrefix": "طلب #"
+      },
+      "actions": {
+        "addOrder": "طلب جديد"
+      }
+    }
+  }
+}

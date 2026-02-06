@@ -1,0 +1,149 @@
+{
+  "en": {
+    "playersTariffs": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "clientPlaceholder": "Client (min 2 characters)",
+        "tariffPlaceholder": "Tariff (min 2 characters)",
+        "priceFromPlaceholder": "From",
+        "priceToPlaceholder": "To"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Purchase date",
+          "client": "Client",
+          "tariff": "Tariff",
+          "price": "Price",
+          "status": "Status"
+        },
+        "emptyTitle": "No player tariffs",
+        "emptyDescription": "Player tariffs will appear here after purchase",
+        "emptyDescriptionWithFilters": "No player tariffs found matching the selected criteria"
+      },
+      "view": {
+        "price": "Price",
+        "status": "Status",
+        "tariff": "Tariff",
+        "client": "Client",
+        "order": "Order",
+        "playerCombo": "Purchased combo",
+        "zone": "Zone",
+        "purchaseMultiplier": "Purchase multiplier",
+        "startSchedule": "Start schedule",
+        "extraFinishSchedule": "Extra finish schedule",
+        "activatedAt": "Activated at",
+        "expiresAt": "Expires",
+        "usageSecondsLimit": "Usage seconds limit",
+        "usageCountLimit": "Usage count limit",
+        "uses": "uses",
+        "sessionId": "Session",
+        "playerTariffId": "Purchased tariff ID",
+        "orderId": "Order ID",
+        "orderCreated": "Order created",
+        "tariffCreated": "Tariff created",
+        "sessionNumberPrefix": "Session #"
+      },
+      "listItem": {
+        "inCombo": "In combo set"
+      }
+    }
+  },
+  "ru": {
+    "playersTariffs": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "clientPlaceholder": "Клиент (мин. 2 символа)",
+        "tariffPlaceholder": "Тариф (мин. 2 символа)",
+        "priceFromPlaceholder": "От",
+        "priceToPlaceholder": "До"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "Дата покупки",
+          "client": "Клиент",
+          "tariff": "Тариф",
+          "price": "Цена",
+          "status": "Статус"
+        },
+        "emptyTitle": "Нет купленных тарифов",
+        "emptyDescription": "Купленные тарифы появятся здесь после покупки",
+        "emptyDescriptionWithFilters": "Купленных тарифов по выбранным критериям не найдено"
+      },
+      "view": {
+        "price": "Цена",
+        "status": "Статус",
+        "tariff": "Тариф",
+        "client": "Клиент",
+        "order": "Заказ",
+        "playerCombo": "Купленное комбо",
+        "zone": "Зона",
+        "purchaseMultiplier": "Множитель покупки",
+        "startSchedule": "Расписание начала",
+        "extraFinishSchedule": "Расписание продолжения",
+        "activatedAt": "Активирован",
+        "expiresAt": "Истекает",
+        "usageSecondsLimit": "Лимит времени использования",
+        "usageCountLimit": "Лимит количества использований",
+        "uses": "использований",
+        "sessionId": "Сессия",
+        "playerTariffId": "ID купленного тарифа",
+        "orderId": "ID заказа",
+        "orderCreated": "Дата заказа",
+        "tariffCreated": "Дата создания тарифа",
+        "sessionNumberPrefix": "Сессия #"
+      },
+      "listItem": {
+        "inCombo": "В рамках комбо-набора"
+      }
+    }
+  },
+  "ar": {
+    "playersTariffs": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "clientPlaceholder": "العميل (الحد الأدنى حرفان)",
+        "tariffPlaceholder": "التعريفة (الحد الأدنى حرفان)",
+        "priceFromPlaceholder": "من",
+        "priceToPlaceholder": "إلى"
+      },
+      "table": {
+        "columns": {
+          "purchaseDate": "تاريخ الشراء",
+          "client": "العميل",
+          "tariff": "التعريفة",
+          "price": "السعر",
+          "status": "الحالة"
+        },
+        "emptyTitle": "لا توجد تعريفات لاعب",
+        "emptyDescription": "ستظهر تعريفات اللاعب هنا بعد الشراء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على تعريفات لاعب تطابق المعايير المحددة"
+      },
+      "view": {
+        "price": "السعر",
+        "status": "الحالة",
+        "tariff": "التعريفة",
+        "client": "العميل",
+        "order": "الطلب",
+        "playerCombo": "الكومبو المشتراة",
+        "zone": "المنطقة",
+        "purchaseMultiplier": "مضاعف الشراء",
+        "startSchedule": "جدول البداية",
+        "extraFinishSchedule": "جدول الاستمرار",
+        "activatedAt": "تم التفعيل",
+        "expiresAt": "ينتهي",
+        "usageSecondsLimit": "حد وقت الاستخدام",
+        "usageCountLimit": "حد عدد الاستخدامات",
+        "uses": "استخدامات",
+        "sessionId": "الجلسة",
+        "playerTariffId": "معرف التعريفة المشتراة",
+        "orderId": "معرف الطلب",
+        "orderCreated": "تاريخ الطلب",
+        "tariffCreated": "تاريخ إنشاء التعريفة",
+        "sessionNumberPrefix": "جلسة #"
+      },
+      "listItem": {
+        "inCombo": "ضمن مجموعة الكومبو"
+      }
+    }
+  }
+}

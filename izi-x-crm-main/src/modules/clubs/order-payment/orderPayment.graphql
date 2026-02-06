@@ -1,0 +1,27 @@
+# Фрагмент полей ClubPlayer с балансами для оплаты заказа
+fragment ClubPlayerWithBalancesFields on ClubPlayer {
+  playerId
+  gamingBalance {
+    minor
+  }
+  bonusBalance {
+    minor
+  }
+  player {
+    id
+    name
+    surname
+    phone
+    email
+  }
+}
+
+# Получить ClubPlayer по playerId и clubId
+query GetClubPlayerForPayment($filters: ClubPlayerFilters!) {
+  clubPlayers(filters: $filters, limit: 1, offset: 0) {
+    items {
+      ...ClubPlayerWithBalancesFields
+    }
+  }
+}
+

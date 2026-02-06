@@ -1,0 +1,43 @@
+# Fragments
+fragment ClubBasicFields on Club {
+  id
+  name
+  organizationId
+  canEdit
+  canDelete
+  contactPhone
+  countryCode
+  city
+  address
+  addressHint
+  schedule
+  description
+  currency
+  currencyMultiplier
+  timezone
+  coordinates {
+    lat
+    lon
+  }
+  features
+  logoMediaId
+  coverMediaId
+  createdAt
+  updatedAt
+}
+
+query GetCrmClubs($organizationId: ID!, $limit: Int, $offset: Int) {
+  crmClubs(organizationId: $organizationId, limit: $limit, offset: $offset) {
+    items {
+      ...ClubBasicFields
+    }
+    totalCount
+  }
+}
+
+# Mutations
+mutation DeleteClub($id: ID!) {
+  deleteClub(id: $id) {
+    success
+  }
+}

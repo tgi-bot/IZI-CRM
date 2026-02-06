@@ -1,0 +1,17 @@
+mutation VerifyEmailOtp($email: EmailAddress!, $code: String!, $countryCode: CountryCode!) {
+  verifyEmailOtp(email: $email, code: $code, countryCode: $countryCode) {
+    accessToken
+    user {
+      id
+      email
+      name
+    }
+    suggestPasswordSetup
+  }
+}
+
+mutation SendEmailOtp($email: EmailAddress!, $countryCode: CountryCode!) {
+  sendEmailOtp(email: $email, countryCode: $countryCode) {
+    retryAfterSeconds
+  }
+}

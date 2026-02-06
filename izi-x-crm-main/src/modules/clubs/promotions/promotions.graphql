@@ -1,0 +1,122 @@
+# Фрагмент полей акции (используется в queries/mutations)
+fragment PromotionFields on Promotion {
+  id
+  clubId
+  title
+  description
+  imageMediaId
+  buttonText
+  targetTariffId
+  targetProductId
+  targetComboId
+  sortOrder
+  purchaseChannels
+  createdAt
+  updatedAt
+  deletedAt
+  image {
+    id
+    url
+  }
+  targetTariff {
+    id
+    name
+  }
+  targetProduct {
+    id
+    name
+  }
+  targetCombo {
+    id
+    name
+  }
+}
+
+# Список акций клуба
+query GetPromotions(
+  $filters: PromotionFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  promotions(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...PromotionFields
+    }
+    totalCount
+  }
+}
+
+# Получить акцию по ID
+query GetPromotion($id: ID!) {
+  promotion(id: $id) {
+    ...PromotionFields
+  }
+}
+
+# Создать акцию
+mutation CreatePromotion($input: CreatePromotionInput!) {
+  createPromotion(input: $input) {
+    promotion {
+      ...PromotionFields
+    }
+  }
+}
+
+# Обновить акцию
+mutation UpdatePromotion($id: ID!, $input: UpdatePromotionInput!) {
+  updatePromotion(id: $id, input: $input) {
+    promotion {
+      ...PromotionFields
+    }
+  }
+}
+
+# Удалить акцию (soft delete)
+mutation DeletePromotion($id: ID!) {
+  deletePromotion(id: $id) {
+    success
+  }
+}
+
+# Восстановить акцию
+mutation RestorePromotion($id: ID!) {
+  restorePromotion(id: $id) {
+    promotion {
+      ...PromotionFields
+    }
+  }
+}
+
+# Получить список тарифов для выбора (только id и name)
+query GetTariffsForSelect($filters: TariffFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  tariffs(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      id
+      name
+    }
+    totalCount
+  }
+}
+
+# Получить список продуктов для выбора (только id и name)
+query GetProductsForSelect($filters: ProductFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  products(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      id
+      name
+    }
+    totalCount
+  }
+}
+
+# Получить список комбо для выбора (только id и name)
+query GetCombosForSelect($filters: ComboFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  combos(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      id
+      name
+    }
+    totalCount
+  }
+}
+

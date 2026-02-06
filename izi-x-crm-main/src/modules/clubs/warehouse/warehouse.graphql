@@ -1,0 +1,96 @@
+# Минимальный фрагмент для товаров склада
+fragment WarehouseProductFields on Product {
+  id
+  name
+  stock
+  categoryId
+  category {
+    id
+    name
+  }
+  image {
+    id
+    url
+  }
+  deletedAt
+}
+
+# Query для получения товаров с остатками (только активные, не удаленные)
+query GetProductsForWarehouse(
+  $filters: ProductFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  products(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...WarehouseProductFields
+    }
+    totalCount
+  }
+}
+
+# Mutation для создания операции приемки
+mutation CreateWarehouseReceipt($input: CreateWarehouseReceiptInput!) {
+  createWarehouseReceipt(input: $input) {
+    operation {
+      id
+      type
+      reason
+      createdAt
+      items {
+        id
+        product {
+          id
+          name
+        }
+        quantity
+        stockBefore
+        stockAfter
+      }
+    }
+  }
+}
+
+# Mutation для создания операции списания
+mutation CreateWarehouseWriteOff($input: CreateWarehouseWriteOffInput!) {
+  createWarehouseWriteOff(input: $input) {
+    operation {
+      id
+      type
+      reason
+      createdAt
+      items {
+        id
+        product {
+          id
+          name
+        }
+        quantity
+        stockBefore
+        stockAfter
+      }
+    }
+  }
+}
+
+# Mutation для создания операции инвентаризации
+mutation CreateWarehouseInventory($input: CreateWarehouseInventoryInput!) {
+  createWarehouseInventory(input: $input) {
+    operation {
+      id
+      type
+      reason
+      createdAt
+      items {
+        id
+        product {
+          id
+          name
+        }
+        quantity
+        stockBefore
+        stockAfter
+      }
+    }
+  }
+}

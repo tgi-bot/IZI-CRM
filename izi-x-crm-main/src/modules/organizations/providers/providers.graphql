@@ -1,0 +1,148 @@
+# Фрагмент полей платежного провайдера организации
+fragment OrganizationPaymentProviderFields on OrganizationPaymentProvider {
+  id
+  organizationId
+  providerCode
+  name
+  webhookUrl
+  enabledMethods
+  credentialsStatus {
+    isConfigured
+    updatedAt
+  }
+  clubUsageCount
+  createdAt
+  updatedAt
+  provider {
+    code
+    supportedMethods
+  }
+}
+
+# Фрагмент полей кассового провайдера организации
+fragment OrganizationCashboxProviderFields on OrganizationCashboxProvider {
+  id
+  organizationId
+  adapter
+  countryCode
+  cashier {
+    type
+    value
+  }
+  clubUsageCount
+  createdAt
+  updatedAt
+}
+
+# Список доступных платежных провайдеров (из кода)
+query GetPaymentProviders {
+  paymentProviders {
+    items {
+      code
+      supportedMethods
+    }
+  }
+}
+
+# Список платежных провайдеров организации
+query GetOrganizationPaymentProviders(
+  $limit: Int = 50
+  $offset: Int = 0
+  $filters: OrganizationPaymentProviderFilters!
+) {
+  organizationPaymentProviders(limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...OrganizationPaymentProviderFields
+    }
+    totalCount
+  }
+}
+
+# Получить платежный провайдер по ID
+query GetOrganizationPaymentProvider($id: ID!) {
+  organizationPaymentProvider(id: $id) {
+    ...OrganizationPaymentProviderFields
+  }
+}
+
+# Создать платежный провайдер
+mutation CreatePaymentProvider($input: CreatePaymentProviderInput!) {
+  createPaymentProvider(input: $input) {
+    organizationPaymentProvider {
+      ...OrganizationPaymentProviderFields
+    }
+  }
+}
+
+# Обновить платежный провайдер
+mutation UpdatePaymentProvider($input: UpdatePaymentProviderInput!) {
+  updatePaymentProvider(input: $input) {
+    organizationPaymentProvider {
+      ...OrganizationPaymentProviderFields
+    }
+  }
+}
+
+# Удалить платежный провайдер
+mutation DeleteOrganizationPaymentProvider($id: ID!) {
+  deleteOrganizationPaymentProvider(id: $id) {
+    success
+  }
+}
+
+# Список доступных кассовых провайдеров (из кода)
+query GetCashboxProviders {
+  cashboxProviders {
+    items {
+      adapter
+      supportedCountryCodes
+    }
+  }
+}
+
+# Список кассовых провайдеров организации
+query GetOrganizationCashboxProviders(
+  $limit: Int = 50
+  $offset: Int = 0
+  $filters: OrganizationCashboxProviderFilters!
+) {
+  organizationCashboxProviders(limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...OrganizationCashboxProviderFields
+    }
+    totalCount
+  }
+}
+
+# Получить кассовый провайдер по ID
+query GetOrganizationCashboxProvider($id: ID!) {
+  organizationCashboxProvider(id: $id) {
+    ...OrganizationCashboxProviderFields
+  }
+}
+
+# Создать кассовый провайдер
+mutation CreateOrganizationCashboxProvider($input: CreateOrganizationCashboxProviderInput!) {
+  createOrganizationCashboxProvider(input: $input) {
+    organizationCashboxProvider {
+      ...OrganizationCashboxProviderFields
+    }
+  }
+}
+
+# Обновить кассовый провайдер
+mutation UpdateOrganizationCashboxProvider($input: UpdateOrganizationCashboxProviderInput!) {
+  updateOrganizationCashboxProvider(input: $input) {
+    organizationCashboxProvider {
+      ...OrganizationCashboxProviderFields
+    }
+  }
+}
+
+# Удалить кассовый провайдер
+mutation DeleteOrganizationCashboxProvider($id: ID!) {
+  deleteOrganizationCashboxProvider(id: $id) {
+    success
+  }
+}
+

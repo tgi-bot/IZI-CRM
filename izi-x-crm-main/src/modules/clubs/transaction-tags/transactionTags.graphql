@@ -1,0 +1,59 @@
+# Фрагмент полей тега транзакции
+fragment TransactionTagFields on TransactionTag {
+  id
+  organizationId
+  title
+  applicableTypes
+  applicableSubjects
+  applicableAccountTypes
+  applicableDirections
+  deletedAt
+  createdAt
+  updatedAt
+}
+
+# Список тегов транзакций
+query GetTransactionTags($limit: Int = 50, $offset: Int = 0, $filters: TransactionTagFilters!) {
+  transactionTags(limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...TransactionTagFields
+    }
+    totalCount
+  }
+}
+
+# Получить тег по ID
+query GetTransactionTag($id: ID!) {
+  transactionTag(id: $id) {
+    ...TransactionTagFields
+  }
+}
+
+# Создать тег транзакции
+mutation CreateTransactionTag($input: CreateTransactionTagInput!) {
+  createTransactionTag(input: $input) {
+    ...TransactionTagFields
+  }
+}
+
+# Обновить тег транзакции
+mutation UpdateTransactionTag($id: ID!, $input: UpdateTransactionTagInput!) {
+  updateTransactionTag(id: $id, input: $input) {
+    ...TransactionTagFields
+  }
+}
+
+# Удалить тег транзакции (soft delete)
+mutation DeleteTransactionTag($id: ID!) {
+  deleteTransactionTag(id: $id) {
+    success
+  }
+}
+
+# Восстановить тег транзакции
+mutation RestoreTransactionTag($id: ID!) {
+  restoreTransactionTag(id: $id) {
+    ...TransactionTagFields
+  }
+}
+

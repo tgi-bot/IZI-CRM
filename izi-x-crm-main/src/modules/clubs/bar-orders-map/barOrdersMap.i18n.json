@@ -1,0 +1,68 @@
+{
+  "ru": {
+    "barOrdersMap": {
+      "products": "Товары",
+      "product": "Товар",
+      "empty": "Нет заказов",
+      "columns": {
+        "pending": "В ожидании",
+        "inProgress": "В работе",
+        "readyToPickup": "Готов к выдаче"
+      },
+      "comment": {
+        "placeholder": "Комментарий к позиции...",
+        "clickToEdit": "Кликните для редактирования",
+        "optional": "Комментарий (опционально)"
+      },
+      "createdBy": "Оформил",
+      "confirmIssued": {
+        "title": "Выдать заказ",
+        "success": "Заказ подтвержден как выданный"
+      }
+    }
+  },
+  "en": {
+    "barOrdersMap": {
+      "products": "Products",
+      "product": "Product",
+      "empty": "No orders",
+      "columns": {
+        "pending": "Pending",
+        "inProgress": "In progress",
+        "readyToPickup": "Ready to pickup"
+      },
+      "comment": {
+        "placeholder": "Comment to item...",
+        "clickToEdit": "Click to edit",
+        "optional": "Comment (optional)"
+      },
+      "createdBy": "Created by",
+      "confirmIssued": {
+        "title": "Issue order",
+        "success": "Order confirmed as issued"
+      }
+    }
+  },
+  "ar": {
+    "barOrdersMap": {
+      "products": "المنتجات",
+      "product": "منتج",
+      "empty": "لا توجد طلبات",
+      "columns": {
+        "pending": "قيد الانتظار",
+        "inProgress": "قيد العمل",
+        "readyToPickup": "جاهز للاستلام"
+      },
+      "comment": {
+        "placeholder": "تعليق على العنصر...",
+        "clickToEdit": "انقر للتحرير",
+        "optional": "تعليق (اختياري)"
+      },
+      "createdBy": "تم إنشاؤه بواسطة",
+      "confirmIssued": {
+        "title": "إصدار الطلب",
+        "success": "تم تأكيد إصدار الطلب"
+      }
+    }
+  }
+}

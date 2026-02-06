@@ -1,0 +1,84 @@
+# Фрагмент полей продукта (используется в queries/mutations)
+fragment ProductFields on Product {
+  id
+  clubId
+  categoryId
+  name
+  description
+  technicalDescription
+  price {
+    minor
+  }
+  stock
+  minStock
+  imageMediaId
+  sortOrder
+  purchaseChannels
+  createdAt
+  updatedAt
+  deletedAt
+  image {
+    id
+    url
+  }
+  category {
+    id
+    name
+  }
+}
+
+# Список продуктов клуба
+query GetProducts(
+  $filters: ProductFilters!
+  $limit: Int = 100
+  $offset: NonNegativeInt = 0
+) {
+  products(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ProductFields
+    }
+    totalCount
+  }
+}
+
+# Получить продукт по ID
+query GetProduct($id: ID!) {
+  product(id: $id) {
+    ...ProductFields
+  }
+}
+
+# Создать продукт
+mutation CreateProduct($input: CreateProductInput!) {
+  createProduct(input: $input) {
+    product {
+      ...ProductFields
+    }
+  }
+}
+
+# Обновить продукт
+mutation UpdateProduct($id: ID!, $input: UpdateProductInput!) {
+  updateProduct(id: $id, input: $input) {
+    product {
+      ...ProductFields
+    }
+  }
+}
+
+# Удалить продукт (soft delete)
+mutation DeleteProduct($id: ID!) {
+  deleteProduct(id: $id) {
+    success
+  }
+}
+
+# Восстановить продукт
+mutation RestoreProduct($id: ID!) {
+  restoreProduct(id: $id) {
+    product {
+      ...ProductFields
+    }
+  }
+}
+

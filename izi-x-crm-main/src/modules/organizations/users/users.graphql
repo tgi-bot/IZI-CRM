@@ -1,0 +1,57 @@
+# Фрагмент полей пользователя организации (используется в queries)
+fragment UserFields on OrganizationUserView {
+  organizationId
+  userId
+  user {
+    id
+    email
+    name
+  }
+  roles {
+    roleId
+    clubIds
+    confirmedAt
+    role {
+      id
+      code
+      name
+      fullAccess
+    }
+  }
+}
+
+# Список пользователей организации (confirmed / pending)
+query GetOrganizationUsers(
+  $organizationId: ID!
+  $limit: Int = 50
+  $offset: Int = 0
+  $filters: OrganizationUsersFilters
+) {
+  organizationUsers(organizationId: $organizationId, limit: $limit, offset: $offset, filters: $filters) {
+    items {
+      ...UserFields
+    }
+    totalCount
+  }
+}
+
+# Назначить роли пользователю организации (batch replace)
+mutation AssignOrganizationUserRoles($input: AssignOrganizationUserRolesInput!) {
+  assignOrganizationUserRoles(input: $input) {
+    success
+  }
+}
+
+# Удалить пользователя/роли из организации (можно использовать и для cancel invite)
+mutation RemoveOrganizationUser($input: OrganizationUserIdentityInput!) {
+  removeOrganizationUser(input: $input) {
+    success
+  }
+}
+
+# Переотправить приглашение (pending)
+mutation ResendOrganizationUserInvite($input: OrganizationUserIdentityInput!) {
+  resendOrganizationUserInvite(input: $input) {
+    success
+  }
+}

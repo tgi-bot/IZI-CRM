@@ -1,0 +1,149 @@
+# Фрагмент полей комбо (используется в queries/mutations)
+fragment ComboFields on Combo {
+  id
+  clubId
+  name
+  description
+  price {
+    minor
+  }
+  imageMediaId
+  saleStartDate
+  saleEndDate
+  maxBonusPercent
+  sortOrder
+  purchaseChannels
+  originalPrice {
+    minor
+  }
+  savings {
+    minor
+  }
+  availableStock
+  createdAt
+  updatedAt
+  deletedAt
+  image {
+    id
+    url
+  }
+  tariffs {
+    id
+    comboId
+    tariffId
+    usagePolicyId
+    zoneId
+    purchaseMultiplier
+    quantity
+    tariff {
+      id
+      name
+      expirationRules {
+        ruleType
+      }
+    }
+    usagePolicy {
+      id
+      startScheduleId
+      priority
+      prices {
+        zoneId
+        price {
+          minor
+        }
+      }
+    }
+    zone {
+      id
+      name
+    }
+  }
+  products {
+    id
+    comboId
+    productId
+    quantity
+    product {
+      id
+      name
+    }
+  }
+}
+
+# Список комбо клуба
+query GetCombos(
+  $filters: ComboFilters!
+  $limit: Int = 50
+  $offset: NonNegativeInt = 0
+) {
+  combos(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      ...ComboFields
+    }
+    totalCount
+  }
+}
+
+# Получить комбо по ID
+query GetCombo($id: ID!) {
+  combo(id: $id) {
+    ...ComboFields
+  }
+}
+
+# Создать комбо
+mutation CreateCombo($input: CreateComboInput!) {
+  createCombo(input: $input) {
+    combo {
+      ...ComboFields
+    }
+  }
+}
+
+# Обновить комбо
+mutation UpdateCombo($id: ID!, $input: UpdateComboInput!) {
+  updateCombo(id: $id, input: $input) {
+    combo {
+      ...ComboFields
+    }
+  }
+}
+
+# Удалить комбо (soft delete)
+mutation DeleteCombo($id: ID!) {
+  deleteCombo(id: $id) {
+    success
+  }
+}
+
+# Восстановить комбо
+mutation RestoreCombo($id: ID!) {
+  restoreCombo(id: $id) {
+    combo {
+      ...ComboFields
+    }
+  }
+}
+
+# Получить список тарифов для выбора (только id и name)
+query GetTariffsForSelect($filters: TariffFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  tariffs(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      id
+      name
+    }
+    totalCount
+  }
+}
+
+# Получить список продуктов для выбора (только id и name)
+query GetProductsForSelect($filters: ProductFilters!, $limit: Int = 100, $offset: NonNegativeInt = 0) {
+  products(filters: $filters, limit: $limit, offset: $offset) {
+    items {
+      id
+      name
+    }
+    totalCount
+  }
+}
+

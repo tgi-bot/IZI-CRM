@@ -1,0 +1,200 @@
+{
+  "en": {
+    "clubs": {
+      "notifications": {
+        "created": "Club \"{name}\" created",
+        "updated": "Club \"{name}\" saved"
+      },
+      "modal": {
+        "createTitle": "Create club",
+        "editTitle": "Edit club",
+        "createDescription": "Create a new club for your organization",
+        "editDescription": "Edit club information and media"
+      },
+      "form": {
+        "name": "Club name",
+        "namePlaceholder": "Enter club name",
+        "phone": "Phone",
+        "phonePlaceholder": "+1234567890",
+        "country": "Country",
+        "countryPlaceholder": "Select country",
+        "countryDescription": "Country is selected manually",
+        "city": "City",
+        "cityPlaceholder": "Enter city",
+        "address": "Address",
+        "addressPlaceholder": "Enter address",
+        "addressHint": "Address hint",
+        "addressHintPlaceholder": "For example: entrance from the yard",
+        "schedule": "Schedule",
+        "schedulePlaceholder": "Enter schedule",
+        "description": "Description",
+        "descriptionPlaceholder": "Enter description",
+        "features": "Additional services",
+        "currency": "Currency",
+        "timezone": "Timezone",
+        "timezonePlaceholder": "Select timezone",
+        "map": "Location on map",
+        "cover": "Cover",
+        "coverDescription": "Images only (JPG, PNG, WEBP)",
+        "interior": "Interior photos",
+        "interiorDescription": "Images only (JPG, PNG, WEBP)",
+        "next": "Next",
+        "back": "Back",
+        "save": "Save",
+        "cancel": "Cancel",
+        "coverHintText": "One image",
+        "interiorUploadText": "Add photo",
+        "timezoneRegions": {
+          "Europe": "Europe",
+          "Asia": "Asia",
+          "Americas": "Americas",
+          "Africa": "Africa",
+          "Oceania": "Oceania"
+        }
+      },
+      "errors": {
+        "nameRequired": "Club name is required",
+        "phoneRequired": "Phone is required",
+        "phoneInvalid": "Phone must be in E.164 format (e.g., +1234567890)",
+        "countryRequired": "Country is required",
+        "cityRequired": "City is required",
+        "addressRequired": "Address is required",
+        "coordinatesRequired": "Please select location on the map",
+        "currencyRequired": "Currency is required",
+        "timezoneRequired": "Timezone is required"
+      }
+    }
+  },
+  "ru": {
+    "clubs": {
+      "notifications": {
+        "created": "Клуб «{name}» создан",
+        "updated": "Клуб «{name}» сохранён"
+      },
+      "modal": {
+        "createTitle": "Создать клуб",
+        "editTitle": "Редактировать клуб",
+        "createDescription": "Создайте новый клуб для вашей организации",
+        "editDescription": "Редактируйте информацию о клубе и медиа"
+      },
+      "form": {
+        "name": "Название клуба",
+        "namePlaceholder": "Введите название клуба",
+        "phone": "Телефон",
+        "phonePlaceholder": "+79001234567",
+        "country": "Страна",
+        "countryPlaceholder": "Выберите страну",
+        "countryDescription": "Страна выбирается вручную",
+        "city": "Город",
+        "cityPlaceholder": "Введите город",
+        "address": "Адрес",
+        "addressPlaceholder": "Введите адрес",
+        "addressHint": "Подсказка к адресу",
+        "addressHintPlaceholder": "Например: вход со двора",
+        "schedule": "График работы",
+        "schedulePlaceholder": "Введите график работы",
+        "description": "Описание",
+        "descriptionPlaceholder": "Введите описание",
+        "features": "Дополнительные услуги",
+        "currency": "Валюта",
+        "timezone": "Часовой пояс",
+        "timezonePlaceholder": "Выберите часовой пояс",
+        "map": "Местоположение на карте",
+        "cover": "Обложка",
+        "coverDescription": "Только изображения (JPG, PNG, WEBP)",
+        "interior": "Интерьерные фото",
+        "interiorDescription": "Только изображения (JPG, PNG, WEBP)",
+        "next": "Далее",
+        "back": "Назад",
+        "save": "Сохранить",
+        "cancel": "Отменить",
+        "coverHintText": "Одно изображение",
+        "interiorUploadText": "Добавить фото",
+        "timezoneRegions": {
+          "Europe": "Европа",
+          "Asia": "Азия",
+          "Americas": "Америка",
+          "Africa": "Африка",
+          "Oceania": "Океания"
+        }
+      },
+      "errors": {
+        "nameRequired": "Название клуба обязательно",
+        "phoneRequired": "Телефон обязателен",
+        "phoneInvalid": "Телефон должен быть в формате E.164 (например: +79001234567)",
+        "countryRequired": "Страна обязательна",
+        "cityRequired": "Город обязателен",
+        "addressRequired": "Адрес обязателен",
+        "coordinatesRequired": "Необходимо выбрать местоположение на карте",
+        "currencyRequired": "Валюта обязательна",
+        "timezoneRequired": "Часовой пояс обязателен"
+      }
+    }
+  },
+  "ar": {
+    "clubs": {
+      "notifications": {
+        "created": "تم إنشاء النادي \"{name}\"",
+        "updated": "تم حفظ النادي \"{name}\""
+      },
+      "modal": {
+        "createTitle": "إنشاء نادي",
+        "editTitle": "تعديل نادي",
+        "createDescription": "إنشاء نادي جديد لمنظمتك",
+        "editDescription": "تعديل معلومات النادي والوسائط"
+      },
+      "form": {
+        "name": "اسم النادي",
+        "namePlaceholder": "أدخل اسم النادي",
+        "phone": "الهاتف",
+        "phonePlaceholder": "+1234567890",
+        "country": "البلد",
+        "countryPlaceholder": "اختر البلد",
+        "countryDescription": "يتم اختيار البلد يدويًا",
+        "city": "المدينة",
+        "cityPlaceholder": "أدخل المدينة",
+        "address": "العنوان",
+        "addressPlaceholder": "أدخل العنوان",
+        "addressHint": "تلميح العنوان",
+        "addressHintPlaceholder": "على سبيل المثال: المدخل من الفناء",
+        "schedule": "جدول العمل",
+        "schedulePlaceholder": "أدخل جدول العمل",
+        "description": "الوصف",
+        "descriptionPlaceholder": "أدخل الوصف",
+        "features": "خدمات إضافية",
+        "currency": "العملة",
+        "timezone": "المنطقة الزمنية",
+        "timezonePlaceholder": "اختر المنطقة الزمنية",
+        "map": "الموقع على الخريطة",
+        "cover": "الغلاف",
+        "coverDescription": "الصور فقط (JPG, PNG, WEBP)",
+        "interior": "صور داخلية",
+        "interiorDescription": "الصور فقط (JPG, PNG, WEBP)",
+        "next": "التالي",
+        "back": "رجوع",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "coverHintText": "صورة واحدة",
+        "interiorUploadText": "إضافة صورة",
+        "timezoneRegions": {
+          "Europe": "أوروبا",
+          "Asia": "آسيا",
+          "Americas": "أمريكا",
+          "Africa": "أفريقيا",
+          "Oceania": "أوقيانوسيا"
+        }
+      },
+      "errors": {
+        "nameRequired": "اسم النادي مطلوب",
+        "phoneRequired": "الهاتف مطلوب",
+        "phoneInvalid": "يجب أن يكون الهاتف بتنسيق E.164 (مثال: +1234567890)",
+        "countryRequired": "البلد مطلوب",
+        "cityRequired": "المدينة مطلوبة",
+        "addressRequired": "العنوان مطلوب",
+        "coordinatesRequired": "يرجى تحديد الموقع على الخريطة",
+        "currencyRequired": "العملة مطلوبة",
+        "timezoneRequired": "المنطقة الزمنية مطلوبة"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "en": {
+    "create": {
+      "title": "ORGANIZATION",
+      "subtitle": "Create an organization",
+      "description": "Start managing clubs and users",
+      "nameLabel": "Organization Name",
+      "namePlaceholder": "Enter organization name",
+      "nameRequired": "Organization name is required",
+      "submit": "Create",
+      "back": "Back",
+      "logout": "Logout"
+    }
+  },
+  "ru": {
+    "create": {
+      "title": "ОРГАНИЗАЦИЯ",
+      "subtitle": "Создайте организацию",
+      "description": "Начните управление клубами и пользователями",
+      "nameLabel": "Название организации",
+      "namePlaceholder": "Введите название организации",
+      "nameRequired": "Название организации обязательно",
+      "submit": "Создать",
+      "back": "Назад",
+      "logout": "Выйти"
+    }
+  },
+  "ar": {
+    "create": {
+      "title": "المنظمة",
+      "subtitle": "إنشاء منظمة",
+      "description": "ابدأ إدارة الأندية والمستخدمين",
+      "nameLabel": "اسم المنظمة",
+      "namePlaceholder": "أدخل اسم المنظمة",
+      "nameRequired": "اسم المنظمة مطلوب",
+      "submit": "إنشاء",
+      "back": "رجوع",
+      "logout": "تسجيل الخروج"
+    }
+  }
+}

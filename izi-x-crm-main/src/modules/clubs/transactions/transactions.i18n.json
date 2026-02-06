@@ -1,0 +1,215 @@
+{
+  "en": {
+    "transactions": {
+      "filters": {
+        "typePlaceholder": "Transaction type",
+        "subjectPlaceholder": "Subject",
+        "accountTypePlaceholder": "Account type",
+        "directionPlaceholder": "Direction",
+        "tagsPlaceholder": "Tags (min 2 characters)",
+        "clientPlaceholder": "Client (min 2 characters)",
+        "amountFromPlaceholder": "From",
+        "amountToPlaceholder": "To",
+        "paymentTypePlaceholder": "Payment type"
+      },
+      "table": {
+        "columns": {
+          "date": "Date",
+          "client": "Client",
+          "amount": "Amount",
+          "type": "Transaction type",
+          "paymentType": "Payment type",
+          "accountType": "Account type",
+          "subject": "Subject",
+          "tags": "Tags"
+        },
+        "emptyTitle": "No transactions",
+        "emptyDescription": "Transactions will appear here after creation",
+        "emptyDescriptionWithFilters": "No transactions found matching the selected criteria",
+        "bonus": "Bonus"
+      },
+      "view": {
+        "type": "Transaction type",
+        "tags": "Tags",
+        "noTag": "No tag",
+        "direction": "Direction",
+        "subject": "Subject",
+        "paymentType": "Payment type",
+        "amount": "Amount",
+        "bonus": "Bonus",
+        "client": "Client",
+        "order": "Order",
+        "originalTransaction": "Original transaction",
+        "externalPayment": "Payment gateway",
+        "unknownProvider": "Unknown provider",
+        "description": "Description",
+        "descriptionPlaceholder": "Add transaction description",
+        "transactionId": "Transaction ID",
+        "created": "Created",
+        "edit": "Edit",
+        "cancel": "Cancel",
+        "save": "Save",
+        "editSuccess": "Transaction updated successfully"
+      },
+      "listItem": {
+        "order": "Order"
+      },
+      "paymentType": {
+        "cash": "Cash",
+        "card": "Card",
+        "app": "App"
+      },
+      "displayType": {
+        "topUp": "Top-up",
+        "adjustment": "Adjustment",
+        "charge": "Charge",
+        "refundReversal": "Reversal",
+        "refundCash": "Refund",
+        "transfer": "Transfer",
+        "withdraw": "Withdraw"
+      }
+    }
+  },
+  "ru": {
+    "transactions": {
+      "filters": {
+        "typePlaceholder": "Тип транзакции",
+        "subjectPlaceholder": "Назначение",
+        "accountTypePlaceholder": "Тип баланса",
+        "directionPlaceholder": "Направление",
+        "tagsPlaceholder": "Теги (мин. 2 символа)",
+        "clientPlaceholder": "Клиент (мин. 2 символа)",
+        "amountFromPlaceholder": "От",
+        "amountToPlaceholder": "До",
+        "paymentTypePlaceholder": "Тип платежа"
+      },
+      "table": {
+        "columns": {
+          "date": "Дата",
+          "client": "Клиент",
+          "amount": "Сумма",
+          "type": "Тип транзакции",
+          "paymentType": "Тип платежа",
+          "accountType": "Тип баланса",
+          "subject": "Назначение",
+          "tags": "Теги"
+        },
+        "emptyTitle": "Нет транзакций",
+        "emptyDescription": "Транзакции появятся здесь после создания",
+        "emptyDescriptionWithFilters": "Транзакций по выбранным критериям не найдено",
+        "bonus": "Бонусный"
+      },
+      "view": {
+        "type": "Тип транзакции",
+        "tags": "Теги",
+        "noTag": "Нет тега",
+        "direction": "Направление",
+        "subject": "Назначение",
+        "paymentType": "Тип платежа",
+        "amount": "Сумма",
+        "bonus": "Бонусный",
+        "client": "Клиент",
+        "order": "Заказ",
+        "originalTransaction": "Оригинальная транзакция",
+        "externalPayment": "Эквайринговый платёж",
+        "unknownProvider": "Неизвестный эквайринг",
+        "description": "Описание",
+        "descriptionPlaceholder": "Добавьте описание транзакции",
+        "transactionId": "ID транзакции",
+        "created": "Создано",
+        "edit": "Редактировать",
+        "cancel": "Отмена",
+        "save": "Сохранить",
+        "editSuccess": "Транзакция успешно обновлена"
+      },
+      "listItem": {
+        "order": "Заказ"
+      },
+      "paymentType": {
+        "cash": "Наличные",
+        "card": "Карта",
+        "app": "Приложение"
+      },
+      "displayType": {
+        "topUp": "Пополнение",
+        "adjustment": "Корректировка",
+        "charge": "Списание",
+        "refundReversal": "Отмена",
+        "refundCash": "Возврат",
+        "transfer": "Перевод",
+        "withdraw": "Вывод"
+      }
+    }
+  },
+  "ar": {
+    "transactions": {
+      "filters": {
+        "typePlaceholder": "نوع المعاملة",
+        "subjectPlaceholder": "الموضوع",
+        "accountTypePlaceholder": "نوع الحساب",
+        "directionPlaceholder": "الاتجاه",
+        "tagsPlaceholder": "العلامات (الحد الأدنى حرفان)",
+        "clientPlaceholder": "العميل (الحد الأدنى حرفان)",
+        "amountFromPlaceholder": "من",
+        "amountToPlaceholder": "إلى",
+        "paymentTypePlaceholder": "نوع الدفع"
+      },
+      "table": {
+        "columns": {
+          "date": "التاريخ",
+          "client": "العميل",
+          "amount": "المبلغ",
+          "type": "نوع المعاملة",
+          "paymentType": "نوع الدفع",
+          "accountType": "نوع الحساب",
+          "subject": "الموضوع",
+          "tags": "العلامات"
+        },
+        "emptyTitle": "لا توجد معاملات",
+        "emptyDescription": "ستظهر المعاملات هنا بعد الإنشاء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على معاملات مطابقة للمعايير المحددة",
+        "bonus": "مكافأة"
+      },
+      "view": {
+        "type": "نوع المعاملة",
+        "tags": "العلامات",
+        "noTag": "لا توجد علامة",
+        "direction": "الاتجاه",
+        "subject": "الموضوع",
+        "paymentType": "نوع الدفع",
+        "amount": "المبلغ",
+        "bonus": "مكافأة",
+        "client": "العميل",
+        "order": "الطلب",
+        "originalTransaction": "المعاملة الأصلية",
+        "externalPayment": "بوابة الدفع",
+        "unknownProvider": "مزود غير معروف",
+        "description": "الوصف",
+        "descriptionPlaceholder": "أضف وصف المعاملة",
+        "transactionId": "معرف المعاملة",
+        "created": "تم الإنشاء",
+        "edit": "تعديل",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "editSuccess": "تم تحديث المعاملة بنجاح"
+      },
+      "listItem": {
+        "order": "الطلب"
+      },
+      "paymentType": {
+        "cash": "نقداً",
+        "card": "بطاقة",
+        "app": "التطبيق"
+      },
+      "displayType": {
+        "topUp": "إيداع",
+        "adjustment": "تعديل",
+        "charge": "خصم",
+        "refundReversal": "إلغاء",
+        "refundCash": "استرداد",
+        "transfer": "تحويل",
+        "withdraw": "سحب"
+      }
+    }
+  }
+}

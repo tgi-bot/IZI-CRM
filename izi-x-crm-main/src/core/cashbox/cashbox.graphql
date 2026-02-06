@@ -1,0 +1,35 @@
+# Cashbox operations should live close to their primary usage (`src/core/cashbox/*`).
+# Note: fragments are defined in feature modules and reused here via fragment spreads.
+
+# Minimal club player query for cache refreshes / lightweight reads.
+query GetClubPlayerMinimal($clubId: ID!, $playerId: ID!) {
+  clubPlayer(clubId: $clubId, playerId: $playerId) {
+    ...ClubPlayerListFields
+  }
+}
+
+# TOP_UP: пополнение игрового баланса
+mutation CreateTopUp($input: CreateTopUpInput!) {
+  createTopUp(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# ADJUSTMENT: начисление на бонусный баланс
+mutation CreditBonusBalance($input: AdjustBalanceInput!) {
+  creditBonusBalance(input: $input) {
+    ...TransactionFields
+  }
+}
+
+# Оплата заказа
+mutation PayOrder($input: PayOrderInput!) {
+  payOrder(input: $input) {
+    order {
+      ...OrderFields
+    }
+    transactionIds
+  }
+}
+
+

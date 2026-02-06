@@ -1,0 +1,2165 @@
+---
+alwaysApply: true
+---
+
+## IZI-X CRM: правила разработки (быстро, предсказуемо, типобезопасно)
+
+Эталон: `src/modules/organizations/roles/*`.
+
+### TL;DR принципы
+
+- **Feature packages**: разделение кода на `hooks/` (логика), `views/` (pure UI), `utils/` (чистые трансформации), `types.ts` (публичные типы).
+- **Thin entrypoints**: top-level компоненты должны в основном композировать hooks + views.
+- **UI kit owns UI complexity**: если компонент переиспользуемый, переместить в `src/components/ui-kit/*`.
+- **Explicit orchestration**: "wiring" код (Apollo links, provider selection, refetch variables) должен быть явным и тестируемым.
+- **Stable model contract**: hooks возвращают сгруппированные объекты (`handlers`, `modal`, `lazy`, `meta`), а не разрозненные значения.
+- **Colocated i18n**: `*.i18n.json` рядом с фичей, использовать tooling для проверки неиспользуемых ключей.
+- **Single-purpose hooks**: один хук = одно действие, избегать mega-hooks.
+- **Generated fragments**: маппить GraphQL → UI на границе данных, используя generated fragment helpers.
+
+### 1. Архитектура модулей (feature package)
+
+- MUST: каждая фича — **самодостаточный модуль** с ясной структурой:
+  - `hooks/` — бизнес-логика, данные, интеграции (Apollo, router, side-effects)
+  - `views/` — **pure UI** (без Apollo/router, без бизнес-стейта)
+  - `utils/` — трансформации, нормализация, “чистые” функции
+  - `constants/` — константы/маппинги (типобезопасные)
+  - `*.graphql`, `*.i18n.json`, `index.ts`, `types.ts`
+- MUST: у модуля есть **одна entry-точка** (например `Roles.tsx`), которая **только композирует** hooks + views, без бизнес-логики.
+- MUST: entry-точка должна быть максимально простой — только инициализация хуков и рендер views.
+- SHOULD: наружу экспортировать **минимальный API** через `index.ts` (не тащить внутренности модуля в другие фичи).
+
+Антипаттерны:
+- MUST NOT: смешивать UI-разметку, запросы и навигацию в одном огромном компоненте.
+- MUST NOT: держать “views” зависимыми от Apollo/router.
+- MUST NOT: добавлять бизнес-логику в entry-точку — вся логика в hooks.
+
+### 2. Контракт между hooks и views: стабильный "model contract"
+
+- MUST: `views/*` получают **готовые props** и рендерят.
+- MUST: `hooks/*` не возвращают "кашу" из полей — возвращают понятный, устойчивый API.
+- **MUST: hooks возвращают сгруппированные объекты (`handlers`, `modal`, `lazy`, `meta`) вместо десятков разрозненных значений.**
+- **MUST NOT: протекать implementation details (offset refs, request ids, local flags) в caller.**
+- MUST: hooks используют паттерн `useXxx` (например `useRoleList`, `useRoleModal`, `useRoleDelete`).
+- MUST: в entry-точке использовать короткие имена для хуков: `const useList = useRoleList(...)`, `const useModal = useRoleModal()`, `const useDelete = useRoleDelete()`.
+
+**Почему стабильный контракт:**
+- Делает рефакторинги (rename/move/internal rewrites) non-breaking для callers.
+- Скрывает внутреннюю реализацию — можно менять без влияния на внешний API.
+
+**Пример (группированный API):**
+
+```ts
+return {
+  clubId,
+  currencyMultiplier,
+  currency,
+  additionalOptions,
+  lazy: { loadPage, loadOne },
+  selectedOption,
+  createClientModal: { canShow, isOpen, open, close, onSuccess },
+  handlers: { onOpenChange, onSelect, onChange },
+};
+```
+
+Жёстко про `views/*` (pure UI):
+- MUST NOT: использовать в `views/*`:
+  - Apollo/GraphQL hooks
+  - router hooks (`useNavigate`, `useParams`, `Link`-навигация как бизнес-решение)
+  - side-effects (toasts/snackbar/analytics)
+  - доменную логику/нормализацию/маппинги (всё это приходит готовым через props)
+  - `useEffect` (как источник side-effects)
+- MAY: `views/*` могут использовать:
+  - `props`, UI-компоненты
+  - `useIntl` только для локальных UI-текстов (лейблы/плейсхолдеры), но не для доменных маппингов
+  - примитивную условную логику (if/ternary), без трансформаций данных
+
+Рекомендуемый формат для форм:
+- MUST: hooks возвращают **ОДИН объект-контракт**.
+- MUST NOT: для **форм** возвращать “плоский набор” без группировки (типа `{ name, setName, data, loading }`).
+- MUST: контракт группируется так:
+  - `values`, `errors`, `options`, `handlers`, `meta`
+
+Пример (эталон: `useRoleModal`):
+
+```ts
+return {
+  values: { /* form state */ },
+  handlers: {
+    setField,
+    open,
+    close,
+    save,
+  },
+  meta: {
+    open: isOpen,
+    mode,
+    readOnly,
+    loading,
+  }
+};
+```
+
+- SHOULD: `values` и `errors` разделены.
+- SHOULD: `handlers` группируются в один объект для передачи в views.
+
+Для list/data-hooks (списки/пагинация/простая загрузка данных):
+- MAY: возвращать **плоский объект**, без `values/handlers/meta`, если так читабельнее (эталон: `roles/hooks/useRoleList.ts`).
+
+### 3. Формы: controlled, без дублей, submit-data отдельно
+
+- MUST: форма controlled — значения берём из state и обновляем через handlers.
+- MUST: использовать **единый state** для формы (например `form: FormState`), а не множество `useState` для каждого поля.
+- MUST: все изменения полей формы идут через **один helper** (`setField`/`patch`).
+- MUST NOT: прямые `dispatch/setState` для отдельных полей в разных местах.
+- SHOULD: “initial values” определяются как константа рядом с типом формы (эталон: `INITIAL_FORM_STATE` в `useRoleModal`).
+- MUST: единый стиль сеттеров:
+  - типобезопасный helper `setField<K extends keyof FormState>(key: K) => (value: FormState[K]) => void` (эталон: `useRoleModal`).
+- SHOULD: `FormState` может быть определен в hook файле (если используется только там) или в `types.ts` (если переиспользуется).
+- SHOULD: reducer не содержит бизнес-логики (валидация/нормализация — вне reducer).
+
+### 4. Типобезопасность и политика “фронт должен падать”
+
+Мы делаем **MUST throw** для критичных маппингов Enum → i18n keys (синхронизация с generated).
+
+- MUST: для Enum-маппингов использовать `Record<Enum, MessageKey>` — компилятор заставляет обновить код при изменениях.
+- MUST: при runtime-несоответствии (неожиданное значение) — `throw new Error(...)`.
+- MUST NOT: использовать fallback (`||`, `??`, `'Unknown'`) в enum-маппингах.
+- MUST NOT: использовать type assertions, чтобы “заткнуть” компилятор.
+
+Эталон, который нужно копировать:
+
+```ts
+export function mapEnumStrict<E extends string, V>(map: Record<E, V>, value: E): V {
+  const result = map[value];
+  if (result === undefined) throw new Error(`Unexpected enum value: ${value}`);
+  return result;
+}
+```
+
+### 5. i18n (react-intl)
+
+- MUST: ICU синтаксис строго `{var}`, не `{{var}}`.
+- MUST: общие доменные ключи (переиспользуемые) — в `src/shared/shared.i18n.json`.
+- MUST: перед добавлением нового i18n-key проверять `src/shared/shared.i18n.json` (не плодить дубликаты).
+- **MUST: предпочитать colocated i18n — `*.i18n.json` рядом с фичей (в той же директории).**
+- **MUST: использовать tooling для обнаружения неиспользуемых ключей — запускать `node scripts/i18n-unused-keys.mjs` перед коммитом.**
+- **MUST: удалять неиспользуемые ключи автоматически: `node scripts/i18n-unused-keys.mjs --fix`.**
+- SHOULD: не плодить дубликаты ключей между модулями — выносить в shared.
+- SHOULD: типизировать id как `MessageKey` там, где возможно (чтобы ловить ошибки на компиляции).
+
+**Почему colocated i18n:**
+- Чёткое владение — ключи рядом с кодом, который их использует.
+- Меньше конфликтов при мердже — каждый модуль владеет своими ключами.
+- Проще рефакторинг — при удалении фичи удаляются и её ключи.
+
+**Tooling для i18n hygiene:**
+```bash
+# Проверить неиспользуемые ключи (CI-friendly, exits non-zero если есть неиспользуемые)
+node scripts/i18n-unused-keys.mjs
+
+# Автоматически удалить неиспользуемые ключи и перезапустить type-check
+node scripts/i18n-unused-keys.mjs --fix
+```
+
+### 6. UI-компоненты: “компонент владеет сложностью” + UI kit ownership
+
+- MUST: компонент скрывает внутреннюю сложность и даёт простой API.
+  - пример: `PhotoUpload` сам валидирует `accept`, сам становится `invalid`, сам скрывает preview при ошибке.
+- SHOULD: если есть две обёртки, и одна не добавляет ценности — удалить обёртку и оставить один компонент.
+- MUST: не более одного уровня обёрток для UI-компонента.
+- **MUST: переиспользуемые UI-примитивы — в `src/components/ui-kit/*`.**
+- **MUST NOT: создавать ad-hoc компоненты "только для этого экрана" в модулях — выносить в UI kit.**
+- **MUST: feature-код импортирует из UI kit, а не реализует свои примитивы.**
+
+**Почему UI kit ownership:**
+- Консистентный UI — все используют одни и те же компоненты.
+- Меньше дублирования багов — исправление в одном месте.
+- Быстрее разработка фич — готовые компоненты вместо самописных.
+
+**Пример (до/после):**
+
+**До:** `LazyLoadSelect` был тонкой обёрткой вокруг AntD с внешним протоколом lazyLoad.
+
+**После:** `LazyLoadSelect` стал компонентом UI kit, который инкапсулирует поиск + пагинацию + разрешение опций.
+
+### 7. Форматтеры: чистые функции + маленькие компоненты
+
+- **MUST: предпочитать "чистые форматтеры" (`formatX`) + маленькие компоненты (`FormattedX`).**
+- **MUST: логику форматирования держать в чистых функциях (тестируемые + переиспользуемые).**
+- **MUST NOT: встраивать форматирование + доменные маппинги внутрь view-компонентов.**
+
+**Почему:**
+- Изменения правил форматирования не требуют правок UI и наоборот.
+- Чистые функции легко тестировать.
+- Компоненты остаются простыми.
+
+**Пример структуры:**
+
+```ts
+// Чистая функция форматирования
+export function formatPhoneText(phone: string): string {
+  // pure formatting logic
+  return phone;
+}
+
+// Маленький компонент для рендера
+export function FormattedPhone({ phone }: { phone: string }) {
+  return <span>{formatPhoneText(phone)}</span>;
+}
+```
+
+**Где размещать:**
+- Переиспользуемые форматтеры → `src/components/formatters/*`
+- Доменные форматтеры → `src/modules/{domain}/{feature}/utils/formatters.ts`
+
+### 8. Layout/scroll: один скролл на ось, `min-h-0/min-w-0` обязательны
+
+- MUST: в flex-цепочке, где ожидается скролл, ставить:
+  - по высоте: `min-h-0`
+  - по ширине: `min-w-0`
+- MUST: не создавать несколько конкурирующих `overflow-auto` контейнеров на одной оси.
+
+Таблицы (адаптивность):
+- MUST: контейнер таблицы — `overflow-x-auto` (и `overflow-y-auto` при нужде).
+- MUST: таблица должна быть “не сжимаемой” при узком экране: `min-w-full w-max`.
+
+### 9. React perf-hygiene (без преждевременной оптимизации)
+
+- SHOULD: не использовать `useMemo/useCallback` “по привычке”.
+- MUST NOT: добавлять `useMemo/useCallback` без явного комментария `// WHY: ...`.
+- MUST: использовать `useMemo/useCallback`, только если:
+  - есть реальные тяжёлые вычисления,
+  - нужно стабилизировать зависимости (например, для `useEffect`/мемоизированных детей),
+  - есть измеримый профит (или явная проблема).
+
+### 10. Apollo/GraphQL setup: явная фабрика клиентов и модульные links
+
+- **MUST: создавать Apollo клиенты через `createApolloClient(params)` — явная фабрика.**
+- **MUST: создание links держать в `src/core/apollo/links/*` — модульная структура.**
+- **MUST NOT: использовать глобальный singleton `apolloClient` с захардкоженным окружением и смешанными concerns.**
+
+**Почему:**
+- Проще тестирование — можно создать клиент с нужными параметрами.
+- Поддержка мультирегионов — разные клиенты для разных регионов.
+- Контролируемая dependency injection — явные зависимости.
+
+**Пример структуры:**
+
+```ts
+// src/core/apollo/client.ts
+export function createApolloClient(params: {
+  apiBaseUrl: string;
+  wsUrl: string;
+  token: string | null;
+  onUnauthorized: () => void;
+  onError: (error: unknown) => void;
+}): ApolloClient {
+  const httpLinkChain = ApolloLink.from([
+    createErrorLink({ onUnauthorized: params.onUnauthorized, onError: params.onError }),
+    retryLink,
+    createAuthLink(params.token),
+    new RemoveTypenameFromVariablesLink(),
+    createHttpLink(params.apiBaseUrl),
+  ]);
+  return new ApolloClient({ 
+    link: ApolloLink.from([splitLink, httpLinkChain]), 
+    cache: new InMemoryCache() 
+  });
+}
+```
+
+**Links структура:**
+- `src/core/apollo/links/error.ts` — обработка ошибок
+- `src/core/apollo/links/auth.ts` — авторизация
+- `src/core/apollo/links/http.ts` — HTTP транспорт
+- `src/core/apollo/links/retry.ts` — retry логика
+
+### 11. Provider selection: явный и безопасный (без "magic strings")
+
+- **MUST: централизовать выбор провайдера в resolver с явными defaults + warnings.**
+- **MUST NOT: разбрасывать `if/else` по всему приложению.**
+
+**Почему:**
+- Предотвращает частично настроенные setup от поломки критичных потоков (платежи/чеки).
+- Явные defaults — понятно, что происходит при отсутствии конфигурации.
+
+**Пример:**
+
+```ts
+export function resolveProvider({ 
+  adapter, 
+  countryCode, 
+  deps 
+}: /* ... */): CashboxProvider {
+  if (!adapter) return new NoopCashbox();
+
+  switch (adapter) {
+    case CashboxAdapter.Printer:
+      return new PrinterKKMCashbox({ 
+        currencyMultiplier: deps.currencyMultiplier, 
+        formatters: deps.formatters, 
+        countryCode: 'AE' 
+      });
+    case CashboxAdapter.Kkm:
+      return new FiscalKKMCashbox({ 
+        currencyMultiplier: deps.currencyMultiplier, 
+        formatters: deps.formatters, 
+        countryCode: 'RU' 
+      });
+    default:
+      return new NoopCashbox();
+  }
+}
+```
+
+### 12. Apollo/GraphQL
+
+- SHOULD: обновление списков делать явно и предсказуемо:
+  - `refetchQueries` (просто/понятно) или корректная нормализация кэша.
+- **MUST: выбор между `useQuery` и `useSuspenseQuery`:**
+  - **MUST NOT:** использовать `useSuspenseQuery` в hooks, которые вызываются на верхнем уровне entry-точки, если `Suspense` boundary не оборачивает весь компонент (включая фильтры/действия).
+  - **MUST:** использовать `useQuery` с ручной обработкой `loading`, если нужно показывать индикатор загрузки только внутри части контента (например, только список, а не фильтры).
+  - **MUST:** возвращать `loading` состояние из hooks, использующих `useQuery`, для передачи в views.
+  - **MAY:** использовать `useSuspenseQuery`, если `Suspense` boundary оборачивает весь компонент или если хук вызывается внутри компонента, который уже обернут в `Suspense`.
+- SHOULD: suspense-запросы не маскировать ручными `if (!data)` там, где должен работать Suspense.
+
+### 13. Single-purpose mutation hooks (предпочитать один хук = одно действие)
+
+- **MUST: предпочитать "single purpose" mutation hooks — один хук = одно действие (deliver / revert / take-to-work / etc).**
+- **MUST NOT: создавать mega-hooks с 10+ несвязанными handlers.**
+
+**Почему:**
+- Маленькие dependency graphs — проще понять зависимости.
+- Легко переиспользовать действия на разных экранах.
+- Проще тестировать — один хук = одна ответственность.
+
+**Пример (dedicated action hook с явным refetch поведением):**
+
+```ts
+export function useBarOrderDeliver(params: UseBarOrderDeliverParams = {}) {
+  const refetchQueries = useMemo(() => {
+    if (!clubId) return [];
+    if (!params.currentPage || !params.pageSize) {
+      return [GetPlayerProductOrdersDocument, GetOrdersDocument];
+    }
+    // ... строим точные variables (filters + pagination) для refetch точного списка
+    const offset = (params.currentPage - 1) * params.pageSize;
+    return [{
+      query: GetPlayerProductOrdersDocument,
+      variables: {
+        filters: { clubId, status },
+        limit: params.pageSize,
+        offset,
+      },
+    }];
+  }, [clubId, params.currentPage, params.pageSize, params.filters]);
+
+  const [deliverMutation, { loading }] = useMutation(
+    DeliverPlayerProductDocument, 
+    { refetchQueries, awaitRefetchQueries: true }
+  );
+  
+  return { 
+    loading, 
+    submit: async (playerProductId: string) => 
+      deliverMutation({ variables: { input: { playerProductId } } }) 
+  };
+}
+```
+
+### 14. Generated fragments + typed mapping на границе данных
+
+- **MUST: маппить GraphQL → UI options в одном месте, используя generated fragment helpers.**
+- **MUST NOT: передавать сырые GraphQL объекты глубоко в UI.**
+
+**Почему:**
+- Централизует доменные правила (labeling, fallback, formatting).
+- Держит view props простыми.
+- Типобезопасность через generated fragments.
+
+**Пример (маппинг в хуке):**
+
+```ts
+const mapped: ClientSelectOption[] = items.map((p) => {
+  const fragment = getFragmentData(ClubPlayerFieldsForFilterFragmentDoc, p);
+  const playerData = getFragmentData(TransactionPlayerFieldsFragmentDoc, fragment.player);
+
+  const label = formatPlayerNameText(playerData.name, playerData.surname) 
+    || playerData.email 
+    || playerData.id;
+  return { label, value: playerData.id };
+});
+```
+
+### 15. Избегать "god" `src/shared/*` buckets; предпочитать реальные ownership boundaries
+
+- **MUST: держать код под владеющим слоем:**
+  - UI примитивы → `src/components/ui-kit/*`
+  - app/domain компоненты → `src/components/*`
+  - cross-feature hooks → `src/hooks/*`
+  - feature modules → `src/modules/<domain>/<feature>/*`
+- **MUST NOT: класть несвязанный код в `src/shared/*` из-за удобства.**
+
+**Почему:**
+- "shared" растёт без ownership и становится самым сложным местом для рефакторинга.
+- Чёткие границы владения — понятно, кто отвечает за код.
+
+**Исключения:**
+- Действительно переиспользуемые утилиты (например, `useList`, `useDelete`, `useArchive`) могут быть в `src/hooks/*`.
+- Общие UI компоненты — в `src/components/ui-kit/*`.
+
+### 16. Тесты для "core" логики (особенно access/permissions)
+
+- **MUST: класть детерминированную логику в `src/core/*/utils/*` и добавлять тесты рядом.**
+- **MUST NOT: хоронить core логику внутри React компонентов.**
+
+**Почему:**
+- Изменения access/permissions — высокорисковые и легко ломаются тихо.
+- Чистые функции легко тестировать.
+- Тесты рядом с кодом — проще поддерживать.
+
+**Пример структуры:**
+
+```
+src/core/access/utils/permissions.ts
+src/core/access/utils/permissions.test.ts
+```
+
+### 17. Error strategy (где "падает" и где ловим)
+
+- MUST: ошибки из `hooks/*` **не обрабатываются** в `views/*`.
+- MUST: ErrorBoundary/глобальная обработка ошибок живут уровнем выше (entry/page/layout).
+
+### 18. Naming + No silent magic
+
+- MUST: нейминг:
+  - hooks: `useXxx`
+  - views: `XxxView`
+  - entry: `Xxx` (одна точка входа модуля)
+- MUST: если поведение неочевидно — явный комментарий WHY на английском языке.
+- SHOULD: кэш/рефетчи — явно (без надежды на “само обновится”).
+
+**Комментарии в коде:**
+- MUST: комментарии на английском языке (если комментарий необходим).
+- MUST NOT: оставлять избыточные комментарии — код должен быть самодокументируемым.
+- SHOULD: убирать комментарии, которые дублируют очевидную информацию из названий переменных/функций.
+- MUST: оставлять комментарии только для неочевидной логики или сложных алгоритмов.
+
+### 19. Хуки удаления (delete hooks)
+
+- **MUST: использовать переиспользуемый хук `useDelete` из `@/src/shared/hooks` для реализации удаления элементов.**
+- **MUST: создавать специфичный хук для каждого типа сущности (например, `useRoleDelete`, `useProductCategoryDelete`), который оборачивает `useDelete` с нужными типами и конфигурацией.**
+- **MUST: хук должен возвращать `{ loading, submit, close, open, isOpen, deletingXxx }`, где `deletingXxx` — удаляемая сущность (null если модалка закрыта).**
+
+**Эталон:** `src/modules/organizations/roles/hooks/useRoleDelete.ts`, `src/modules/clubs/products-categories/hooks/useProductCategoryDelete.ts`
+
+**Пример использования:**
+
+```ts
+import {
+  DeleteRoleDocument,
+  type DeleteRoleMutation,
+  type DeleteRoleMutationVariables,
+  type RoleFieldsFragment,
+} from '@graphql/generated/graphql';
+import { useDelete } from '@/src/shared/hooks';
+
+export function useRoleDelete() {
+  const deleteHook = useDelete<
+    RoleFieldsFragment,
+    DeleteRoleMutation,
+    DeleteRoleMutationVariables
+  >({
+    deleteDocument: DeleteRoleDocument,
+    refetchQueries: ['GetRoles'],
+    getItemName: (role) => role.name,
+    i18nKey: 'role.delete.success',
+    buildDeleteVariables: (role) => ({ id: role.id }),
+  });
+
+  return {
+    loading: deleteHook.loading,
+    submit: deleteHook.submit,
+    close: deleteHook.close,
+    open: deleteHook.open,
+    isOpen: deleteHook.isOpen,
+    deletingRole: deleteHook.deletingItem,
+  };
+}
+```
+
+**Правила:**
+- **MUST:** передавать все необходимые типы мутаций (`DeleteXxxMutation`) и их переменные в дженерики `useDelete`.
+- **MUST:** использовать `MessageKey` для i18n ключей (не `string`).
+- **MUST:** возвращать специфичное имя для `deletingXxx` (например, `deletingRole`, `deletingCategory`).
+- **SHOULD:** использовать `refetchVariablesFactory` для динамического построения переменных запроса при наличии фильтров.
+- **MAY:** использовать `onAfterDelete` для дополнительной логики после удаления (например, навигация).
+
+**Антипаттерны:**
+- **MUST NOT:** создавать собственные реализации удаления вместо использования `useDelete`.
+- **MUST NOT:** использовать `any` в типах — все типы должны быть явно указаны.
+
+### 19.1. Хуки архивирования (archive hooks)
+
+- **MUST: использовать переиспользуемый хук `useArchive` из `@/src/shared/hooks` для реализации архивирования/восстановления элементов.**
+- **MUST: создавать специфичный хук для каждого типа сущности (например, `useProductArchive`, `usePromotionArchive`), который оборачивает `useArchive` с нужными типами и конфигурацией.**
+- **MUST: хук должен возвращать `{ loading, toggleArchive, archivingXxxId }`, где `toggleArchive` — функция для переключения архивации, `archivingXxxId` — ID текущего архивируемого элемента, `loading` — состояние загрузки.**
+
+**Эталон:** `src/modules/clubs/products/hooks/useProductArchive.ts`, `src/modules/clubs/promotions/hooks/usePromotionArchive.ts`
+
+**Пример использования:**
+
+```ts
+import {
+  DeleteProductDocument,
+  RestoreProductDocument,
+  GetProductsDocument,
+  type DeleteProductMutation,
+  type DeleteProductMutationVariables,
+  type RestoreProductMutation,
+  type RestoreProductMutationVariables,
+  type ProductFieldsFragment,
+} from '@graphql/generated/graphql';
+import { useArchive } from '@/src/shared/hooks';
+
+export function useProductArchive(isDeleted: boolean) {
+  const archive = useArchive<
+    ProductFieldsFragment,
+    DeleteProductMutation,
+    DeleteProductMutationVariables,
+    RestoreProductMutation,
+    RestoreProductMutationVariables
+  >({
+    deleteDocument: DeleteProductDocument,
+    restoreDocument: RestoreProductDocument,
+    refetchQueryDocument: GetProductsDocument,
+    refetchVariablesFactory: (clubId) => ({
+      filters: {
+        clubId,
+        isDeleted,
+      },
+      limit: 50,
+      offset: 0,
+    }),
+    isDeleted,
+    getItemName: (product) => product.name,
+    i18nKeys: {
+      archive: 'products.product.archive.success',
+      restore: 'products.product.restore.success',
+    },
+    isItemDeleted: (product) => product.deletedAt !== null && product.deletedAt !== undefined,
+    getItemId: (product) => product.id,
+    buildDeleteVariables: (product) => ({ id: product.id }),
+    buildRestoreVariables: (product) => ({ id: product.id }),
+  });
+
+  return {
+    loading: archive.loading,
+    toggleArchive: archive.toggleArchive,
+    archivingProductId: archive.archivingItemId,
+  };
+}
+```
+
+**Правила:**
+- **MUST:** передавать все необходимые типы мутаций (`DeleteXxxMutation`, `RestoreXxxMutation`) и их переменные в дженерики `useArchive`.
+- **MUST:** использовать `MessageKey` для i18n ключей (не `string`).
+- **MUST:** возвращать специфичное имя для `archivingXxxId` (например, `archivingProductId`, `archivingPromotionId`).
+- **SHOULD:** использовать `refetchVariablesFactory` для динамического построения переменных запроса при наличии фильтров.
+- **MAY:** использовать `onBeforeToggle` и `getBeforeToggleError` для дополнительных проверок перед архивацией (например, проверка на системные элементы).
+
+**Антипаттерны:**
+- **MUST NOT:** создавать собственные реализации архивирования вместо использования `useArchive`.
+- **MUST NOT:** использовать `any` в типах — все типы должны быть явно указаны.
+
+### 19.2. Хуки списков (list hooks)
+
+- **MUST: использовать переиспользуемый хук `useList` из `@/src/shared/hooks` для реализации пагинации списков.**
+- **MUST: создавать специфичный хук для каждого типа сущности (например, `useRoleList`, `useProductList`), который оборачивает `useList` с нужными типами и конфигурацией.**
+- **MUST: хук должен возвращать `{ items, totalCount, loading, page, pageSize, onPageChange, onPageSizeChange }` или расширенный API с фильтрами.**
+
+**Эталон:** `src/modules/organizations/roles/hooks/useRoleList.ts`, `src/modules/clubs/products/hooks/useProductList.ts`, `src/modules/clubs/transactions/hooks/useTransactionList.ts`
+
+**Пример использования (простой список без фильтров):**
+
+```ts
+import {
+  GetRolesDocument,
+  RoleFieldsFragmentDoc,
+  type GetRolesQuery,
+  type GetRolesQueryVariables,
+  type RoleFieldsFragment,
+} from '@graphql/generated/graphql';
+import { useList } from '@/src/shared/hooks';
+
+export function useRoleList(params: { organizationId: string }) {
+  const list = useList<
+    RoleFieldsFragment,
+    GetRolesQuery,
+    GetRolesQueryVariables,
+    typeof RoleFieldsFragmentDoc
+  >({
+    queryDocument: GetRolesDocument,
+    fragmentDoc: RoleFieldsFragmentDoc,
+    extractItems: (data) => data?.roles?.items ?? [],
+    extractTotalCount: (data) => data?.roles?.totalCount ?? 0,
+    buildVariables: ({ limit, offset }) => ({
+      limit,
+      offset,
+      orgId: params.organizationId,
+    }),
+    defaultLimit: 20,
+    skip: !params.organizationId,
+    fetchPolicy: 'cache-and-network',
+  });
+
+  return {
+    roles: list.items,
+    totalCount: list.totalCount,
+    loading: list.loading,
+    page: list.pagination.page,
+    pageSize: list.pagination.limit,
+    onPageChange: list.onPageChange,
+    onPageSizeChange: list.onPageSizeChange,
+  };
+}
+```
+
+**Пример использования (список с фильтрами):**
+
+```ts
+import { useState, useCallback, useMemo } from 'react';
+import {
+  GetProductsDocument,
+  ProductFieldsFragmentDoc,
+  type GetProductsQuery,
+  type GetProductsQueryVariables,
+  type ProductFieldsFragment,
+  type VisibilityChannel,
+} from '@graphql/generated/graphql';
+import { useList } from '@/src/shared/hooks';
+
+const DEFAULT_LIMIT = 50;
+
+export function useProductList({ clubId }: { clubId: string }) {
+  const [search, setSearch] = useState('');
+  const [categoryIds, setCategoryIds] = useState<string[]>([]);
+  const [channels, setChannels] = useState<VisibilityChannel[]>([]);
+  const [inventoryView, setInventoryView] = useState<'active' | 'archive'>('active');
+
+  const paramsKey = useMemo(
+    () =>
+      JSON.stringify({
+        clubId,
+        search: search.trim(),
+        categoryIds: categoryIds.sort().join(','),
+        channels: channels.sort().join(','),
+        inventoryView,
+      }),
+    [clubId, search, categoryIds, channels, inventoryView]
+  );
+
+  const list = useList<
+    ProductFieldsFragment,
+    GetProductsQuery,
+    GetProductsQueryVariables,
+    typeof ProductFieldsFragmentDoc
+  >({
+    queryDocument: GetProductsDocument,
+    fragmentDoc: ProductFieldsFragmentDoc,
+    extractItems: (data) => data?.products?.items ?? [],
+    extractTotalCount: (data) => data?.products?.totalCount ?? 0,
+    buildVariables: ({ limit, offset }) => ({
+      filters: {
+        clubId,
+        isDeleted: inventoryView === 'archive',
+        search: search.trim() ? search.trim() : undefined,
+        categoryIds: categoryIds.length > 0 ? categoryIds : undefined,
+        channel: channels.length > 0 ? channels : undefined,
+      },
+      limit,
+      offset,
+    }),
+    defaultLimit: DEFAULT_LIMIT,
+    skip: !clubId,
+    paramsKey,
+  });
+
+  return {
+    products: list.items,
+    pagination: list.pagination,
+    loading: list.loading,
+    onPageChange: list.onPageChange,
+    onPageSizeChange: list.onPageSizeChange,
+    filters: {
+      search: { value: search, onChange: setSearch },
+      categoryIds: { value: categoryIds, onChange: setCategoryIds },
+      channels: { value: channels, onChange: setChannels },
+      inventoryView: { value: inventoryView, onChange: setInventoryView },
+    },
+  };
+}
+```
+
+**Правила:**
+- **MUST:** передавать все необходимые типы запросов (`GetXxxQuery`) и их переменные в дженерики `useList`.
+- **MUST:** использовать `fragmentDoc` для типобезопасной работы с фрагментами.
+- **MUST:** использовать `paramsKey` для автоматического сброса страницы при изменении фильтров (JSON.stringify всех параметров фильтрации).
+- **MUST:** в `buildVariables` всегда возвращать объект с `limit` и `offset` (они передаются автоматически).
+- **SHOULD:** использовать `defaultLimit` для установки размера страницы по умолчанию (обычно 20 или 50).
+- **SHOULD:** использовать `skip` для условного пропуска запроса (например, если отсутствует обязательный параметр).
+- **MAY:** использовать `fetchPolicy` для управления кэшированием (например, `'cache-and-network'`).
+- **MAY:** возвращать расширенный API с фильтрами, если список поддерживает фильтрацию.
+
+**Особенности работы с фильтрами:**
+- **MUST:** при изменении фильтров использовать `paramsKey` для автоматического сброса страницы на первую.
+- **MUST:** в `paramsKey` включать все параметры, влияющие на результат запроса (фильтры, сортировка, и т.д.).
+- **SHOULD:** использовать `useMemo` для вычисления `paramsKey` из зависимостей фильтров.
+- **MAY:** использовать debounce для фильтров, которые могут часто меняться (например, поиск), но это должно быть реализовано на уровне хука списка, а не в `useList`.
+
+**Антипаттерны:**
+- **MUST NOT:** создавать собственные реализации пагинации вместо использования `useList`.
+- **MUST NOT:** использовать `useQuery` напрямую для списков с пагинацией — всегда использовать `useList`.
+- **MUST NOT:** забывать про `paramsKey` при наличии фильтров — это приведет к неправильному поведению при изменении фильтров.
+- **MUST NOT:** использовать `any` в типах — все типы должны быть явно указаны.
+
+### 19.3. Передача реальных значений пагинации и поиска в refetchVariablesFactory
+
+**MUST: передавать реальные значения `currentPage`, `pageSize` и `search` из `useList` хука в хуки, которые обновляют список (delete, modal, reorder).**
+
+**Почему:**
+- Apollo Client сопоставляет запросы в кэше по их переменным (`variables`). Если `refetchVariablesFactory` использует фиксированные значения (например, `limit: 50, offset: 0`), а активный `useList` запрос использует другие значения (например, `limit: 20, offset: 20`), Apollo не сможет правильно обновить кэш и UI не обновится.
+- Использование реальных значений из `useList` гарантирует, что после мутации (удаление, создание, обновление, перестановка) список обновится с теми же параметрами пагинации и поиска, которые были активны на момент мутации.
+
+**Правила:**
+
+1. **Хуки удаления (`useXxxDelete`):**
+   - **MUST:** принимать параметры `currentPage`, `pageSize`, `search` (если есть поиск).
+   - **MUST:** использовать эти параметры в `refetchVariablesFactory` для построения переменных запроса.
+   - **MUST:** вычислять `offset` из `currentPage` и `pageSize`: `offset = (currentPage - 1) * pageSize`.
+
+**Эталон:** `src/modules/clubs/products-categories/hooks/useProductCategoryDelete.ts`
+
+```ts
+export interface UseProductCategoryDeleteParams {
+  currentPage?: number;
+  pageSize?: number;
+  search?: string;
+}
+
+export function useProductCategoryDelete(params: UseProductCategoryDeleteParams = {}) {
+  const deleteHook = useDelete<
+    ProductCategoryFieldsFragment,
+    DeleteProductCategoryMutation,
+    DeleteProductCategoryMutationVariables
+  >({
+    deleteDocument: DeleteProductCategoryDocument,
+    refetchQueryDocument: GetProductCategoriesDocument,
+    refetchVariablesFactory: (clubId) => {
+      const offset = params.currentPage && params.pageSize 
+        ? (params.currentPage - 1) * params.pageSize 
+        : 0;
+      const limit = params.pageSize ?? 50;
+      
+      return {
+        filters: {
+          clubId,
+          isDeleted: false,
+          search: params.search && params.search.trim().length >= 2 
+            ? params.search.trim() 
+            : undefined,
+        },
+        limit,
+        offset,
+      };
+    },
+    // ... остальная конфигурация
+  });
+}
+```
+
+2. **Хуки модальных форм (`useXxxModal`):**
+   - **MUST:** принимать параметры `currentPage`, `pageSize`, `search` (если есть поиск).
+   - **MUST:** использовать `useRefetchQueries` с этими параметрами для построения переменных запроса.
+
+**Эталон:** `src/modules/clubs/products-categories/hooks/useProductCategoryModal.tsx`
+
+```tsx
+export function useProductCategoryModal({
+  currentPage,
+  pageSize,
+  search,
+  filters,
+}: {
+  currentPage?: number;
+  pageSize?: number;
+  search?: string;
+  filters?: {
+    clubId: string;
+    isDeleted: boolean;
+  };
+} = {}) {
+  const refetchQueries = useRefetchQueries(GetProductCategoriesDocument, (clubId) => {
+    const offset = currentPage && pageSize ? (currentPage - 1) * pageSize : 0;
+    const limit = pageSize ?? 50;
+    
+    return {
+      filters: {
+        clubId,
+        isDeleted: filters?.isDeleted ?? false,
+        search: search && search.trim().length >= 2 ? search.trim() : undefined,
+      },
+      limit,
+      offset,
+    };
+  });
+
+  // ... остальная логика
+}
+```
+
+3. **Хуки перестановки (`useXxxReorder`):**
+   - **MUST:** принимать параметры `currentPage`, `pageSize`, `search` (если есть поиск).
+   - **MUST:** использовать эти параметры в `getRefetchVariables` для построения переменных запроса.
+
+**Эталон:** `src/modules/clubs/products-categories/hooks/useProductCategoryReorder.ts`
+
+```ts
+export interface UseProductCategoryReorderParams {
+  clubId: string;
+  isDeleted?: boolean;
+  currentPage?: number;
+  pageSize?: number;
+  search?: string;
+}
+
+export function useProductCategoryReorder(params: UseProductCategoryReorderParams) {
+  return useReorder<
+    ProductCategoryFieldsFragment,
+    UpdateProductCategoryMutation,
+    UpdateProductCategoryMutationVariables,
+    {
+      filters: {
+        clubId: string;
+        isDeleted: boolean;
+        search?: string;
+      };
+      limit: number;
+      offset: number;
+    }
+  >({
+    refetchQuery: GetProductCategoriesDocument,
+    mutationDocument: UpdateProductCategoryDocument,
+    fragmentDocument: ProductCategoryFieldsFragmentDoc,
+    getRefetchVariables: () => {
+      const offset = params.currentPage && params.pageSize 
+        ? (params.currentPage - 1) * params.pageSize 
+        : 0;
+      const limit = params.pageSize ?? 100;
+      
+      return {
+        filters: {
+          clubId: params.clubId,
+          isDeleted: params.isDeleted ?? false,
+          search: params.search && params.search.trim().length >= 2 
+            ? params.search.trim() 
+            : undefined,
+        },
+        limit,
+        offset,
+      };
+    },
+    // ... остальная конфигурация
+  });
+}
+```
+
+4. **Entry-точка модуля:**
+   - **MUST:** передавать значения из `useList` хука в хуки удаления, модальных форм и перестановки.
+
+**Эталон:** `src/modules/clubs/products-categories/ProductCategories.tsx`
+
+```tsx
+export const ProductCategories: React.FC = () => {
+  const { clubId } = useCurrentClub();
+  const intl = useIntl();
+
+  const useList = useProductCategoryList({ clubId });
+  const useModal = useProductCategoryModal({
+    currentPage: useList.pagination.page,
+    pageSize: useList.pagination.limit,
+    search: useList.filters.search.value,
+    filters: {
+      clubId,
+      isDeleted: useList.filters.inventoryView.value === 'archive',
+    },
+  });
+  const useDelete = useProductCategoryDelete({
+    currentPage: useList.pagination.page,
+    pageSize: useList.pagination.limit,
+    search: useList.filters.search.value,
+  });
+  const reorder = useProductCategoryReorder({
+    clubId,
+    isDeleted: useList.filters.inventoryView.value === 'archive',
+    currentPage: useList.pagination.page,
+    pageSize: useList.pagination.limit,
+    search: useList.filters.search.value,
+  });
+
+  // ... остальная логика
+};
+```
+
+**Антипаттерны:**
+- **MUST NOT:** использовать фиксированные значения `limit` и `offset` в `refetchVariablesFactory` (например, `limit: 50, offset: 0`).
+- **MUST NOT:** игнорировать параметры пагинации и поиска при построении переменных для refetch.
+- **MUST NOT:** передавать `undefined` или `null` вместо реальных значений из `useList` (использовать значения по умолчанию только если параметры не предоставлены).
+
+**Почему это критично:**
+- Если `refetchVariablesFactory` использует фиксированные значения, а активный `useList` запрос использует другие значения, Apollo не сможет сопоставить запросы в кэше.
+- В результате после мутации (удаление, создание, обновление) UI не обновится, и пользователь не увидит изменения до ручного обновления страницы или перехода между разделами.
+
+**Эталон для изучения:**
+- `src/modules/clubs/products-categories/hooks/useProductCategoryDelete.ts`
+- `src/modules/clubs/products-categories/hooks/useProductCategoryModal.tsx`
+- `src/modules/clubs/products-categories/hooks/useProductCategoryReorder.ts`
+- `src/modules/clubs/products-categories/ProductCategories.tsx`
+
+### 20. Entry-точка модуля (композиция): тонкий composer
+
+- **MUST: entry-точка должна быть максимально простой — только композиция hooks и views.**
+- **MUST NOT: смешивать UI-разметку, GraphQL, state machine и modal orchestration в одном файле.**
+- MUST: использовать короткие имена для хуков: `const useList = useXxxList(...)`, `const useModal = useXxxModal()`, `const useDelete = useXxxDelete()`.
+- MUST: вся бизнес-логика в hooks, entry-точка только соединяет их с views.
+- SHOULD: использовать `useCurrentOrganization` и другие контекстные хуки напрямую в entry-точке, если нужно передать в hooks.
+- MUST NOT: добавлять условную логику, трансформации данных или side-effects в entry-точку.
+
+**Почему тонкий composer:**
+- Делает рефакторинги дешевле — логика изолирована в hooks.
+- Упрощает тестирование — можно тестировать hooks отдельно.
+- Очевидно, где живёт логика — не нужно искать по огромному файлу.
+
+**Пример (хорошо — тонкий composer):**
+
+```tsx
+export function ClientSelect(props: ClientSelectProps): ReactNode {
+  const model = useClientSelect({
+    value: props.value,
+    mode: props.mode,
+    hideCreateClient: props.hideCreateClient,
+    // ... остальные props
+  });
+
+  return (
+    <>
+      <ClientSelectView /* UI only */ {...model} />
+      {model.createClientModal.canShow && (
+        <CreateClientModal /* modal */ {...model.createClientModal} />
+      )}
+    </>
+  );
+}
+```
+
+**Антипаттерн (плохо — "god component"):**
+
+```tsx
+export function ClientSelect(/* ... */): ReactNode {
+  const apolloClient = useApolloClient();
+  const clubCtx = useCurrentClubSafe();
+  const [playerItems, setPlayerItems] = useState<PlayerLazyItem[]>([]);
+  const [playerLoading, setPlayerLoading] = useState(false);
+  // ... pagination, search debouncing, onPopupScroll, loadMore, labelRender,
+  // ... special options, modal state, fetching "fresh" balances, etc.
+  return <Select /* ... */ />;
+}
+```
+
+Пример (эталон: `Roles.tsx`):
+
+```tsx
+export const Roles: React.FC = () => {
+  const intl = useIntl();
+  const { organizationId } = useCurrentOrganization();
+
+  const useList = useRoleList({ organizationId });
+  const useModal = useRoleModal();
+  const useDelete = useRoleDelete();
+
+  const t = (id: MessageKey) => intl.formatMessage({ id });
+
+  return (
+    <>
+      <PageContent>
+        <RoleListView {...useList} onRowClick={useModal.handlers.open} />
+      </PageContent>
+      <RoleModalView {...useModal} />
+      <DeleteConfirmModal {...useDelete} />
+    </>
+  );
+};
+```
+
+### 21. Чеклист для новых фич (быстрый старт)
+
+**Перед началом:**
+- MUST: посмотреть эталон `src/modules/organizations/roles/*` и скопировать структуру.
+- MUST: создать папку модуля: `src/modules/{domain}/{feature}/`.
+
+**Структура файлов (создать в таком порядке):**
+
+1. **`types.ts`** — типы модуля (если нужны общие типы, иначе типы в hooks).
+2. **`{Feature}.graphql`** — GraphQL запросы/мутации (если есть).
+3. **`{feature}.i18n.json`** — переводы модуля.
+4. **`hooks/use{Feature}List.ts`** — хук для списка (если нужен список).
+5. **`hooks/use{Feature}Modal.tsx`** — хук для формы (если нужна форма).
+6. **`hooks/use{Feature}Delete.ts`** — хук для удаления (если нужно удаление).
+7. **`views/{Feature}ListView.tsx`** — view для списка (если нужен список).
+8. **`views/{Feature}ModalView.tsx`** — view для формы (если нужна форма).
+9. **`{Feature}.tsx`** — entry-точка модуля (композиция hooks + views).
+10. **`index.ts`** — экспорты модуля.
+
+**Шаблоны кода:**
+
+#### Шаблон entry-точки (`{Feature}.tsx`):
+
+```tsx
+import React from 'react';
+import { useIntl } from 'react-intl';
+import { Plus } from 'lucide-react';
+import { Button, DeleteConfirmModal } from '@/src/shared';
+import { PageContent } from '@/src/pages/crm/components/PageContent';
+import { useCurrentOrganization } from '@/src/pages/crm/hooks';
+import { use{Feature}Delete } from './hooks/use{Feature}Delete';
+import { use{Feature}List } from './hooks/use{Feature}List';
+import { use{Feature}Modal } from './hooks/use{Feature}Modal';
+import { {Feature}ListView } from './views/{Feature}ListView';
+import { {Feature}ModalView } from './views/{Feature}ModalView';
+import type { MessageKey } from '@/src/generated/messages';
+
+export const {Feature}: React.FC = () => {
+  const intl = useIntl();
+  const { organizationId } = useCurrentOrganization();
+
+  const useList = use{Feature}List({ organizationId });
+  const useModal = use{Feature}Modal();
+  const useDelete = use{Feature}Delete();
+
+  const t = (id: MessageKey) => intl.formatMessage({ id });
+
+  return (
+    <>
+      <PageContent
+        actions={
+          <Button size="sm" variant="brand" onClick={() => useModal.handlers.open(null)}>
+            <Plus className="h-4 w-4 mr-2" />
+            {t('actions.add{Feature}')}
+          </Button>
+        }
+        scrollable={false}
+      >
+        <div className="h-full flex flex-col min-h-0">
+          <{Feature}ListView
+            {...useList}
+            onRowClick={useModal.handlers.open}
+            onRowView={useModal.handlers.open}
+            onRowEdit={useModal.handlers.open}
+            onRowDelete={useDelete.open}
+          />
+        </div>
+      </PageContent>
+
+      <{Feature}ModalView
+        isOpen={useModal.meta.open}
+        readOnly={useModal.meta.readOnly}
+        isSaving={useModal.meta.loading}
+        values={useModal.values}
+        handlers={{
+          onClose: useModal.handlers.close,
+          setField: useModal.handlers.setField,
+          onSave: useModal.handlers.save,
+        }}
+      />
+
+      <DeleteConfirmModal
+        isOpen={useDelete.isOpen}
+        onClose={useDelete.close}
+        onConfirm={useDelete.submit}
+        title={t('confirm.delete{Feature}.title')}
+        description={
+          useDelete.deleting{Feature}
+            ? intl.formatMessage(
+                { id: 'confirm.delete{Feature}.description' },
+                { name: useDelete.deleting{Feature}.name }
+              )
+            : intl.formatMessage({ id: 'confirm.delete{Feature}.description' }, { name: '' })
+        }
+        confirmText={t('confirm.delete{Feature}.confirm')}
+        cancelText={t('confirm.delete{Feature}.cancel')}
+        isLoading={useDelete.loading}
+      />
+    </>
+  );
+};
+```
+
+#### Шаблон хука списка (`hooks/use{Feature}List.ts`):
+
+```ts
+import {
+  Get{Feature}sDocument,
+  {Feature}FieldsFragmentDoc,
+  type Get{Feature}sQuery,
+  type Get{Feature}sQueryVariables,
+  type {Feature}FieldsFragment,
+} from '@graphql/generated/graphql';
+import { useList } from '@/src/shared/hooks';
+
+export function use{Feature}List(params: { organizationId: string }) {
+  const list = useList<
+    {Feature}FieldsFragment,
+    Get{Feature}sQuery,
+    Get{Feature}sQueryVariables,
+    typeof {Feature}FieldsFragmentDoc
+  >({
+    queryDocument: Get{Feature}sDocument,
+    fragmentDoc: {Feature}FieldsFragmentDoc,
+    extractItems: (data) => data?.{feature}s?.items ?? [],
+    extractTotalCount: (data) => data?.{feature}s?.totalCount ?? 0,
+    buildVariables: ({ limit, offset }) => ({
+      limit,
+      offset,
+      orgId: params.organizationId,
+    }),
+    defaultLimit: 20,
+    skip: !params.organizationId,
+  });
+
+  return {
+    {feature}s: list.items,
+    totalCount: list.totalCount,
+    loading: list.loading,
+    page: list.pagination.page,
+    pageSize: list.pagination.limit,
+    onPageChange: list.onPageChange,
+    onPageSizeChange: list.onPageSizeChange,
+  };
+}
+```
+
+#### Шаблон хука формы (`hooks/use{Feature}Modal.tsx`):
+
+```tsx
+import * as React from 'react';
+import { useMutation } from '@apollo/client/react';
+import { useIntl } from 'react-intl';
+import {
+  Create{Feature}Document,
+  Update{Feature}Document,
+  type Create{Feature}Mutation,
+  type Create{Feature}MutationVariables,
+  type {Feature}FieldsFragment,
+  type Update{Feature}Mutation,
+  type Update{Feature}MutationVariables,
+} from '@graphql/generated/graphql';
+import { snackbar } from '@/src/core';
+import { useCurrentOrganization } from '@/src/pages/crm/hooks';
+
+type Mode = 'create' | 'edit' | 'view';
+
+export type {Feature}FormState = {
+  name: string;
+  // ... другие поля
+};
+
+const INITIAL_FORM_STATE: {Feature}FormState = {
+  name: '',
+  // ... другие поля
+};
+
+export function use{Feature}Modal() {
+  const { organizationId } = useCurrentOrganization();
+  const intl = useIntl();
+
+  const [{feature}, set{Feature}] = React.useState<{Feature}FieldsFragment | null | undefined>(undefined);
+  const [form, setForm] = React.useState<{Feature}FormState>(INITIAL_FORM_STATE);
+
+  const [create{Feature}, createState] = useMutation<Create{Feature}Mutation, Create{Feature}MutationVariables>(
+    Create{Feature}Document,
+    {
+      refetchQueries: ['Get{Feature}s'],
+      awaitRefetchQueries: true,
+    }
+  );
+  const [update{Feature}, updateState] = useMutation<Update{Feature}Mutation, Update{Feature}MutationVariables>(
+    Update{Feature}Document,
+    {
+      refetchQueries: ['Get{Feature}s'],
+      awaitRefetchQueries: true,
+    }
+  );
+
+  const mode: Mode = {feature} === undefined || {feature} === null ? 'create' : {feature}.code ? 'view' : 'edit';
+
+  const readOnly = mode === 'view';
+  const isOpen = {feature} !== undefined;
+
+  const open = (next{Feature}: {Feature}FieldsFragment | null) => {
+    set{Feature}(next{Feature});
+    setForm(
+      next{Feature}
+        ? {
+            name: next{Feature}.name ?? '',
+            // ... маппинг полей из next{Feature}
+          }
+        : INITIAL_FORM_STATE
+    );
+  };
+
+  const close = () => {
+    set{Feature}(undefined);
+  };
+
+  const setField =
+    <K extends keyof {Feature}FormState>(key: K) =>
+    (value: {Feature}FormState[K]) =>
+      setForm((prev) => ({ ...prev, [key]: value }));
+
+  const save = async () => {
+    const input = {
+      name: form.name.trim(),
+      // ... другие поля
+    };
+
+    if ({feature}) {
+      await update{Feature}({
+        variables: {
+          id: {feature}.id,
+          input,
+        },
+      });
+      snackbar.success(
+        intl.formatMessage({ id: '{feature}.update.success' }, { name: form.name.trim() })
+      );
+    } else {
+      await create{Feature}({
+        variables: {
+          input: {
+            ...input,
+            organizationId,
+          },
+        },
+      });
+      snackbar.success(
+        intl.formatMessage({ id: '{feature}.create.success' }, { name: form.name.trim() })
+      );
+    }
+
+    close();
+  };
+
+  return {
+    values: form,
+    handlers: {
+      setField,
+      open,
+      close,
+      save,
+    },
+    meta: {
+      open: isOpen,
+      mode,
+      readOnly,
+      loading: createState.loading || updateState.loading,
+    },
+  };
+}
+```
+
+#### Шаблон хука удаления (`hooks/use{Feature}Delete.ts`):
+
+```ts
+import { useMutation } from '@apollo/client/react';
+import { useIntl } from 'react-intl';
+import {
+  Delete{Feature}Document,
+  type Delete{Feature}Mutation,
+  type Delete{Feature}MutationVariables,
+  type {Feature}FieldsFragment,
+} from '@graphql/generated/graphql';
+import { snackbar } from '@/src/core';
+import { useState } from 'react';
+
+export function use{Feature}Delete() {
+  const [{feature}, set{Feature}] = useState<{Feature}FieldsFragment | null>(null);
+  const intl = useIntl();
+
+  const [delete{Feature}Mutation, { loading }] = useMutation<
+    Delete{Feature}Mutation,
+    Delete{Feature}MutationVariables
+  >(Delete{Feature}Document, {
+    refetchQueries: ['Get{Feature}s'],
+    awaitRefetchQueries: true,
+  });
+
+  const submit = async () => {
+    if (!{feature}) return;
+
+    const {feature}Name = {feature}.name;
+    await delete{Feature}Mutation({ variables: { id: {feature}.id } });
+    set{Feature}(null);
+    snackbar.success(
+      intl.formatMessage({ id: '{feature}.delete.success' }, { name: {feature}Name })
+    );
+  };
+
+  return {
+    loading,
+    submit,
+    close: () => set{Feature}(null),
+    open: set{Feature},
+    isOpen: Boolean({feature}),
+    deleting{Feature}: {feature},
+  };
+}
+```
+
+#### Шаблон view списка (`views/{Feature}ListView.tsx`):
+
+```tsx
+import * as React from 'react';
+import { useIntl } from 'react-intl';
+import type { {Feature}FieldsFragment } from '@graphql/generated/graphql';
+import type { MessageKey } from '@/src/generated/messages';
+import { DataTable, type DataTableColumn, type DataTableAction } from '@/src/shared';
+
+export interface {Feature}ListViewProps {
+  {feature}s: {Feature}FieldsFragment[];
+  totalCount: number | undefined;
+  loading: boolean;
+  page: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+  onPageSizeChange: (pageSize: number) => void;
+  onRowClick?: ({feature}: {Feature}FieldsFragment) => void;
+  onRowView: ({feature}: {Feature}FieldsFragment) => void;
+  onRowEdit: ({feature}: {Feature}FieldsFragment) => void;
+  onRowDelete: ({feature}: {Feature}FieldsFragment) => void;
+}
+
+export function {Feature}ListView(props: {Feature}ListViewProps): React.JSX.Element {
+  const intl = useIntl();
+  const t = (id: MessageKey) => intl.formatMessage({ id });
+
+  const columns: DataTableColumn<{Feature}FieldsFragment>[] = [
+    {
+      key: 'name',
+      label: t('table.columns.name'),
+      width: '240px',
+    },
+    // ... другие колонки
+  ];
+
+  const actions: DataTableAction<{Feature}FieldsFragment>[] = [
+    {
+      type: 'watch',
+      onClick: props.onRowView,
+      label: t('table.actions.view'),
+    },
+    {
+      type: 'edit',
+      onClick: props.onRowEdit,
+      label: t('table.actions.edit'),
+    },
+    {
+      type: 'delete',
+      onClick: props.onRowDelete,
+      label: t('table.actions.delete'),
+    },
+  ];
+
+  return (
+    <DataTable
+      columns={columns}
+      data={props.{feature}s}
+      loading={props.loading}
+      totalCount={props.totalCount}
+      page={props.page}
+      pageSize={props.pageSize}
+      onPageChange={props.onPageChange}
+      onPageSizeChange={props.onPageSizeChange}
+      actions={actions}
+      actionsMode="dropdown"
+      onRowClick={props.onRowClick}
+      emptyTitle={t('table.emptyTitle')}
+      emptyDescription={t('table.emptyDescription')}
+      pageSizeOptions={[20, 50, 100]}
+      containerClassName="flex-1 min-h-0"
+    />
+  );
+}
+```
+
+#### Шаблон view формы (`views/{Feature}ModalView.tsx`):
+
+```tsx
+import * as React from 'react';
+import { useIntl } from 'react-intl';
+import type { MessageKey } from '@/src/generated/messages';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldSet,
+  Input,
+} from '@/src/shared';
+import type { {Feature}FormState } from '../hooks/use{Feature}Modal';
+
+export interface {Feature}ModalViewProps {
+  isOpen: boolean;
+  readOnly: boolean;
+  isSaving: boolean;
+  values: {Feature}FormState;
+  handlers: {
+    onClose: () => void;
+    setField: <K extends keyof {Feature}FormState>(key: K) => (value: {Feature}FormState[K]) => void;
+    onSave: () => void | Promise<void>;
+  };
+}
+
+export function {Feature}ModalView(props: {Feature}ModalViewProps): React.JSX.Element {
+  const intl = useIntl();
+  const t = (id: MessageKey) => intl.formatMessage({ id });
+
+  const handleSave = () => {
+    if (props.readOnly) return;
+    if (!props.values.name.trim()) return;
+    void props.handlers.onSave();
+  };
+
+  return (
+    <Dialog open={props.isOpen} onOpenChange={props.handlers.onClose}>
+      <DialogContent className="sm:max-w-[700px]">
+        <DialogHeader>
+          <DialogTitle>
+            {props.readOnly ? t('modal.viewTitle') : t('modal.editTitle')}
+          </DialogTitle>
+          <DialogDescription>
+            {props.readOnly ? t('modal.viewDescription') : t('modal.editDescription')}
+          </DialogDescription>
+        </DialogHeader>
+
+        <FieldSet>
+          <FieldGroup>
+            <Field>
+              <FieldLabel>{t('modal.fields.name')}</FieldLabel>
+              <Input
+                value={props.values.name}
+                onChange={(e) => props.handlers.setField('name')(e.target.value)}
+                placeholder={t('modal.fields.namePlaceholder')}
+                disabled={props.readOnly}
+              />
+            </Field>
+            {/* ... другие поля */}
+          </FieldGroup>
+        </FieldSet>
+
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={props.handlers.onClose}>
+            {t('actions.cancel')}
+          </Button>
+
+          {!props.readOnly && (
+            <Button
+              type="button"
+              variant="brand"
+              onClick={handleSave}
+              disabled={!props.values.name.trim() || props.isSaving}
+            >
+              {props.isSaving ? t('common.loading') : t('modal.actions.save')}
+            </Button>
+          )}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+**Критические правила при создании:**
+
+- MUST: НЕ писать бизнес-логику в entry-точке — только композиция.
+- MUST: НЕ использовать Apollo/router hooks в views — только в hooks.
+- MUST: НЕ смешивать UI и логику — views только рендерят props.
+- MUST: использовать короткие имена хуков в entry: `const useList = use{Feature}List(...)`.
+- MUST: для форм возвращать `{ values, handlers, meta }`, не плоский объект.
+- MUST: после мутаций показывать snackbar.success с intl.formatMessage.
+- MUST: использовать `refetchQueries` и `awaitRefetchQueries: true` для обновления списков.
+- **MUST: использовать colocated i18n — `{feature}.i18n.json` рядом с модулем.**
+- **MUST: запустить `node scripts/i18n-unused-keys.mjs` перед коммитом для проверки неиспользуемых ключей.**
+- **MUST: использовать UI kit компоненты вместо создания ad-hoc компонентов.**
+- **MUST: маппить GraphQL → UI на границе данных, используя generated fragments.**
+- **MUST: предпочитать single-purpose mutation hooks вместо mega-hooks.**
+- **MUST: передавать реальные значения пагинации и поиска в refetchVariablesFactory.**
+- SHOULD: вынести переиспользуемые маппинги/форматтеры в `src/components/formatters/*` или `src/modules/{domain}/{feature}/utils/formatters.ts`.
+
+### 22. Умная фильтрация (smart filtering)
+
+Для списков с фильтрацией используем паттерн **умной фильтрации**:
+- Если `totalCount > MAX_LIMIT`, то фильтрация на **сервере** (все фильтры передаются в GraphQL запрос).
+- Если `totalCount <= MAX_LIMIT`, то фильтрация на **клиенте** (загружаем все данные и фильтруем в `useMemo`).
+
+**Почему:**
+- При большом количестве данных серверная фильтрация эффективнее (меньше данных передается, быстрее ответ).
+- При малом количестве данных клиентская фильтрация дает мгновенный отклик (без задержки сети) и меньше нагрузка на сервер.
+
+**Реализация:**
+
+1. **Первый запрос** — получаем `totalCount` с базовыми фильтрами (например, `clubId`, `isDeleted`):
+```ts
+const { data: countData, loading: countLoading } = useQuery<GetXxxQuery>(
+  GetXxxDocument,
+  params.clubId
+    ? {
+        variables: {
+          filters: {
+            clubId: params.clubId,
+            isDeleted: params.filters.inventoryView === 'archive',
+          },
+          limit: LIMIT,
+          offset: 0,
+        },
+      }
+    : skipToken
+);
+
+const totalCount = countData?.xxx?.totalCount ?? 0;
+const shouldFilterOnServer = totalCount > LIMIT;
+```
+
+2. **Второй запрос** — получаем данные с учетом умной фильтрации:
+```ts
+const { data: firstPageData, loading: firstPageLoading } = useQuery<GetXxxQuery>(
+  GetXxxDocument,
+  params.clubId
+    ? {
+        variables: {
+          filters: {
+            clubId: params.clubId,
+            categoryId: shouldFilterOnServer
+              ? params.debouncedFilters.categoryId || undefined
+              : undefined,
+            search: shouldFilterOnServer
+              ? params.debouncedFilters.search || undefined
+              : undefined,
+            isDeleted: params.filters.inventoryView === 'archive',
+            channel: shouldFilterOnServer
+              ? params.debouncedFilters.channel || undefined
+              : undefined,
+          },
+          limit: shouldFilterOnServer ? LIMIT : Math.max(totalCount, 1),
+          offset: 0,
+        },
+      }
+    : skipToken
+);
+```
+
+3. **Клиентская фильтрация** — применяется только если `totalCount <= MAX_LIMIT`:
+```ts
+const filteredItems = useMemo(() => {
+  let result = allItems;
+
+  // Если фильтрация на сервере, то search, categoryId, channel уже применены
+  // Если фильтрация на клиенте, применяем все фильтры
+  if (!shouldFilterOnServer) {
+    if (debouncedFilters.search) {
+      const searchLower = debouncedFilters.search.toLowerCase();
+      result = result.filter((item) => item.name.toLowerCase().includes(searchLower));
+    }
+
+    if (debouncedFilters.categoryId) {
+      result = result.filter((item) => item.categoryId === debouncedFilters.categoryId);
+    }
+
+    if (debouncedFilters.channel) {
+      result = result.filter((item) => item.visibleIn.includes(debouncedFilters.channel!));
+    }
+  }
+
+  // Фильтры, которые всегда на клиенте (если не поддерживаются сервером)
+  if (params.filters.showLowStockOnly) {
+    result = result.filter(
+      (item) => item.minStock !== null && item.minStock !== undefined && item.stock <= item.minStock
+    );
+  }
+
+  return result;
+}, [allItems, shouldFilterOnServer, debouncedFilters, params.filters]);
+```
+
+**Правила:**
+- MUST: определять `LIMIT` как константу в начале файла хука.
+- MUST: использовать два запроса (первый для `totalCount`, второй для данных).
+- MUST: использовать `useQuery` вместо `useSuspenseQuery`, если нужно контролировать, где показывать индикатор загрузки.
+- MUST: возвращать `loading: countLoading || firstPageLoading` из хука.
+- MUST: применять debounce для фильтров, которые могут часто меняться (search, categoryId, channel).
+- MUST: фильтры, которые не поддерживаются сервером, всегда фильтровать на клиенте.
+- SHOULD: использовать `useMemo` для клиентской фильтрации с правильными зависимостями.
+
+**Эталон:** `src/modules/clubs/products/hooks/useProductList.ts`
+
+### 23. Lazy loading (бесконечная прокрутка)
+
+Для списков с большим количеством данных используем паттерн **lazy loading** (бесконечной прокрутки):
+- Lazy loading активируется **только** при серверной фильтрации (`totalCount > MAX_LIMIT`).
+- При клиентской фильтрации загружаются все данные сразу (как при умной фильтрации).
+- При достижении конца списка автоматически подгружается следующая порция данных.
+
+**Почему:**
+- Улучшает производительность при работе с большими списками (не загружаем все данные сразу).
+- Улучшает UX — пользователь видит данные быстрее, остальные подгружаются по мере прокрутки.
+- Снижает нагрузку на сервер и сеть.
+
+**Реализация:**
+
+1. **В хуке списка (`useXxxList.ts`):**
+
+```ts
+const LIMIT = 50;
+
+// Состояние для отслеживания загруженных страниц
+const [loadedPages, setLoadedPages] = useState<number[]>([1]);
+const [allLoadedItems, setAllLoadedItems] = useState<XxxFieldsFragment[]>([]);
+const [loadingMore, setLoadingMore] = useState(false);
+
+// Lazy query для загрузки последующих страниц
+const [loadMoreQuery, { loading: loadingMoreQuery }] = useLazyQuery<GetXxxQuery>(
+  GetXxxDocument
+);
+
+// Первая страница - используем useQuery для контроля loading состояния
+const { data: firstPageData, loading: firstPageLoading } = useQuery<GetXxxQuery>(
+  GetXxxDocument,
+  params.clubId
+    ? {
+        variables: {
+          filters: {
+            // ... фильтры
+          },
+          limit: shouldFilterOnServer ? LIMIT : Math.max(totalCount, 1),
+          offset: 0,
+        },
+      }
+    : skipToken
+);
+
+// Обработка данных первой страницы
+useEffect(() => {
+  if (firstPageData?.xxx?.items && loadedPages.length === 1) {
+    const items = firstPageData.xxx.items.map((item) =>
+      getFragmentData(XxxFieldsFragmentDoc, item)
+    );
+    setAllLoadedItems(items);
+  }
+}, [firstPageData, loadedPages.length]);
+
+// Функция для загрузки следующей страницы
+const loadMore = async () => {
+  if (!shouldFilterOnServer || loadingMore || loadingMoreQuery) return;
+
+  const nextPage = loadedPages.length + 1;
+  const offset = (nextPage - 1) * PAGE_SIZE;
+
+  if (offset >= totalCount) return;
+
+  setLoadingMore(true);
+
+  try {
+    const { data } = await loadMoreQuery({
+      variables: {
+        filters: {
+          // ... фильтры
+        },
+        limit: PAGE_SIZE,
+        offset,
+      },
+    });
+
+    if (data?.xxx?.items) {
+      const newItems = data.xxx.items.map((item) =>
+        getFragmentData(XxxFieldsFragmentDoc, item)
+      );
+      setAllLoadedItems((prev) => [...prev, ...newItems]);
+      setLoadedPages((prev) => [...prev, nextPage]);
+    }
+  } finally {
+    setLoadingMore(false);
+  }
+};
+
+// Определяем, есть ли еще данные для загрузки
+const hasMore = shouldFilterOnServer ? allLoadedItems.length < totalCount : false;
+
+return {
+  items: filteredItems,
+  totalCount,
+  hasMore,
+  loadingMore: loadingMore || loadingMoreQuery,
+  loading: countLoading || firstPageLoading,
+  loadMore,
+};
+```
+
+2. **Сброс пагинации при изменении фильтров:**
+
+```ts
+// Создаем ключ для отслеживания изменений фильтров
+const currentFiltersKey = useMemo(
+  () =>
+    JSON.stringify({
+      search: params.debouncedFilters.search,
+      categoryId: params.debouncedFilters.categoryId,
+      channel: params.debouncedFilters.channel,
+      inventoryView: params.filters.inventoryView,
+    }),
+  [
+    params.debouncedFilters.search,
+    params.debouncedFilters.categoryId,
+    params.debouncedFilters.channel,
+    params.filters.inventoryView,
+  ]
+);
+
+const filtersKeyRef = useRef<string>('');
+
+// Сброс пагинации при изменении фильтров
+useEffect(() => {
+  if (filtersKeyRef.current !== currentFiltersKey) {
+    filtersKeyRef.current = currentFiltersKey;
+    setLoadedPages([1]);
+    setAllLoadedProducts([]);
+  }
+}, [currentFiltersKey]);
+```
+
+3. **В view компоненте (`XxxListView.tsx`):**
+
+```tsx
+export interface XxxListViewProps {
+  // ... другие props
+  hasMore?: boolean;
+  loadingMore?: boolean;
+  onLoadMore?: () => void;
+}
+
+export function XxxListView(props: XxxListViewProps): React.JSX.Element {
+  const loadMoreTriggerRef = React.useRef<HTMLDivElement>(null);
+
+  // Intersection Observer для lazy loading
+  React.useEffect(() => {
+    if (!props.hasMore || !props.onLoadMore || !loadMoreTriggerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting && !props.loadingMore) {
+          props.onLoadMore();
+        }
+      },
+      {
+        rootMargin: '100px', // Начинаем загрузку за 100px до конца списка
+      }
+    );
+
+    observer.observe(loadMoreTriggerRef.current);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [props.hasMore, props.loadingMore, props.onLoadMore]);
+
+  return (
+    <div className="space-y-8">
+      {/* ... список элементов */}
+      
+      {/* Триггер для lazy loading */}
+      {props.hasMore && (
+        <div ref={loadMoreTriggerRef} className="h-4" />
+      )}
+
+      {/* Индикатор загрузки */}
+      {props.loadingMore && (
+        <div className="flex items-center justify-center py-8">
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          <span className="ml-2 text-sm text-muted-foreground">
+            {t('common.loading')}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+**Правила:**
+- MUST: lazy loading работает **только** при серверной фильтрации (`totalCount > LIMIT`).
+- MUST: первая страница загружается через `useQuery` (не `useSuspenseQuery`) для контроля индикатора загрузки.
+- MUST: возвращать `loading` состояние из хука для передачи в entry-точку.
+- MUST: последующие страницы загружаются через `useLazyQuery`.
+- MUST: при изменении фильтров сбрасывать состояние пагинации (возвращаться к первой странице).
+- MUST: использовать `IntersectionObserver` для отслеживания скролла (не обрабатывать события скролла напрямую).
+- MUST: показывать индикатор загрузки при `loadingMore = true`.
+- SHOULD: использовать `rootMargin` в IntersectionObserver для предзагрузки (например, `100px`).
+- SHOULD: проверять `hasMore` и `loadingMore` перед вызовом `loadMore()`.
+
+**Эталон:** `src/modules/clubs/products/hooks/useProductList.ts` и `src/modules/clubs/products/views/ProductsListView.tsx`
+
+### 24. Частые ошибки (избегать сразу)
+
+**Антипаттерны, которые приводят к рефакторингу:**
+
+1. **Бизнес-логика в entry-точке:**
+   - ❌ `if (data?.items.length === 0) return <Empty />` в entry-точке
+   - ✅ Вся логика в hooks, entry только композирует
+
+2. **Apollo hooks в views:**
+   - ❌ `const { data } = useQuery(...)` в `XxxView.tsx`
+   - ✅ Данные приходят через props из hooks
+
+3. **Плоский API для форм:**
+   - ❌ `return { name, setName, email, setEmail, loading }`
+   - ✅ `return { values: { name, email }, handlers: { setField }, meta: { loading } }`
+
+4. **Множество useState для формы:**
+   - ❌ `const [name, setName] = useState(''); const [email, setEmail] = useState('');`
+   - ✅ `const [form, setForm] = useState<FormState>(INITIAL_FORM_STATE);`
+
+5. **Прямые setState в разных местах:**
+   - ❌ `onChange={(e) => setName(e.target.value)}` и `onChange={(e) => setEmail(e.target.value)}`
+   - ✅ `onChange={(e) => setField('name')(e.target.value)}` через единый helper
+
+6. **Забыли snackbar после мутации:**
+   - ❌ `await create{Feature}({ variables }); close();`
+   - ✅ `await create{Feature}({ variables }); snackbar.success(...); close();`
+
+7. **Забыли refetchQueries:**
+   - ❌ `useMutation(Create{Feature}Document)`
+   - ✅ `useMutation(Create{Feature}Document, { refetchQueries: ['Get{Feature}s'], awaitRefetchQueries: true })`
+
+8. **Трансформации данных в views:**
+   - ❌ В `XxxView.tsx`: `const formatted = data.map(item => ({ ...item, label: format(item.name) }))`
+   - ✅ Трансформации в hooks, views получают готовые данные
+
+9. **useEffect для side-effects в views:**
+   - ❌ В `XxxView.tsx`: `useEffect(() => { snackbar.success(...) }, [])`
+   - ✅ Side-effects только в hooks
+
+10. **Неправильные имена хуков в entry:**
+    - ❌ `const roleList = useRoleList(...); const roleModal = useRoleModal();`
+    - ✅ `const useList = useRoleList(...); const useModal = useRoleModal();`
+
+11. **Неправильное использование `useSuspenseQuery`:**
+    - ❌ `useSuspenseQuery` в hook, вызываемом на верхнем уровне entry-точки, когда `Suspense` оборачивает только часть контента
+    - ❌ `Suspense` fallback показывается поверх фильтров/действий
+    - ✅ Использовать `useQuery` с ручной обработкой `loading` и показывать индикатор только внутри нужной части контента
+
+**Проверка перед коммитом:**
+- [ ] Entry-точка содержит только композицию hooks и views (тонкий composer)?
+- [ ] Views не используют Apollo/router hooks?
+- [ ] Форма использует единый state и setField helper?
+- [ ] После мутаций есть snackbar.success?
+- [ ] refetchQueries настроены с реальными переменными (пагинация + фильтры)?
+- [ ] Хуки возвращают правильный контракт (values/handlers/meta для форм, сгруппированные объекты)?
+- [ ] Используется `useQuery` вместо `useSuspenseQuery`, если нужно контролировать место показа индикатора загрузки?
+- [ ] Хуки списков возвращают `loading` состояние?
+- [ ] Используются UI kit компоненты вместо ad-hoc компонентов?
+- [ ] GraphQL данные маппятся на границе данных с использованием generated fragments?
+- [ ] Mutation hooks single-purpose (один хук = одно действие)?
+- [ ] i18n ключи colocated рядом с модулем?
+- [ ] Запущен `node scripts/i18n-unused-keys.mjs` для проверки неиспользуемых ключей?
+
+### 25. Переиспользование хуков для reorder и lazy loading
+
+**MUST: переиспользовать готовые хуки вместо создания собственных реализаций.**
+
+#### useReorder
+
+- **MUST:** использовать хук `useReorder` из `@/src/shared/hooks` для реализации перетаскивания элементов.
+- **MUST:** создавать специфичный хук для каждого типа сущности (например, `useProductReorder`, `usePromotionReorder`), который оборачивает `useReorder` с нужными типами и конфигурацией.
+- **MUST:** хук должен возвращать `{ reorder, loading }`, где `reorder` — функция для перестановки элементов, `loading` — состояние загрузки.
+
+**Эталон:** `src/modules/clubs/products/hooks/useProductReorder.ts`, `src/modules/clubs/promotions/hooks/usePromotionReorder.ts`
+
+#### useSelectLazyLoad
+
+- **MUST:** использовать хук `useSelectLazyLoad` из `@/src/shared/hooks` для lazy loading в Select компонентах (AntDesign Select с большим количеством опций).
+- **MUST:** использовать `useSelectLazyLoad` в модальных формах, где нужен поиск и подгрузка данных при скролле.
+- **MUST:** хук должен возвращать `{ items, loading, onPopupScroll, onSearch, searchValue }`.
+
+**Эталон:** `src/modules/clubs/promotions/hooks/usePromotionModal.tsx` (строки 74-146)
+
+### 26. handleReorder: структура по категориям vs плоская структура
+
+**MUST:** реализовывать `handleReorder` в зависимости от структуры данных.
+
+#### Структура по категориям (как в Products)
+
+Если элементы группируются по категориям, `handleReorder` должен принимать `categoryId`:
+
+```tsx
+const handleReorder = (categoryId: string, fromIndex: number, toIndex: number) => {
+  if (fromIndex === toIndex) return;
+
+  // Фильтруем элементы по категории
+  const categoryItems = useList.items.filter((item) => item.categoryId === categoryId);
+  const moved = categoryItems[fromIndex];
+  const target = categoryItems[toIndex];
+
+  if (!moved || !target || moved.id === target.id) return;
+
+  // Передаем отфильтрованный массив в reorder
+  reorder(categoryItems, fromIndex, toIndex);
+};
+```
+
+**Эталон:** `src/modules/clubs/products/Products.tsx` (строки 30-40)
+
+**Правила:**
+- **MUST:** фильтровать элементы по `categoryId` перед передачей в `reorder`.
+- **MUST:** использовать данные напрямую из `useList.items` (не локальный state).
+- **MUST NOT:** использовать локальный state для хранения списка элементов (Apollo cache — единственный источник истины).
+
+#### Плоская структура (как в ProductCategories и Promotions)
+
+Если элементы не группируются по категориям, `handleReorder` принимает только индексы:
+
+```tsx
+// Локальный state для синхронизации с серверными данными
+const [items, setItems] = React.useState(useList.items);
+
+const serverItems = React.useMemo(
+  () => useList.items,
+  [useList.items.map((item) => item.id).join(',')]
+);
+
+React.useEffect(() => {
+  setItems(serverItems);
+}, [serverItems]);
+
+const handleReorder = (fromIndex: number, toIndex: number) => {
+  // Сначала обновляем локальный state для мгновенного UI обновления
+  setItems((prev) => {
+    const next = [...prev];
+    const [moved] = next.splice(fromIndex, 1);
+
+    next.splice(toIndex, 0, moved);
+
+    return next;
+  });
+
+  // Затем вызываем reorder с текущим state (до обновления)
+  reorder(items, fromIndex, toIndex);
+};
+```
+
+**Эталон:** `src/modules/clubs/products-categories/ProductCategories.tsx` (строки 25-60), `src/modules/clubs/promotions/Promotions.tsx` (строки 37-46)
+
+**Правила:**
+- **MUST:** использовать локальный state для хранения списка элементов (для мгновенного UI обновления при reorder).
+- **MUST:** синхронизировать локальный state с серверными данными через `useMemo` и `useEffect`.
+- **MUST:** в `handleReorder` сначала обновлять локальный state, затем вызывать `reorder` с предыдущим state.
+- **MUST:** передавать элементы из локального state в view компонент.
+
+**Правила:**
+- **MUST:** использовать данные напрямую из `useList.items` (не локальный state).
+- **MUST NOT:** использовать локальный state для хранения списка элементов (Apollo cache — единственный источник истины).
+- **MUST:** передавать весь массив `useList.items` в `reorder`.
+
+**Общие правила:**
+
+Для структуры по категориям:
+- **MUST:** использовать данные напрямую из `useList.items` (не локальный state).
+- **MUST NOT:** использовать локальный state для хранения списка элементов.
+
+Для плоской структуры:
+- **MUST:** использовать локальный state для хранения списка элементов (для мгновенного UI обновления).
+- **MUST:** синхронизировать локальный state с серверными данными через `useMemo` и `useEffect`.
+
+Для обеих структур:
+- **MUST:** Apollo cache обновляется через `optimisticResponse` и `cache.writeFragment` в `useReorder`.
+- **MUST:** `reorder` автоматически обновляет Apollo cache.
+
+### 27. Валидация форм (единый паттерн)
+
+**MUST: использовать единый паттерн валидации для всех форм (эталон: `src/modules/organizations/club-form`).**
+
+#### Принципы валидации
+
+- **MUST:** кнопка "Сохранить/Далее" всегда доступна (не disabled из-за валидации), только из-за `loading`.
+- **MUST:** валидация происходит при нажатии на кнопку, а не через `disabled`.
+- **MUST:** при невалидных данных показываются ошибки, поля становятся `invalid` (через `status='error'` и `<FieldError>`).
+- **MUST NOT:** использовать проверки валидности в `disabled` кнопки (например, `disabled={!values.name.trim() || isSaving}`).
+
+#### Структура валидации
+
+**1. Чистая функция валидации в `utils/`:**
+
+- **MUST:** создать файл `utils/validate{Module}Form.ts` с чистой функцией валидации.
+- **MUST:** функция принимает `state` формы и `intl`, возвращает `{ ok: true }` или `{ ok: false, errors: {...} }`.
+- **MUST:** функция не имеет side-effects, легко тестируется.
+- **SHOULD:** типы ошибок валидации экспортировать для использования в хуке.
+
+**Эталон:** `src/modules/organizations/club-form/utils/validateBasicFields.ts`
+
+```ts
+export type {Module}FormValidationResult =
+  | { ok: true }
+  | { ok: false; errors: {Module}FormValidationErrors };
+
+export interface {Module}FormValidationErrors {
+  name?: string;
+  categoryId?: string;
+  price?: string;
+  // ... другие поля
+}
+
+export function validate{Module}Form(
+  state: {Module}FormState,
+  intl: ReturnType<typeof useIntl>
+): {Module}FormValidationResult {
+  const errors: {Module}FormValidationErrors = {};
+
+  if (!state.name.trim()) {
+    errors.name = intl.formatMessage({ id: '{module}.errors.nameRequired' });
+  }
+  if (!state.categoryId) {
+    errors.categoryId = intl.formatMessage({ id: '{module}.errors.categoryRequired' });
+  }
+  // ... другие проверки
+
+  return Object.keys(errors).length > 0
+    ? { ok: false, errors }
+    : { ok: true };
+}
+```
+
+**2. Хук формы с валидацией:**
+
+- **MUST:** добавить `errors` в `FormState` (хранить в state формы).
+- **MUST:** добавить метод `validate()` в возвращаемый объект хука.
+- **MUST:** при изменении поля через `setField` автоматически очищать ошибку этого поля.
+- **MUST:** метод `validate()` вызывает функцию из `utils`, устанавливает `errors` в state, возвращает результат.
+
+**Эталон:** `src/modules/organizations/club-form/hooks/useBasicFieldsForm.ts`
+
+```ts
+export type {Module}FormState = {
+  // ... поля формы
+  errors: {Module}FormValidationErrors; // Добавить errors
+};
+
+const [form, setForm] = React.useState<{Module}FormState>({
+  ...INITIAL_FORM_STATE,
+  errors: {},
+});
+
+// При setField очищать ошибку поля
+const setField =
+  <K extends keyof {Module}FormState>(key: K) =>
+  (value: {Module}FormState[K]) =>
+    setForm((prev) => ({
+      ...prev,
+      [key]: value,
+      // Автоматически очищаем ошибку при изменении поля
+      errors: key in prev.errors ? { ...prev.errors, [key]: undefined } : prev.errors,
+    }));
+
+const validate = React.useCallback(() => {
+  const result = validate{Module}Form(form, intl);
+  if (result.ok === false) {
+    setForm((prev) => ({ ...prev, errors: result.errors }));
+  }
+  return result;
+}, [form, intl]);
+
+return {
+  values: form, // Без errors
+  errors: form.errors, // Отдельно
+  handlers: {
+    setField,
+    open,
+    close,
+    save,
+  },
+  validate, // Добавить validate
+  meta: {
+    open: isOpen,
+    mode,
+    readOnly,
+    loading,
+  },
+};
+```
+
+**3. View компонент:**
+
+- **MUST:** кнопка не disabled из-за валидации: `disabled={props.isSaving}` (только loading).
+- **MUST:** в `handleSave` вызывать `validate()` перед сохранением.
+- **MUST:** показывать ошибки в полях через `status={errors.fieldName ? 'error' : undefined}` и `<FieldError>{errors.fieldName}</FieldError>`.
+
+**Эталон:** `src/modules/organizations/club-form/views/ClubDataFormView.tsx`
+
+```tsx
+// В view компоненте
+const handleSave = () => {
+  if (props.readOnly) return;
+  
+  const result = props.validate(); // Валидация при нажатии
+  if (!result.ok) {
+    return; // Показываем ошибки, не сохраняем
+  }
+  
+  void props.handlers.onSave();
+};
+
+// Кнопка
+<Button
+  onClick={handleSave}
+  disabled={props.isSaving} // ✅ Только loading
+>
+
+// Поля с ошибками
+<Input
+  value={props.values.name}
+  onChange={(e) => props.handlers.setField('name')(e.target.value)}
+  status={props.errors.name ? 'error' : undefined}
+/>
+{props.errors.name && <FieldError>{props.errors.name}</FieldError>}
+```
+
+#### Антипаттерны (избегать)
+
+- **MUST NOT:** `disabled={!values.name.trim() || isSaving}` — валидация не должна блокировать кнопку.
+- **MUST NOT:** валидация в `handleSave` без установки `errors` в state — ошибки не отобразятся.
+- **MUST NOT:** хранить `errors` отдельно от `form` state — усложняет синхронизацию.
+- **MUST NOT:** валидация в `utils` с side-effects — функция должна быть чистой.
+
+#### Преимущества паттерна
+
+- ✅ Кнопка всегда доступна — пользователь может нажать и увидеть ошибки.
+- ✅ Валидация в `utils` — чистая функция, легко тестировать.
+- ✅ Автоматическая очистка ошибок — при изменении поля ошибка исчезает.
+- ✅ Единый паттерн — все формы работают одинаково.
+- ✅ Типобезопасность — TypeScript проверяет соответствие полей и ошибок.
+
+**Эталон для изучения:** `src/modules/organizations/club-form/*`

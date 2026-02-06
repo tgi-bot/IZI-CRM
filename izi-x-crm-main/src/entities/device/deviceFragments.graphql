@@ -1,0 +1,7 @@
+fragment DeviceListItem on Device {
+  id
+  name
+  type
+  zoneId
+}
+

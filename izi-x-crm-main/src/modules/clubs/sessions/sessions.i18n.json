@@ -1,0 +1,248 @@
+{
+  "en": {
+    "sessions": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "dateFromPlaceholder": "From",
+        "dateToPlaceholder": "To",
+        "clientPlaceholder": "Client",
+        "devicePlaceholder": "Device"
+      },
+      "table": {
+        "columns": {
+          "scheduledStartAt": "Start date",
+          "client": "Client",
+          "devices": "Devices",
+          "tariffs": "Tariffs",
+          "duration": "Duration",
+          "status": "Status"
+        },
+        "emptyTitle": "No sessions",
+        "emptyDescription": "Sessions will appear here after creation",
+        "emptyDescriptionWithFilters": "No sessions found matching the selected criteria",
+        "guest": "Guest"
+      },
+      "view": {
+        "endedAt": "End date",
+        "createdAt": "Created"
+      },
+      "actions": {
+        "showMore": "+{count} show more",
+        "hide": "Hide"
+      },
+      "entity": {
+        "actions": {
+          "start": {
+            "title": "Start",
+            "success": "Session started",
+            "error": "Failed to start session"
+          },
+          "end": {
+            "title": "End",
+            "confirmTitle": "End Session",
+            "confirmDescription": "Are you sure you want to end this session? This action cannot be undone.",
+            "success": "Session ended",
+            "error": "Failed to end session"
+          },
+          "extend": {
+            "title": "Extend session",
+            "description": "Add a purchased tariff to the session",
+            "submit": "Extend",
+            "success": "Session extended",
+            "error": "Failed to extend session",
+            "fields": {
+              "playerTariff": "Purchased tariff",
+              "playerTariffPlaceholder": "Select tariff",
+              "from": "From",
+              "to": "To"
+            }
+          },
+          "switch": {
+            "title": "Switch device",
+            "description": "Move active session to another device",
+            "submit": "Switch",
+            "success": "Session switched",
+            "error": "Failed to switch session",
+            "fields": {
+              "newDevice": "New device",
+              "newDevicePlaceholder": "Select device"
+            }
+          },
+          "errors": {
+            "noSessionContext": "Failed to resolve session",
+            "playerTariffRequired": "Select a tariff",
+            "fromRequired": "Select start time",
+            "fromTooEarly": "Start time cannot be earlier than current tariff end",
+            "toRequired": "Select end time",
+            "toBeforeFrom": "End time must be after start time",
+            "deviceRequired": "Select a new device"
+          }
+        }
+      }
+    }
+  },
+  "ar": {
+    "sessions": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "dateFromPlaceholder": "من",
+        "dateToPlaceholder": "إلى",
+        "clientPlaceholder": "العميل",
+        "devicePlaceholder": "الجهاز"
+      },
+      "table": {
+        "columns": {
+          "scheduledStartAt": "تاريخ البدء",
+          "client": "العميل",
+          "devices": "الأجهزة",
+          "tariffs": "التعريفات",
+          "duration": "المدة",
+          "status": "الحالة"
+        },
+        "emptyTitle": "لا توجد جلسات",
+        "emptyDescription": "ستظهر الجلسات هنا بعد الإنشاء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على جلسات مطابقة للمعايير المحددة",
+        "guest": "ضيف"
+      },
+      "view": {
+        "endedAt": "تاريخ الانتهاء",
+        "createdAt": "تم الإنشاء"
+      },
+      "actions": {
+        "showMore": "+{count} عرض المزيد",
+        "hide": "إخفاء"
+      },
+      "entity": {
+        "actions": {
+          "start": {
+            "title": "بدء",
+            "success": "تم بدء الجلسة",
+            "error": "فشل بدء الجلسة"
+          },
+          "end": {
+            "title": "إنهاء",
+            "confirmTitle": "إنهاء الجلسة",
+            "confirmDescription": "هل أنت متأكد أنك تريد إنهاء هذه الجلسة؟ لا يمكن التراجع عن هذا الإجراء.",
+            "success": "تم إنهاء الجلسة",
+            "error": "فشل إنهاء الجلسة"
+          },
+          "extend": {
+            "title": "تمديد الجلسة",
+            "description": "إضافة تعريفة مشتراة إلى الجلسة",
+            "submit": "تمديد",
+            "success": "تم تمديد الجلسة",
+            "error": "فشل تمديد الجلسة",
+            "fields": {
+              "playerTariff": "التعريفة المشتراة",
+              "playerTariffPlaceholder": "اختر التعريفة",
+              "from": "من",
+              "to": "إلى"
+            }
+          },
+          "switch": {
+            "title": "تبديل الجهاز",
+            "description": "نقل الجلسة النشطة إلى جهاز آخر",
+            "submit": "تبديل",
+            "success": "تم تبديل الجلسة",
+            "error": "فشل تبديل الجلسة",
+            "fields": {
+              "newDevice": "الجهاز الجديد",
+              "newDevicePlaceholder": "اختر الجهاز"
+            }
+          },
+          "errors": {
+            "noSessionContext": "تعذر تحديد الجلسة",
+            "playerTariffRequired": "اختر تعريفة",
+            "fromRequired": "اختر وقت البدء",
+            "fromTooEarly": "لا يمكن أن يكون وقت البدء قبل نهاية التعريفة الحالية",
+            "toRequired": "اختر وقت الانتهاء",
+            "toBeforeFrom": "يجب أن يكون وقت الانتهاء بعد وقت البدء",
+            "deviceRequired": "اختر جهازًا جديدًا"
+          }
+        }
+      }
+    }
+  },
+  "ru": {
+    "sessions": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "dateFromPlaceholder": "От",
+        "dateToPlaceholder": "До",
+        "clientPlaceholder": "Клиент",
+        "devicePlaceholder": "Девайс"
+      },
+      "table": {
+        "columns": {
+          "scheduledStartAt": "Дата начала",
+          "client": "Клиент",
+          "devices": "Девайсы",
+          "tariffs": "Тарифы",
+          "duration": "Длительность",
+          "status": "Статус"
+        },
+        "emptyTitle": "Сессии не найдены",
+        "emptyDescription": "Сессии появятся здесь после создания",
+        "emptyDescriptionWithFilters": "Сессий по выбранным критериям не найдено",
+        "guest": "Гость"
+      },
+      "view": {
+        "endedAt": "Дата окончания",
+        "createdAt": "Создано"
+      },
+      "actions": {
+        "showMore": "+{count} показать еще",
+        "hide": "Скрыть"
+      },
+      "entity": {
+        "actions": {
+          "start": {
+            "title": "Старт",
+            "success": "Сессия запущена",
+            "error": "Не удалось запустить сессию"
+          },
+          "end": {
+            "title": "Завершить",
+            "confirmTitle": "Завершить сессию",
+            "confirmDescription": "Вы уверены, что хотите завершить эту сессию? Это действие нельзя отменить.",
+            "success": "Сессия завершена",
+            "error": "Не удалось завершить сессию"
+          },
+          "extend": {
+            "title": "Продлить сессию",
+            "description": "Добавить к сессии новый купленный тариф",
+            "submit": "Продлить",
+            "success": "Сессия продлена",
+            "error": "Не удалось продлить сессию",
+            "fields": {
+              "playerTariff": "Купленный тариф",
+              "playerTariffPlaceholder": "Выберите тариф",
+              "from": "Начало",
+              "to": "Окончание"
+            }
+          },
+          "switch": {
+            "title": "Пересадить на другой ПК",
+            "description": "Перенести активную сессию на другой девайс",
+            "submit": "Пересадить",
+            "success": "Сессия пересажена",
+            "error": "Не удалось пересадить сессию",
+            "fields": {
+              "newDevice": "Новый ПК",
+              "newDevicePlaceholder": "Выберите ПК"
+            }
+          },
+          "errors": {
+            "noSessionContext": "Не удалось определить сессию",
+            "playerTariffRequired": "Выберите тариф",
+            "fromRequired": "Укажите время начала",
+            "fromTooEarly": "Время начала не может быть раньше окончания текущего тарифа",
+            "toRequired": "Укажите время окончания",
+            "toBeforeFrom": "Окончание должно быть позже начала",
+            "deviceRequired": "Выберите новый ПК"
+          }
+        }
+      }
+    }
+  }
+}

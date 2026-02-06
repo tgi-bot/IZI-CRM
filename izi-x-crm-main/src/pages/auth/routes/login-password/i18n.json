@@ -1,0 +1,32 @@
+{
+  "en": {
+    "password": {
+      "title": "ENTER PASSWORD",
+      "subtitle": "IZI-X",
+      "password": "Password",
+      "signIn": "Sign In",
+      "getOtp": "Get one-time password",
+      "back": "Back"
+    }
+  },
+  "ru": {
+    "password": {
+      "title": "ВВЕДИТЕ ПАРОЛЬ",
+      "subtitle": "IZI-X",
+      "password": "Пароль",
+      "signIn": "Войти",
+      "getOtp": "Получить одноразовый пароль",
+      "back": "Назад"
+    }
+  },
+  "ar": {
+    "password": {
+      "title": "أدخل كلمة المرور",
+      "subtitle": "IZI-X",
+      "password": "كلمة المرور",
+      "signIn": "تسجيل الدخول",
+      "getOtp": "الحصول على كلمة مرور لمرة واحدة",
+      "back": "رجوع"
+    }
+  }
+}

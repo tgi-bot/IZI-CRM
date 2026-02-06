@@ -1,0 +1,218 @@
+{
+  "en": {
+    "screensavers": {
+      "actions": {
+        "addRule": "Add screensaver"
+      },
+      "table": {
+        "columns": {
+          "name": "Name",
+          "targets": "Targets",
+          "schedule": "Schedule"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {No devices} one {# device} other {# devices}}",
+          "zones": "{count, plural, =0 {No zones} one {# zone} other {# zones}}"
+        },
+        "emptyTitle": "No screensavers yet",
+        "emptyDescription": "Create screensavers to get started"
+      },
+      "form": {
+        "createTitle": "New screensaver rule",
+        "editTitle": "Edit screensaver rule",
+        "createDescription": "Configure screensaver rule to display media on selected devices.",
+        "editDescription": "Update screensaver rule settings.",
+        "actions": {
+          "save": "Save",
+          "back": "Back"
+        },
+        "creativeAssets": "Creative assets",
+        "targeting": "Targeting",
+        "realTimePreview": "Real-time preview",
+        "configuration": "Configuration",
+        "fields": {
+          "name": "Name",
+          "namePlaceholder": "Enter rule name...",
+          "schedule": "Schedule",
+          "schedulePlaceholder": "Select schedule...",
+          "mediaDescription": "Upload images to display in the screensaver",
+          "mediaLimitHint": "Maximum {max} images",
+          "totalMediaUploaded": "{count, plural, =1 {# image uploaded} other {# images uploaded}}"
+        },
+        "targetingControls": {
+          "selectAll": "Select all",
+          "clearAll": "Clear",
+          "selectedCount": "Selected: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# PC} other {# PCs}}",
+          "noDevicesInZone": "No devices in zone"
+        },
+        "preview": {
+          "waitingForContent": "Waiting for content",
+          "simulation": "Screensaver simulation"
+        },
+        "errors": {
+          "nameRequired": "Rule name is required",
+          "scheduleRequired": "Schedule is required",
+          "targetsRequired": "At least one device or zone must be selected",
+          "mediaRequired": "At least one image must be uploaded"
+        }
+      },
+      "delete": {
+        "title": "Delete screensaver rule",
+        "description": "This will delete the screensaver rule \"{name}\". This action cannot be undone."
+      },
+      "rule": {
+        "create": {
+          "success": "Screensaver rule \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Screensaver rule \"{name}\" updated successfully"
+        }
+      }
+    }
+  },
+  "ru": {
+    "screensavers": {
+      "actions": {
+        "addRule": "Добавить скринсейвер"
+      },
+      "table": {
+        "columns": {
+          "name": "Название",
+          "targets": "Целевые объекты",
+          "schedule": "Расписание"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {0 устройств} one {# устройство} few {# устройства} many {# устройств} other {# устройства}}",
+          "zones": "{count, plural, =0 {0 зон} one {# зона} few {# зоны} many {# зон} other {# зоны}}"
+        },
+        "emptyTitle": "Скринсейверов пока нет",
+        "emptyDescription": "Создайте скринсейверов, чтобы начать"
+      },
+      "form": {
+        "createTitle": "Новое правило заставки",
+        "editTitle": "Редактировать правило заставки",
+        "createDescription": "Настройте правило заставки для отображения медиа на выбранных устройствах.",
+        "editDescription": "Обновите настройки правила заставки.",
+        "actions": {
+          "save": "Сохранить",
+          "back": "Назад"
+        },
+        "creativeAssets": "Креативные ассеты",
+        "targeting": "Таргетинг",
+        "realTimePreview": "Превью в реальном времени",
+        "configuration": "Конфигурация",
+        "fields": {
+          "name": "Название",
+          "namePlaceholder": "Введите название правила...",
+          "schedule": "Расписание",
+          "schedulePlaceholder": "Выберите расписание...",
+          "mediaDescription": "Загрузите изображения для отображения в заставке",
+          "mediaLimitHint": "Максимум {max} изображений",
+          "totalMediaUploaded": "{count, plural, =1 {Загружено # изображение} few {Загружено # изображения} many {Загружено # изображений} other {Загружено # изображения}}"
+        },
+        "targetingControls": {
+          "selectAll": "Выбрать все",
+          "clearAll": "Очистить",
+          "selectedCount": "Выбрано: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# ПК} few {# ПК} many {# ПК} other {# ПК}}",
+          "noDevicesInZone": "Нет устройств в зоне"
+        },
+        "preview": {
+          "waitingForContent": "Ожидание контента",
+          "simulation": "Симуляция заставки"
+        },
+        "errors": {
+          "nameRequired": "Название правила обязательно",
+          "scheduleRequired": "Расписание обязательно",
+          "targetsRequired": "Необходимо выбрать хотя бы одно устройство или зону",
+          "mediaRequired": "Необходимо загрузить хотя бы одно изображение"
+        }
+      },
+      "delete": {
+        "title": "Удалить правило заставки",
+        "description": "Это удалит правило заставки \"{name}\". Это действие нельзя отменить."
+      },
+      "rule": {
+        "create": {
+          "success": "Правило заставки \"{name}\" успешно создано"
+        },
+        "update": {
+          "success": "Правило заставки \"{name}\" успешно обновлено"
+        }
+      }
+    }
+  },
+  "ar": {
+    "screensavers": {
+      "actions": {
+        "addRule": "إضافة شاشة توقف"
+      },
+      "table": {
+        "columns": {
+          "name": "الاسم",
+          "targets": "الأهداف",
+          "schedule": "الجدول"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {لا أجهزة} one {# جهاز} two {# جهازان} few {# أجهزة} many {# جهاز} other {# جهاز}}",
+          "zones": "{count, plural, =0 {لا مناطق} one {# منطقة} two {# منطقتان} few {# مناطق} many {# منطقة} other {# منطقة}}"
+        },
+        "emptyTitle": "لا توجد شاشات توقف بعد",
+        "emptyDescription": "أنشئ شاشات توقف للبدء"
+      },
+      "form": {
+        "createTitle": "قاعدة شاشة توقف جديدة",
+        "editTitle": "تعديل قاعدة شاشة التوقف",
+        "createDescription": "قم بتكوين قاعدة شاشة التوقف لعرض الوسائط على الأجهزة المحددة.",
+        "editDescription": "تحديث إعدادات قاعدة شاشة التوقف.",
+        "actions": {
+          "save": "حفظ",
+          "back": "رجوع"
+        },
+        "creativeAssets": "الأصول الإبداعية",
+        "targeting": "استهداف",
+        "realTimePreview": "معاينة في الوقت الفعلي",
+        "configuration": "التكوين",
+        "fields": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم القاعدة...",
+          "schedule": "الجدول",
+          "schedulePlaceholder": "اختر الجدول...",
+          "mediaDescription": "قم بتحميل الصور لعرضها في شاشة التوقف",
+          "mediaLimitHint": "الحد الأقصى {max} صور",
+          "totalMediaUploaded": "{count, plural, =1 {تم تحميل # صورة} two {تم تحميل صورتان} few {تم تحميل # صور} many {تم تحميل # صورة} other {تم تحميل # صورة}}"
+        },
+        "targetingControls": {
+          "selectAll": "تحديد الكل",
+          "clearAll": "مسح",
+          "selectedCount": "المحدد: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# جهاز كمبيوتر} two {# جهازا كمبيوتر} few {# أجهزة كمبيوتر} many {# جهاز كمبيوتر} other {# جهاز كمبيوتر}}",
+          "noDevicesInZone": "لا توجد أجهزة في المنطقة"
+        },
+        "preview": {
+          "waitingForContent": "في انتظار المحتوى",
+          "simulation": "محاكاة شاشة التوقف"
+        },
+        "errors": {
+          "nameRequired": "اسم القاعدة مطلوب",
+          "scheduleRequired": "الجدول مطلوب",
+          "targetsRequired": "يجب تحديد جهاز واحد على الأقل أو منطقة",
+          "mediaRequired": "يجب تحميل صورة واحدة على الأقل"
+        }
+      },
+      "delete": {
+        "title": "حذف قاعدة شاشة التوقف",
+        "description": "سيؤدي هذا إلى حذف قاعدة شاشة التوقف \"{name}\". لا يمكن التراجع عن هذا الإجراء."
+      },
+      "rule": {
+        "create": {
+          "success": "تم إنشاء قاعدة شاشة التوقف \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث قاعدة شاشة التوقف \"{name}\" بنجاح"
+        }
+      }
+    }
+  }
+}

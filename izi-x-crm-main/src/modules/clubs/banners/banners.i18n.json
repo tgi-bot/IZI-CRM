@@ -1,0 +1,272 @@
+{
+  "en": {
+    "banners": {
+      "actions": {
+        "addRule": "Add banner"
+      },
+      "table": {
+        "columns": {
+          "name": "Name",
+          "targets": "Targets",
+          "schedule": "Schedule",
+          "rotation": "Rotation"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {No devices} one {# device} other {# devices}}",
+          "zones": "{count, plural, =0 {No zones} one {# zone} other {# zones}}"
+        },
+        "rotation": {
+          "seconds": "{seconds, plural, =1 {# second} other {# seconds}}"
+        },
+        "emptyTitle": "No banners yet",
+        "emptyDescription": "Create banners to get started"
+      },
+      "form": {
+        "createTitle": "New banner rule",
+        "editTitle": "Edit banner rule",
+        "createDescription": "Configure banner rule to display media on selected devices.",
+        "editDescription": "Update banner rule settings.",
+        "actions": {
+          "save": "Save",
+          "back": "Back"
+        },
+        "creativeAssets": "Creative assets",
+        "targeting": "Targeting",
+        "realTimePreview": "Real-time preview",
+        "configuration": "Configuration",
+        "slots": {
+          "freeMode": "Free mode: Sidebar sections",
+          "freeSlotTitle": "Section {index}",
+          "busyMode": "Busy mode: Top sidebar section",
+          "busySlotTitle": "Global slot"
+        },
+        "fields": {
+          "name": "Name",
+          "namePlaceholder": "Enter rule name...",
+          "schedule": "Schedule",
+          "schedulePlaceholder": "Select schedule...",
+          "mediaDescription": "Upload images to display in the widget",
+          "mediaRotationHint": "When uploading multiple assets, they will rotate at the interval specified in settings",
+          "mediaLimitHint": "Maximum {max} images per slot",
+          "totalMediaUploaded": "{count, plural, =1 {# image uploaded} other {# images uploaded}}",
+          "photosCount": "{count, plural, =1 {# photo} other {# photos}}",
+          "rotationSeconds": "Rotation time",
+          "rotationSecondsPlaceholder": "Enter rotation time in seconds..."
+        },
+        "targetingControls": {
+          "selectAll": "Select all",
+          "clearAll": "Clear",
+          "selectedCount": "Selected: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# PC} other {# PCs}}",
+          "noDevicesInZone": "No devices in zone"
+        },
+        "preview": {
+          "simulation": "Widget simulation",
+          "freeMode": "Free",
+          "busyMode": "Busy"
+        },
+        "errors": {
+          "nameRequired": "Rule name is required",
+          "scheduleRequired": "Schedule is required",
+          "targetsRequired": "At least one device or zone must be selected",
+          "slotsRequired": "At least one slot must contain media",
+          "rotationSecondsRequired": "Rotation time is required",
+          "rotationSecondsMin": "Rotation time must be at least 1 second",
+          "rotationSecondsMax": "Rotation time must not exceed 999999 seconds"
+        }
+      },
+      "delete": {
+        "title": "Delete banner rule",
+        "description": "This will delete the banner rule \"{name}\". This action cannot be undone."
+      },
+      "rule": {
+        "create": {
+          "success": "Banner rule \"{name}\" created successfully"
+        },
+        "update": {
+          "success": "Banner rule \"{name}\" updated successfully"
+        }
+      }
+    }
+  },
+  "ru": {
+    "banners": {
+      "actions": {
+        "addRule": "Добавить баннер"
+      },
+      "table": {
+        "columns": {
+          "name": "Название",
+          "targets": "Цели",
+          "schedule": "Расписание",
+          "rotation": "Ротация"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {Нет устройств} one {# устройство} few {# устройства} many {# устройств} other {# устройств}}",
+          "zones": "{count, plural, =0 {Нет зон} one {# зона} few {# зоны} many {# зон} other {# зон}}"
+        },
+        "rotation": {
+          "seconds": "{seconds, plural, =1 {# секунда} few {# секунды} many {# секунд} other {# секунд}}"
+        },
+        "emptyTitle": "Баннеров пока нет",
+        "emptyDescription": "Создайте баннеры, чтобы начать"
+      },
+      "form": {
+        "createTitle": "Новое правило баннера",
+        "editTitle": "Редактирование правила баннера",
+        "createDescription": "Настройте правило баннера для отображения медиа на выбранных устройствах.",
+        "editDescription": "Обновите настройки правила баннера.",
+        "actions": {
+          "save": "Сохранить",
+          "back": "Назад"
+        },
+        "creativeAssets": "Креативные ассеты",
+        "targeting": "Таргетинг",
+        "realTimePreview": "Превью в реальном времени",
+        "configuration": "Конфигурация",
+        "slots": {
+          "freeMode": "Свободный режим: Секции сайдбара",
+          "freeSlotTitle": "Секция {index}",
+          "busyMode": "Занятый режим: Верхняя секция сайдбара",
+          "busySlotTitle": "Глобальный слот"
+        },
+        "fields": {
+          "name": "Название",
+          "namePlaceholder": "Введите название правила...",
+          "schedule": "Расписание",
+          "schedulePlaceholder": "Выберите расписание...",
+          "mediaDescription": "Загрузите изображения для отображения в виджете",
+          "mediaRotationHint": "При загрузке нескольких ассетов, они будут ротироваться с интервалом, указанным в настройках",
+          "mediaLimitHint": "Максимум {max} изображений на слот",
+          "totalMediaUploaded": "{count, plural, =1 {# изображение загружено} few {# изображения загружено} many {# изображений загружено} other {# изображений загружено}}",
+          "photosCount": "{count, plural, =1 {# фото} few {# фото} many {# фото} other {# фото}}",
+          "rotationSeconds": "Время ротации",
+          "rotationSecondsPlaceholder": "Введите время ротации в секундах..."
+        },
+        "targetingControls": {
+          "selectAll": "Выбрать все",
+          "clearAll": "Очистить",
+          "selectedCount": "Выбрано: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# ПК} few {# ПК} many {# ПК} other {# ПК}}",
+          "noDevicesInZone": "Нет устройств в зоне"
+        },
+        "preview": {
+          "simulation": "Симуляция виджета",
+          "freeMode": "Свободен",
+          "busyMode": "Занят"
+        },
+        "errors": {
+          "nameRequired": "Название правила обязательно",
+          "scheduleRequired": "Расписание обязательно",
+          "targetsRequired": "Необходимо выбрать хотя бы одно устройство или зону",
+          "slotsRequired": "Хотя бы один слот должен содержать медиа",
+          "rotationSecondsRequired": "Время ротации обязательно",
+          "rotationSecondsMin": "Время ротации должно быть не менее 1 секунды",
+          "rotationSecondsMax": "Время ротации не должно превышать 999999 секунд"
+        }
+      },
+      "delete": {
+        "title": "Удалить правило баннера",
+        "description": "Это удалит правило баннера \"{name}\". Это действие нельзя отменить."
+      },
+      "rule": {
+        "create": {
+          "success": "Правило баннера \"{name}\" успешно создано"
+        },
+        "update": {
+          "success": "Правило баннера \"{name}\" успешно обновлено"
+        }
+      }
+    }
+  },
+  "ar": {
+    "banners": {
+      "actions": {
+        "addRule": "إضافة بانر"
+      },
+      "table": {
+        "columns": {
+          "name": "الاسم",
+          "targets": "الأهداف",
+          "schedule": "الجدول",
+          "rotation": "التدوير"
+        },
+        "targets": {
+          "devices": "{count, plural, =0 {لا توجد أجهزة} one {# جهاز} other {# أجهزة}}",
+          "zones": "{count, plural, =0 {لا توجد مناطق} one {# منطقة} other {# مناطق}}"
+        },
+        "rotation": {
+          "seconds": "{seconds, plural, =1 {# ثانية} other {# ثوانٍ}}"
+        },
+        "emptyTitle": "لا توجد لوحات إعلانية بعد",
+        "emptyDescription": "أنشئ لوحات إعلانية للبدء"
+      },
+      "form": {
+        "createTitle": "قاعدة بانر جديدة",
+        "editTitle": "تعديل قاعدة البانر",
+        "createDescription": "قم بتكوين قاعدة البانر لعرض الوسائط على الأجهزة المحددة.",
+        "editDescription": "قم بتحديث إعدادات قاعدة البانر.",
+        "actions": {
+          "save": "حفظ",
+          "back": "رجوع"
+        },
+        "creativeAssets": "الأصول الإبداعية",
+        "targeting": "استهداف",
+        "realTimePreview": "معاينة في الوقت الفعلي",
+        "configuration": "التكوين",
+        "slots": {
+          "freeMode": "الوضع الحر: أقسام الشريط الجانبي",
+          "freeSlotTitle": "القسم {index}",
+          "busyMode": "الوضع المشغول: القسم العلوي للشريط الجانبي",
+          "busySlotTitle": "الفتحة العامة"
+        },
+        "fields": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم القاعدة...",
+          "schedule": "الجدول",
+          "schedulePlaceholder": "حدد الجدول...",
+          "mediaDescription": "قم بتحميل الصور لعرضها في الودجت",
+          "mediaRotationHint": "عند تحميل عدة أصول، ستدور على الفاصل الزمني المحدد في الإعدادات",
+          "mediaLimitHint": "الحد الأقصى {max} صورة لكل فتحة",
+          "totalMediaUploaded": "{count, plural, =1 {# صورة تم تحميلها} other {# صور تم تحميلها}}",
+          "photosCount": "{count, plural, =1 {# صورة} other {# صور}}",
+          "rotationSeconds": "وقت التدوير",
+          "rotationSecondsPlaceholder": "أدخل وقت التدوير بالثواني..."
+        },
+        "targetingControls": {
+          "selectAll": "تحديد الكل",
+          "clearAll": "مسح",
+          "selectedCount": "المحدد: {selected} / {total}",
+          "devicesCount": "{count, plural, =1 {# جهاز كمبيوتر} other {# أجهزة كمبيوتر}}",
+          "noDevicesInZone": "لا توجد أجهزة في المنطقة"
+        },
+        "preview": {
+          "simulation": "محاكاة الودجت",
+          "freeMode": "حر",
+          "busyMode": "مشغول"
+        },
+        "errors": {
+          "nameRequired": "اسم القاعدة مطلوب",
+          "scheduleRequired": "الجدول مطلوب",
+          "targetsRequired": "يجب تحديد جهاز واحد على الأقل أو منطقة",
+          "slotsRequired": "يجب أن تحتوي فتحة واحدة على الأقل على وسائط",
+          "rotationSecondsRequired": "وقت التدوير مطلوب",
+          "rotationSecondsMin": "يجب أن يكون وقت التدوير ثانية واحدة على الأقل",
+          "rotationSecondsMax": "يجب ألا يتجاوز وقت التدوير 999999 ثانية"
+        }
+      },
+      "delete": {
+        "title": "حذف قاعدة البانر",
+        "description": "سيؤدي هذا إلى حذف قاعدة البانر \"{name}\". لا يمكن التراجع عن هذا الإجراء."
+      },
+      "rule": {
+        "create": {
+          "success": "تم إنشاء قاعدة البانر \"{name}\" بنجاح"
+        },
+        "update": {
+          "success": "تم تحديث قاعدة البانر \"{name}\" بنجاح"
+        }
+      }
+    }
+  }
+}

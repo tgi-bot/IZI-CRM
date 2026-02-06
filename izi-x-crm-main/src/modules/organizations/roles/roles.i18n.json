@@ -1,0 +1,371 @@
+{
+  "en": {
+    "modal": {
+      "createTitle": "New role",
+      "editTitle": "Edit role",
+      "viewTitle": "View role",
+      "editDescription": "Configure access permissions for the role within the organization",
+      "viewDescription": "View role permissions",
+      "descriptionFullAccess": "Full access to all organization permissions and clubs",
+      "fields": {
+        "name": "Role name",
+        "namePlaceholder": "Enter name...",
+        "fullAccess": "Full access",
+        "fullAccessHint": "Grant all permissions within organization and all clubs"
+      },
+      "permissions": {
+        "organization": "Organization permissions",
+        "organizationHint": "Select organization-level permissions",
+        "club": "Club permissions",
+        "clubHint": "Select club-level permissions"
+      },
+      "actions": {
+        "save": "Save"
+      }
+    },
+    "errors": {
+      "roleNameRequired": "Role name is required"
+    },
+    "permissions": {
+      "brokenState": {
+        "normalizationTitle": "Permissions will be normalized",
+        "normalizationHint": "On save, permissions will be aligned with selected access keys. Changes: club +{clubAdd}/-{clubRemove}, org +{orgAdd}/-{orgRemove}."
+      },
+      "org": {
+        "sections": {
+          "users": {
+            "title": "Users"
+          }
+        },
+        "items": {
+          "transactionTags": {
+            "title": "Transaction tags"
+          }
+        }
+      }
+    },
+    "actions": {
+      "addRole": "Add"
+    },
+    "confirm": {
+      "deleteRole": {
+        "title": "Delete role",
+        "description": "Are you sure you want to delete the role \"{name}\"? This action cannot be undone."
+      }
+    },
+    "role": {
+      "create": {
+        "success": "Role \"{name}\" created"
+      },
+      "update": {
+        "success": "Role \"{name}\" saved"
+      }
+    },
+    "roles": {
+      "accessKeys": {
+        "club": {
+          "groups": {
+            "operationsAndDevices": {
+              "title": "Club administration"
+            },
+            "financeOperations": {
+              "title": "Financial operations"
+            },
+            "finance": {
+              "title": "Club settings"
+            }
+          },
+          "items": {
+            "base": {
+              "hint": "Hall, orders, bar orders, clients & groups"
+            }
+          }
+        },
+        "org": {
+          "groups": {
+            "fullAccessRequired": {
+              "title": "Requires Full access",
+              "hint": "Enable the toggle above"
+            },
+            "generalSettings": {
+              "title": "General settings"
+            }
+          },
+          "items": {
+            "usersAndRolesFullAccessOnly": {
+              "label": "Users & roles management"
+            },
+            "clubCreateFullAccessOnly": {
+              "label": "Club creation"
+            }
+          }
+        }
+      },
+      "system": {
+        "ADMINISTRATOR": "Administrator",
+        "unnamed": "Unnamed"
+      }
+    },
+    "table": {
+      "columns": {
+        "role": "Role",
+        "type": "Type",
+        "fullAccess": "Full access",
+        "permissions": "Permissions",
+        "updatedAt": "Updated"
+      },
+      "badges": {
+        "system": "System",
+        "organization": "Org."
+      },
+      "emptyTitle": "No roles",
+      "emptyDescription": "Create your first role to get started"
+    }
+  },
+  "ru": {
+    "modal": {
+      "createTitle": "Новая роль",
+      "editTitle": "Редактировать роль",
+      "viewTitle": "Просмотр роли",
+      "editDescription": "Настройте права доступа для роли в организации",
+      "viewDescription": "Просмотр прав роли",
+      "descriptionFullAccess": "Полный доступ ко всем разрешениям организации и клубов",
+      "fields": {
+        "name": "Название роли",
+        "namePlaceholder": "Введите название...",
+        "fullAccess": "Полный доступ",
+        "fullAccessHint": "Дать все разрешения в организации и всех клубах"
+      },
+      "permissions": {
+        "organization": "Разрешения организации",
+        "organizationHint": "Выберите разрешения уровня организации",
+        "club": "Разрешения клуба",
+        "clubHint": "Выберите разрешения уровня клуба"
+      },
+      "actions": {
+        "save": "Сохранить"
+      }
+    },
+    "errors": {
+      "roleNameRequired": "Название роли обязательно"
+    },
+    "permissions": {
+      "brokenState": {
+        "normalizationTitle": "Права будут нормализованы",
+        "normalizationHint": "При сохранении права будут приведены к выбранным ключам доступа. Изменения: клуб +{clubAdd}/-{clubRemove}, орг +{orgAdd}/-{orgRemove}."
+      },
+      "org": {
+        "sections": {
+          "users": {
+            "title": "Пользователи"
+          }
+        },
+        "items": {
+          "transactionTags": {
+            "title": "Теги транзакций"
+          }
+        }
+      }
+    },
+    "actions": {
+      "addRole": "Добавить"
+    },
+    "confirm": {
+      "deleteRole": {
+        "title": "Удалить роль",
+        "description": "Вы уверены, что хотите удалить роль «{name}»? Это действие нельзя отменить."
+      }
+    },
+    "role": {
+      "create": {
+        "success": "Роль «{name}» создана"
+      },
+      "update": {
+        "success": "Роль «{name}» сохранена"
+      }
+    },
+    "roles": {
+      "accessKeys": {
+        "club": {
+          "groups": {
+            "operationsAndDevices": {
+              "title": "Администрирование клуба"
+            },
+            "financeOperations": {
+              "title": "Финансовые операции"
+            },
+            "finance": {
+              "title": "Настройки клуба"
+            }
+          },
+          "items": {
+            "base": {
+              "hint": "Зал, заказы, бар, клиенты и группы"
+            }
+          }
+        },
+        "org": {
+          "groups": {
+            "fullAccessRequired": {
+              "title": "Требует полного доступа",
+              "hint": "Включите переключатель сверху"
+            },
+            "generalSettings": {
+              "title": "Общие настройки"
+            }
+          },
+          "items": {
+            "usersAndRolesFullAccessOnly": {
+              "label": "Управление пользователями и ролями"
+            },
+            "clubCreateFullAccessOnly": {
+              "label": "Создание клубов"
+            }
+          }
+        }
+      },
+      "system": {
+        "ADMINISTRATOR": "Администратор",
+        "unnamed": "Без названия"
+      }
+    },
+    "table": {
+      "columns": {
+        "role": "Роль",
+        "type": "Тип",
+        "fullAccess": "Полный доступ",
+        "permissions": "Разрешения",
+        "updatedAt": "Обновлено"
+      },
+      "badges": {
+        "system": "Системная",
+        "organization": "Орг."
+      },
+      "emptyTitle": "Нет ролей",
+      "emptyDescription": "Добавьте первую роль для начала работы"
+    }
+  },
+  "ar": {
+    "modal": {
+      "createTitle": "دور جديد",
+      "editTitle": "تعديل الدور",
+      "viewTitle": "عرض الدور",
+      "editDescription": "قم بإعداد صلاحيات الوصول للدور داخل المنظمة",
+      "viewDescription": "عرض صلاحيات الدور",
+      "descriptionFullAccess": "صلاحيات كاملة لجميع صلاحيات المنظمة والأندية",
+      "fields": {
+        "name": "اسم الدور",
+        "namePlaceholder": "أدخل الاسم...",
+        "fullAccess": "صلاحيات كاملة",
+        "fullAccessHint": "منح جميع الصلاحيات داخل المنظمة وجميع الأندية"
+      },
+      "permissions": {
+        "organization": "صلاحيات المنظمة",
+        "organizationHint": "اختر صلاحيات مستوى المنظمة",
+        "club": "صلاحيات النادي",
+        "clubHint": "اختر صلاحيات مستوى النادي"
+      },
+      "actions": {
+        "save": "حفظ"
+      }
+    },
+    "errors": {
+      "roleNameRequired": "اسم الدور مطلوب"
+    },
+    "permissions": {
+      "brokenState": {
+        "normalizationTitle": "Permissions will be normalized",
+        "normalizationHint": "On save, permissions will be aligned with selected access keys. Changes: club +{clubAdd}/-{clubRemove}, org +{orgAdd}/-{orgRemove}."
+      },
+      "org": {
+        "sections": {
+          "users": {
+            "title": "المستخدمون"
+          }
+        },
+        "items": {
+          "transactionTags": {
+            "title": "وسوم المعاملات"
+          }
+        }
+      }
+    },
+    "actions": {
+      "addRole": "إضافة"
+    },
+    "confirm": {
+      "deleteRole": {
+        "title": "حذف الدور",
+        "description": "هل أنت متأكد أنك تريد حذف الدور \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء."
+      }
+    },
+    "role": {
+      "create": {
+        "success": "تم إنشاء الدور \"{name}\""
+      },
+      "update": {
+        "success": "تم حفظ الدور \"{name}\""
+      }
+    },
+    "roles": {
+      "accessKeys": {
+        "club": {
+          "groups": {
+            "operationsAndDevices": {
+              "title": "إدارة النادي"
+            },
+            "financeOperations": {
+              "title": "العمليات المالية"
+            },
+            "finance": {
+              "title": "إعدادات النادي"
+            }
+          },
+          "items": {
+            "base": {
+              "hint": "الصالة، الطلبات، طلبات البار، العملاء والمجموعات"
+            }
+          }
+        },
+        "org": {
+          "groups": {
+            "fullAccessRequired": {
+              "title": "يتطلب صلاحيات كاملة",
+              "hint": "فعّل المفتاح أعلاه"
+            },
+            "generalSettings": {
+              "title": "الإعدادات العامة"
+            }
+          },
+          "items": {
+            "usersAndRolesFullAccessOnly": {
+              "label": "إدارة المستخدمين والأدوار"
+            },
+            "clubCreateFullAccessOnly": {
+              "label": "إنشاء الأندية"
+            }
+          }
+        }
+      },
+      "system": {
+        "ADMINISTRATOR": "مدير",
+        "unnamed": "بدون اسم"
+      }
+    },
+    "table": {
+      "columns": {
+        "role": "الدور",
+        "type": "النوع",
+        "fullAccess": "صلاحيات كاملة",
+        "permissions": "الصلاحيات",
+        "updatedAt": "آخر تحديث"
+      },
+      "badges": {
+        "system": "نظامي",
+        "organization": "منظمة"
+      },
+      "emptyTitle": "لا توجد أدوار",
+      "emptyDescription": "أنشئ أول دور للبدء"
+    }
+  }
+}

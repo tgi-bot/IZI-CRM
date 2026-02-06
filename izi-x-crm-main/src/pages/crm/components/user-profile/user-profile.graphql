@@ -1,0 +1,14 @@
+mutation UpdateUserProfile($input: UpdateUserProfileInput!) {
+  updateUserProfile(input: $input) {
+    user {
+      id
+      email
+      name
+    }
+  }
+}
+
+
+
+
+

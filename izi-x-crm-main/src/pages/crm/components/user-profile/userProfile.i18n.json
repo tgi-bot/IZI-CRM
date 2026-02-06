@@ -1,0 +1,101 @@
+{
+  "en": {
+    "userMenu": {
+      "ariaLabel": "User menu",
+      "profile": "Profile",
+      "support": "Support",
+      "logout": "Logout",
+      "defaultUserName": "User"
+    },
+    "profileEdit": {
+      "title": "Personal Profile",
+      "subtitle": "Account Management",
+      "email": {
+        "label": "Email"
+      },
+      "name": {
+        "label": "Display Name",
+        "placeholder": "Enter your name"
+      },
+      "password": {
+        "label": "New Password",
+        "placeholder": "Leave empty to keep current password",
+        "errors": {
+          "minLength": "Password must be at least 8 characters long",
+          "maxLength": "Password must be no more than 72 characters long",
+          "required": "Password is required"
+        }
+      },
+      "save": "Save Changes",
+      "update": {
+        "success": "Profile updated successfully"
+      }
+    }
+  },
+  "ru": {
+    "userMenu": {
+      "ariaLabel": "Меню пользователя",
+      "profile": "Профиль",
+      "support": "Поддержка",
+      "logout": "Выйти",
+      "defaultUserName": "Пользователь"
+    },
+    "profileEdit": {
+      "title": "Личный профиль",
+      "subtitle": "Управление аккаунтом",
+      "email": {
+        "label": "Электронная почта"
+      },
+      "name": {
+        "label": "Отображаемое имя",
+        "placeholder": "Введите ваше имя"
+      },
+      "password": {
+        "label": "Новый пароль",
+        "placeholder": "Оставьте пустым, чтобы не менять",
+        "errors": {
+          "minLength": "Пароль должен содержать не менее 8 символов",
+          "maxLength": "Пароль должен содержать не более 72 символов",
+          "required": "Пароль обязателен"
+        }
+      },
+      "save": "Сохранить изменения",
+      "update": {
+        "success": "Профиль успешно обновлен"
+      }
+    }
+  },
+  "ar": {
+    "userMenu": {
+      "ariaLabel": "قائمة المستخدم",
+      "profile": "الملف الشخصي",
+      "support": "الدعم",
+      "logout": "تسجيل الخروج",
+      "defaultUserName": "مستخدم"
+    },
+    "profileEdit": {
+      "title": "الملف الشخصي",
+      "subtitle": "إدارة الحساب",
+      "email": {
+        "label": "البريد الإلكتروني"
+      },
+      "name": {
+        "label": "اسم العرض",
+        "placeholder": "أدخل اسمك"
+      },
+      "password": {
+        "label": "كلمة مرور جديدة",
+        "placeholder": "اتركه فارغاً للاحتفاظ بكلمة المرور الحالية",
+        "errors": {
+          "minLength": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل",
+          "maxLength": "يجب ألا تزيد كلمة المرور عن 72 حرفًا",
+          "required": "كلمة المرور مطلوبة"
+        }
+      },
+      "save": "حفظ التغييرات",
+      "update": {
+        "success": "تم تحديث الملف الشخصي بنجاح"
+      }
+    }
+  }
+}

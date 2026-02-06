@@ -1,0 +1,215 @@
+{
+  "en": {
+    "warehouse": {
+      "products": {
+        "empty": {
+          "title": "No active products",
+          "description": "To perform warehouse operations, you need to have active products. Add products in the \"Products\" section."
+        },
+        "search": {
+          "placeholder": "Search products (min 2 characters)..."
+        },
+        "filters": {
+          "categories": "All categories"
+        },
+        "category": {
+          "uncategorized": "Uncategorized"
+        },
+        "stock": {
+          "label": "In stock:"
+        },
+        "pagination": {
+          "total": "{from}-{to} of {total} products"
+        }
+      },
+      "operation": {
+        "reason": {
+          "label": "Reason/Comment (required)",
+          "placeholder": "Specify the reason for the warehouse operation..."
+        }
+      },
+      "receipt": {
+        "actions": {
+          "submit": "Confirm receipt"
+        },
+        "errors": {
+          "reasonRequired": "Please add a comment to the operation.",
+          "noItems": "Select at least one product with quantity greater than zero.",
+          "unknown": "An unknown error occurred. Please try again."
+        },
+        "success": {
+          "created": "Receipt completed successfully"
+        }
+      },
+      "writeoff": {
+        "actions": {
+          "submit": "Confirm write-off"
+        },
+        "errors": {
+          "reasonRequired": "Please add a comment to the operation.",
+          "noItems": "Select at least one product with quantity greater than zero.",
+          "insufficientStock": "Insufficient stock for product \"{productName}\". Available: {stock}",
+          "unknown": "An unknown error occurred. Please try again."
+        },
+        "success": {
+          "created": "Write-off completed successfully"
+        }
+      },
+      "inventory": {
+        "actions": {
+          "submit": "Confirm inventory"
+        },
+        "errors": {
+          "reasonRequired": "Please add a comment to the operation.",
+          "allItemsRequired": "Quantity input is required for all products. Not specified for: \"{productName}\"",
+          "unknown": "An unknown error occurred. Please try again."
+        },
+        "success": {
+          "created": "Inventory completed successfully"
+        }
+      }
+    }
+  },
+  "ru": {
+    "warehouse": {
+      "products": {
+        "empty": {
+          "title": "Нет активных товаров",
+          "description": "Для выполнения складских операций необходимо иметь активные товары. Добавьте товары в разделе «Товары»."
+        },
+        "search": {
+          "placeholder": "Поиск товаров (мин. 2 символа)..."
+        },
+        "filters": {
+          "categories": "Все категории"
+        },
+        "category": {
+          "uncategorized": "Без категории"
+        },
+        "stock": {
+          "label": "В наличии:"
+        },
+        "pagination": {
+          "total": "{from}-{to} из {total} товаров"
+        }
+      },
+      "operation": {
+        "reason": {
+          "label": "Причина/Комментарий (обязательно)",
+          "placeholder": "Укажите причину складской операции..."
+        }
+      },
+      "receipt": {
+        "actions": {
+          "submit": "Подтвердить приемку"
+        },
+        "errors": {
+          "reasonRequired": "Пожалуйста, добавьте комментарий к операции.",
+          "noItems": "Выберите хотя бы один товар с количеством больше нуля.",
+          "unknown": "Произошла неизвестная ошибка. Попробуйте еще раз."
+        },
+        "success": {
+          "created": "Приемка успешно выполнена"
+        }
+      },
+      "writeoff": {
+        "actions": {
+          "submit": "Подтвердить списание"
+        },
+        "errors": {
+          "reasonRequired": "Пожалуйста, добавьте комментарий к операции.",
+          "noItems": "Выберите хотя бы один товар с количеством больше нуля.",
+          "insufficientStock": "Недостаточно остатка для товара \"{productName}\". Доступно: {stock}",
+          "unknown": "Произошла неизвестная ошибка. Попробуйте еще раз."
+        },
+        "success": {
+          "created": "Списание успешно выполнено"
+        }
+      },
+      "inventory": {
+        "actions": {
+          "submit": "Подтвердить инвентаризацию"
+        },
+        "errors": {
+          "reasonRequired": "Пожалуйста, добавьте комментарий к операции.",
+          "allItemsRequired": "Требуется ввод количества для всех товаров. Не указано для: \"{productName}\"",
+          "unknown": "Произошла неизвестная ошибка. Попробуйте еще раз."
+        },
+        "success": {
+          "created": "Инвентаризация успешно выполнена"
+        }
+      }
+    }
+  },
+  "ar": {
+    "warehouse": {
+      "products": {
+        "empty": {
+          "title": "لا توجد منتجات نشطة",
+          "description": "لتنفيذ عمليات المستودع، يجب أن يكون لديك منتجات نشطة. أضف المنتجات في قسم \"المنتجات\"."
+        },
+        "search": {
+          "placeholder": "البحث عن المنتجات (الحد الأدنى حرفان)..."
+        },
+        "filters": {
+          "categories": "جميع الفئات"
+        },
+        "category": {
+          "uncategorized": "غير مصنف"
+        },
+        "stock": {
+          "label": "في المخزون:"
+        },
+        "pagination": {
+          "total": "{from}-{to} من {total} منتج"
+        }
+      },
+      "operation": {
+        "reason": {
+          "label": "السبب/التعليق (مطلوب)",
+          "placeholder": "حدد سبب عملية المستودع..."
+        }
+      },
+      "receipt": {
+        "actions": {
+          "submit": "تأكيد الاستلام"
+        },
+        "errors": {
+          "reasonRequired": "يرجى إضافة تعليق للعملية.",
+          "noItems": "اختر منتجًا واحدًا على الأقل بكمية أكبر من الصفر.",
+          "unknown": "حدث خطأ غير معروف. يرجى المحاولة مرة أخرى."
+        },
+        "success": {
+          "created": "تم الاستلام بنجاح"
+        }
+      },
+      "writeoff": {
+        "actions": {
+          "submit": "تأكيد الشطب"
+        },
+        "errors": {
+          "reasonRequired": "يرجى إضافة تعليق للعملية.",
+          "noItems": "اختر منتجًا واحدًا على الأقل بكمية أكبر من الصفر.",
+          "insufficientStock": "المخزون غير كافٍ للمنتج \"{productName}\". المتاح: {stock}",
+          "unknown": "حدث خطأ غير معروف. يرجى المحاولة مرة أخرى."
+        },
+        "success": {
+          "created": "تم الشطب بنجاح"
+        }
+      },
+      "inventory": {
+        "actions": {
+          "submit": "تأكيد الجرد"
+        },
+        "errors": {
+          "reasonRequired": "يرجى إضافة تعليق للعملية.",
+          "allItemsRequired": "مطلوب إدخال الكمية لجميع المنتجات. غير محدد لـ: \"{productName}\"",
+          "unknown": "حدث خطأ غير معروف. يرجى المحاولة مرة أخرى."
+        },
+        "success": {
+          "created": "تم الجرد بنجاح"
+        }
+      }
+    }
+  }
+}

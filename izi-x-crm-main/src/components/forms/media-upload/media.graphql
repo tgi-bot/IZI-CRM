@@ -1,0 +1,21 @@
+mutation ConfirmUpload($uploadId: ID!) {
+  confirmUpload(uploadId: $uploadId) {
+    id
+    url
+    type
+    width
+    height
+  }
+}
+
+mutation CreateImageUpload($type: MediaType!) {
+  createImageUpload(type: $type) {
+    uploadId
+    uploadUrl
+    method
+    expiresAt
+    maxSizeBytes
+    allowedMimeTypes
+  }
+}
+

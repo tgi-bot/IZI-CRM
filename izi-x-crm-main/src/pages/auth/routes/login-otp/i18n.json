@@ -1,0 +1,32 @@
+{
+  "en": {
+    "otp": {
+      "title": "VERIFICATION",
+      "subtitle": "Verify Your Account",
+      "description": "We sent a 6-digit code to your email",
+      "resend": "Resend code",
+      "resendWithTimer": "Resend code: {timer}",
+      "back": "Back"
+    }
+  },
+  "ru": {
+    "otp": {
+      "title": "ПОДТВЕРЖДЕНИЕ",
+      "subtitle": "Подтвердите свой аккаунт",
+      "description": "Мы отправили 6-значный код на ваш email",
+      "resend": "Отправить код повторно",
+      "resendWithTimer": "Отправить код повторно: {timer}",
+      "back": "Назад"
+    }
+  },
+  "ar": {
+    "otp": {
+      "title": "التحقق",
+      "subtitle": "تحقق من حسابك",
+      "description": "أرسلنا رمزًا مكونًا من 6 أرقام إلى بريدك الإلكتروني",
+      "resend": "إعادة إرسال الرمز",
+      "resendWithTimer": "إعادة إرسال الرمز: {timer}",
+      "back": "رجوع"
+    }
+  }
+}

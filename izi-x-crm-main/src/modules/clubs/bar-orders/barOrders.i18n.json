@@ -1,0 +1,218 @@
+{
+  "en": {
+    "barOrders": {
+      "filters": {
+        "statusPlaceholder": "Status",
+        "clientPlaceholder": "Client (min 2 characters)",
+        "dateFromPlaceholder": "From",
+        "dateToPlaceholder": "To",
+        "searchPlaceholder": "Search by products and clients"
+      },
+      "table": {
+        "columns": {
+          "createdAt": "Created",
+          "status": "Status",
+          "client": "Client",
+          "products": "Products",
+          "totalAmount": "Total",
+          "takenToWorkAt": "Taken to work",
+          "waitingTime": "Waiting time",
+          "preparationTime": "Preparation time",
+          "productsCount": "{count, plural, one {# product} other {# products}}"
+        },
+        "emptyTitle": "No orders",
+        "emptyDescription": "Orders will appear here after creation",
+        "emptyDescriptionWithFilters": "No orders found matching the selected criteria"
+      },
+      "actions": {
+        "deliver": "Deliver",
+        "revert": "Revert",
+        "takeToWork": "Take to work",
+        "returnToPending": "Return to pending",
+        "returnToPendingDisabled": "Cannot return to pending: some products are already marked as prepared",
+        "markPrepared": "Mark prepared",
+        "revertPrepared": "Revert prepared",
+        "deliverAll": "Deliver all",
+        "revertAll": "Revert all"
+      },
+      "success": {
+        "deliver": "Product delivered successfully",
+        "deliverWithName": "{name} delivered successfully",
+        "revert": "Delivery reverted successfully",
+        "revertWithName": "Delivery of {name} reverted successfully",
+        "takeToWork": "Order taken to work",
+        "returnToPending": "Order returned to pending",
+        "markPrepared": "Product marked as prepared",
+        "markPreparedWithName": "{name} marked as prepared",
+        "revertPrepared": "Prepared status reverted",
+        "revertPreparedWithName": "Prepared status of {name} reverted",
+        "deliverAll": "{count, plural, one {# product delivered} other {# products delivered}}",
+        "revertAll": "{count, plural, one {# product reverted} other {# products reverted}}",
+        "commentUpdated": "Comment updated successfully"
+      },
+      "order": {
+        "client": "Client",
+        "purchasedProducts": "Purchased products",
+        "id": "Order ID",
+        "lastUpdate": "Last update",
+        "created": "Created:",
+        "status": "Status:",
+        "delivered": "Delivered:",
+        "preparationTime": "Preparation time:",
+        "totalProducts": "Total products:",
+        "productsCount": "pcs."
+      },
+      "product": {
+        "empty": "No products",
+        "unknown": "Product"
+      },
+      "listItem": {
+        "title": "Bar order"
+      }
+    }
+  },
+  "ru": {
+    "barOrders": {
+      "filters": {
+        "statusPlaceholder": "Статус",
+        "clientPlaceholder": "Клиент (минимум 2 символа)",
+        "dateFromPlaceholder": "От",
+        "dateToPlaceholder": "До",
+        "searchPlaceholder": "Поиск по товарам и клиентам"
+      },
+      "table": {
+        "columns": {
+          "createdAt": "Создан",
+          "status": "Статус",
+          "client": "Клиент",
+          "products": "Товары",
+          "totalAmount": "Итого",
+          "takenToWorkAt": "Взят в работу",
+          "waitingTime": "Время ожидания",
+          "preparationTime": "Время приготовления",
+          "productsCount": "{count, plural, one {# товар} few {# товара} other {# товаров}}"
+        },
+        "emptyTitle": "Нет заказов",
+        "emptyDescription": "Заказы появятся здесь после создания",
+        "emptyDescriptionWithFilters": "Заказы не найдены по выбранным критериям"
+      },
+      "actions": {
+        "deliver": "Выдать",
+        "revert": "Откатить",
+        "takeToWork": "Взять в работу",
+        "returnToPending": "Вернуть в ожидание",
+        "returnToPendingDisabled": "Невозможно вернуть в ожидание: некоторые товары уже отмечены как готовые",
+        "markPrepared": "Отметить готовым",
+        "revertPrepared": "Откатить готовность",
+        "deliverAll": "Выдать все",
+        "revertAll": "Откатить все"
+      },
+      "success": {
+        "deliver": "Товар успешно выдан",
+        "deliverWithName": "{name} успешно выдан",
+        "revert": "Выдача успешно откачена",
+        "revertWithName": "Выдача {name} успешно откачена",
+        "takeToWork": "Заказ взят в работу",
+        "returnToPending": "Заказ возвращен в ожидание",
+        "markPrepared": "Товар отмечен как готовый",
+        "markPreparedWithName": "{name} отмечен как готовый",
+        "revertPrepared": "Статус готовности откачен",
+        "revertPreparedWithName": "Статус готовности {name} откачен",
+        "deliverAll": "{count, plural, one {Выдано # товар} few {Выдано # товара} other {Выдано # товаров}}",
+        "revertAll": "{count, plural, one {Откачено # товар} few {Откачено # товара} other {Откачено # товаров}}",
+        "commentUpdated": "Комментарий успешно обновлен"
+      },
+      "order": {
+        "client": "Клиент",
+        "purchasedProducts": "Купленные товары",
+        "id": "ID заказа",
+        "lastUpdate": "Последнее обновление",
+        "created": "Создан:",
+        "status": "Статус:",
+        "delivered": "Выдан:",
+        "preparationTime": "Время готовности:",
+        "totalProducts": "Всего товаров:",
+        "productsCount": "шт."
+      },
+      "product": {
+        "empty": "Товары отсутствуют",
+        "unknown": "Товар"
+      },
+      "listItem": {
+        "title": "Выдача бара"
+      }
+    }
+  },
+  "ar": {
+    "barOrders": {
+      "filters": {
+        "statusPlaceholder": "الحالة",
+        "clientPlaceholder": "العميل (حد أدنى حرفان)",
+        "dateFromPlaceholder": "من",
+        "dateToPlaceholder": "إلى",
+        "searchPlaceholder": "البحث في المنتجات والعملاء"
+      },
+      "table": {
+        "columns": {
+          "createdAt": "تم الإنشاء",
+          "status": "الحالة",
+          "client": "العميل",
+          "products": "المنتجات",
+          "totalAmount": "الإجمالي",
+          "takenToWorkAt": "تم أخذه للعمل",
+          "waitingTime": "وقت الانتظار",
+          "preparationTime": "وقت التحضير",
+          "productsCount": "{count, plural, one {# منتج} other {# منتجات}}"
+        },
+        "emptyTitle": "لا توجد طلبات",
+        "emptyDescription": "ستظهر الطلبات هنا بعد الإنشاء",
+        "emptyDescriptionWithFilters": "لم يتم العثور على طلبات تطابق المعايير المحددة"
+      },
+      "actions": {
+        "deliver": "تسليم",
+        "revert": "تراجع",
+        "takeToWork": "أخذ للعمل",
+        "returnToPending": "إرجاع للانتظار",
+        "returnToPendingDisabled": "لا يمكن إرجاع للانتظار: بعض المنتجات معلمة بالفعل كجاهزة",
+        "markPrepared": "وضع علامة جاهز",
+        "revertPrepared": "تراجع عن الجاهزية",
+        "deliverAll": "تسليم الكل",
+        "revertAll": "تراجع عن الكل"
+      },
+      "success": {
+        "deliver": "تم تسليم المنتج بنجاح",
+        "deliverWithName": "تم تسليم {name} بنجاح",
+        "revert": "تم التراجع عن التسليم بنجاح",
+        "revertWithName": "تم التراجع عن تسليم {name} بنجاح",
+        "takeToWork": "تم أخذ الطلب للعمل",
+        "returnToPending": "تم إرجاع الطلب للانتظار",
+        "markPrepared": "تم وضع علامة على المنتج كجاهز",
+        "markPreparedWithName": "تم وضع علامة على {name} كجاهز",
+        "revertPrepared": "تم التراجع عن حالة الجاهزية",
+        "revertPreparedWithName": "تم التراجع عن حالة جاهزية {name}",
+        "deliverAll": "{count, plural, one {تم تسليم # منتج} other {تم تسليم # منتجات}}",
+        "revertAll": "{count, plural, one {تم التراجع عن # منتج} other {تم التراجع عن # منتجات}}",
+        "commentUpdated": "تم تحديث التعليق بنجاح"
+      },
+      "order": {
+        "client": "العميل",
+        "purchasedProducts": "المنتجات المشتراة",
+        "id": "معرف الطلب",
+        "lastUpdate": "آخر تحديث",
+        "created": "تم الإنشاء:",
+        "status": "الحالة:",
+        "delivered": "تم التسليم:",
+        "preparationTime": "وقت التحضير:",
+        "totalProducts": "إجمالي المنتجات:",
+        "productsCount": "قطعة"
+      },
+      "product": {
+        "empty": "لا توجد منتجات",
+        "unknown": "منتج"
+      },
+      "listItem": {
+        "title": "طلب البار"
+      }
+    }
+  }
+}

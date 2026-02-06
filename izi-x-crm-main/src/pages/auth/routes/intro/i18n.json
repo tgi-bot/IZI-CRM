@@ -1,0 +1,29 @@
+{
+  "en": {
+    "login": {
+      "subtitle": "Personal account - IZI",
+      "selectCountry": "Select Country",
+      "selectCountryPlaceholder": "Select country",
+      "emailAddress": "Email Address",
+      "continue": "Continue"
+    }
+  },
+  "ru": {
+    "login": {
+      "subtitle": "Личный кабинет – IZI",
+      "selectCountry": "Выберите страну",
+      "selectCountryPlaceholder": "Выберите страну",
+      "emailAddress": "Email адрес",
+      "continue": "Продолжить"
+    }
+  },
+  "ar": {
+    "login": {
+      "subtitle": "الحساب الشخصي – IZI",
+      "selectCountry": "اختر البلد",
+      "selectCountryPlaceholder": "اختر البلد",
+      "emailAddress": "عنوان البريد الإلكتروني",
+      "continue": "متابعة"
+    }
+  }
+}

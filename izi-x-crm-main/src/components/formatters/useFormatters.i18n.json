@@ -1,0 +1,362 @@
+{
+  "en": {
+    "formatters": {
+      "time": {
+        "minutes": "min",
+        "hours": "h",
+        "hoursShort": "h",
+        "minutesShort": "min",
+        "secondsShort": "sec",
+        "minutesFromSeconds": "m"
+      },
+      "dayOfWeek": {
+        "sunday": "Sunday",
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sundayShort": "Sun",
+        "mondayShort": "Mon",
+        "tuesdayShort": "Tue",
+        "wednesdayShort": "Wed",
+        "thursdayShort": "Thu",
+        "fridayShort": "Fri",
+        "saturdayShort": "Sat"
+      },
+      "orderStatus": {
+        "draft": "Draft",
+        "committed": "Committed"
+      },
+      "orderPaymentStatus": {
+        "unpaid": "Unpaid",
+        "paid": "Paid"
+      },
+      "playerProductStatus": {
+        "draft": "Draft",
+        "committed": "Committed",
+        "activated": "Activated"
+      },
+      "playerTariffStatus": {
+        "draft": "Draft",
+        "committed": "Committed",
+        "activated": "Activated",
+        "completed": "Completed"
+      },
+      "playerProductOrderStatus": {
+        "pending": "Pending",
+        "preparing": "Preparing",
+        "prepared": "Prepared",
+        "delivered": "Delivered"
+      },
+      "sessionStatus": {
+        "pending": "Pending",
+        "active": "Active",
+        "started": "Started",
+        "ended": "Ended",
+        "timeline": {
+          "pending": "Pending",
+          "active": "Active",
+          "started": "Started",
+          "ended": "Ended"
+        }
+      },
+      "paymentMethod": {
+        "card": "Card",
+        "applePay": "Apple Pay"
+      },
+      "topUpSource": {
+        "cash": "Cash",
+        "posTerminal": "Card",
+        "acquiring": "App"
+      },
+      "paymentProviderCode": {
+        "cloudpayments": "CloudPayments",
+        "stripe": "Stripe"
+      },
+      "purchaseChannel": {
+        "clubCard": "Club card",
+        "crm": "CRM",
+        "mobile": "Mobile app",
+        "widget": "Widget"
+      },
+      "timeUnit": {
+        "minutes": "{count, plural, one {minute} other {minutes}}",
+        "hours": "{count, plural, one {hour} other {hours}}",
+        "days": "{count, plural, one {day} other {days}}"
+      },
+      "expirationRuleType": {
+        "uses": "Number of sessions",
+        "timeFromPurchase": "Time from purchase",
+        "timeFromFirstUse": "Time from first use",
+        "totalPlayTime": "Total play time",
+        "fixedDate": "Fixed date"
+      },
+      "transactionType": {
+        "topUp": "Top-up",
+        "charge": "Charge",
+        "refund": "Refund",
+        "adjustment": "Adjustment",
+        "transfer": "Transfer",
+        "withdraw": "Withdraw"
+      },
+      "transactionSubject": {
+        "game": "Game",
+        "bar": "Bar",
+        "combo": "Combo"
+      },
+      "accountType": {
+        "gaming": "Gaming",
+        "bonus": "Bonus"
+      },
+      "transactionDirection": {
+        "credit": "Credit",
+        "debit": "Debit"
+      },
+      "deviceType": {
+        "pc": "PC"
+      }
+    }
+  },
+  "ru": {
+    "formatters": {
+      "time": {
+        "minutes": "мин",
+        "hours": "ч",
+        "hoursShort": "ч",
+        "minutesShort": "мин",
+        "secondsShort": "сек",
+        "minutesFromSeconds": "м"
+      },
+      "dayOfWeek": {
+        "sunday": "Воскресенье",
+        "monday": "Понедельник",
+        "tuesday": "Вторник",
+        "wednesday": "Среда",
+        "thursday": "Четверг",
+        "friday": "Пятница",
+        "saturday": "Суббота",
+        "sundayShort": "Вс",
+        "mondayShort": "Пн",
+        "tuesdayShort": "Вт",
+        "wednesdayShort": "Ср",
+        "thursdayShort": "Чт",
+        "fridayShort": "Пт",
+        "saturdayShort": "Сб"
+      },
+      "orderStatus": {
+        "draft": "Черновик",
+        "committed": "Оформлен"
+      },
+      "orderPaymentStatus": {
+        "unpaid": "Не оплачено",
+        "paid": "Оплачено"
+      },
+      "playerProductStatus": {
+        "draft": "Черновик",
+        "committed": "Оформлен",
+        "activated": "Активирован"
+      },
+      "playerTariffStatus": {
+        "draft": "Черновик",
+        "committed": "Оформлен",
+        "activated": "Активирован",
+        "completed": "Истек"
+      },
+      "playerProductOrderStatus": {
+        "pending": "Ожидает",
+        "preparing": "В работе",
+        "prepared": "Готов",
+        "delivered": "Выдан"
+      },
+      "sessionStatus": {
+        "pending": "Ожидается",
+        "active": "Активна",
+        "started": "Начата",
+        "ended": "Завершена",
+        "timeline": {
+          "pending": "Ожидает",
+          "active": "Активна",
+          "started": "Запущена",
+          "ended": "Завершена"
+        }
+      },
+      "paymentMethod": {
+        "card": "Карта",
+        "applePay": "Apple Pay"
+      },
+      "topUpSource": {
+        "cash": "Наличные",
+        "posTerminal": "Карта",
+        "acquiring": "Приложение"
+      },
+      "paymentProviderCode": {
+        "cloudpayments": "CloudPayments",
+        "stripe": "Stripe"
+      },
+      "purchaseChannel": {
+        "clubCard": "Карточка клуба",
+        "crm": "CRM",
+        "mobile": "Мобильное приложение",
+        "widget": "Виджет"
+      },
+      "timeUnit": {
+        "minutes": "{count, plural, one {минута} few {минуты} many {минут} other {минуты}}",
+        "hours": "{count, plural, one {час} few {часа} many {часов} other {часа}}",
+        "days": "{count, plural, one {день} few {дня} many {дней} other {дня}}"
+      },
+      "expirationRuleType": {
+        "uses": "Количество сессий",
+        "timeFromPurchase": "Время с момента покупки",
+        "timeFromFirstUse": "Время с момента 1-го использования",
+        "totalPlayTime": "Суммарное время сессий",
+        "fixedDate": "Фиксированная дата"
+      },
+      "transactionType": {
+        "topUp": "Пополнение",
+        "charge": "Списание",
+        "refund": "Возврат",
+        "adjustment": "Корректировка",
+        "transfer": "Перевод",
+        "withdraw": "Вывод"
+      },
+      "transactionSubject": {
+        "game": "Игра",
+        "bar": "Бар",
+        "combo": "Комбо"
+      },
+      "accountType": {
+        "gaming": "Игровой",
+        "bonus": "Бонусный"
+      },
+      "transactionDirection": {
+        "credit": "Зачисление",
+        "debit": "Списание"
+      },
+      "deviceType": {
+        "pc": "PC"
+      }
+    }
+  },
+  "ar": {
+    "formatters": {
+      "time": {
+        "minutes": "دقيقة",
+        "hours": "ساعة",
+        "hoursShort": "س",
+        "minutesShort": "د",
+        "secondsShort": "ث",
+        "minutesFromSeconds": "د"
+      },
+      "dayOfWeek": {
+        "sunday": "الأحد",
+        "monday": "الإثنين",
+        "tuesday": "الثلاثاء",
+        "wednesday": "الأربعاء",
+        "thursday": "الخميس",
+        "friday": "الجمعة",
+        "saturday": "السبت",
+        "sundayShort": "أحد",
+        "mondayShort": "إثنين",
+        "tuesdayShort": "ثلاثاء",
+        "wednesdayShort": "أربعاء",
+        "thursdayShort": "خميس",
+        "fridayShort": "جمعة",
+        "saturdayShort": "سبت"
+      },
+      "orderStatus": {
+        "draft": "مسودة",
+        "committed": "مكتمل"
+      },
+      "orderPaymentStatus": {
+        "unpaid": "غير مدفوع",
+        "paid": "مدفوع"
+      },
+      "playerProductStatus": {
+        "draft": "مسودة",
+        "committed": "ملتزم",
+        "activated": "مفعل"
+      },
+      "playerTariffStatus": {
+        "draft": "مسودة",
+        "committed": "ملتزم",
+        "activated": "مفعل",
+        "completed": "مكتمل"
+      },
+      "playerProductOrderStatus": {
+        "pending": "قيد الانتظار",
+        "preparing": "قيد التحضير",
+        "prepared": "جاهز",
+        "delivered": "تم التسليم"
+      },
+      "sessionStatus": {
+        "pending": "قيد الانتظار",
+        "active": "نشطة",
+        "started": "بدأت",
+        "ended": "انتهت",
+        "timeline": {
+          "pending": "قيد الانتظار",
+          "active": "نشط",
+          "started": "بدأت",
+          "ended": "انتهت"
+        }
+      },
+      "paymentMethod": {
+        "card": "بطاقة",
+        "applePay": "Apple Pay"
+      },
+      "topUpSource": {
+        "cash": "نقداً",
+        "posTerminal": "بطاقة",
+        "acquiring": "التطبيق"
+      },
+      "paymentProviderCode": {
+        "cloudpayments": "CloudPayments",
+        "stripe": "Stripe"
+      },
+      "purchaseChannel": {
+        "clubCard": "بطاقة النادي",
+        "crm": "CRM",
+        "mobile": "تطبيق الهاتف المحمول",
+        "widget": "الأداة"
+      },
+      "timeUnit": {
+        "minutes": "{count, plural, one {دقيقة} two {دقيقتان} few {دقائق} many {دقيقة} other {دقيقة}}",
+        "hours": "{count, plural, one {ساعة} two {ساعتان} few {ساعات} many {ساعة} other {ساعة}}",
+        "days": "{count, plural, one {يوم} two {يومان} few {أيام} many {يوم} other {يوم}}"
+      },
+      "expirationRuleType": {
+        "uses": "عدد الجلسات",
+        "timeFromPurchase": "الوقت من تاريخ الشراء",
+        "timeFromFirstUse": "الوقت من أول استخدام",
+        "totalPlayTime": "إجمالي وقت اللعب",
+        "fixedDate": "تاريخ ثابت"
+      },
+      "transactionType": {
+        "topUp": "إيداع",
+        "charge": "خصم",
+        "refund": "استرداد",
+        "adjustment": "تعديل",
+        "transfer": "تحويل",
+        "withdraw": "سحب"
+      },
+      "transactionSubject": {
+        "game": "لعبة",
+        "bar": "بار",
+        "combo": "كومبو"
+      },
+      "accountType": {
+        "gaming": "اللعبة",
+        "bonus": "المكافأة"
+      },
+      "transactionDirection": {
+        "credit": "إضافة",
+        "debit": "خصم"
+      },
+      "deviceType": {
+        "pc": "PC"
+      }
+    }
+  }
+}
